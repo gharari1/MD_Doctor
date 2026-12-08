@@ -6,7 +6,7 @@ the mean of the three per-seed rates (22 broken runs per seed, 66 per arm and mo
 standard deviation (n - 1) over the seeds. Claude Code ran on Opus 5.5 only; it is a different
 system and is not to be differenced against the other arms.
 
-Usage:  python3 blog_repair_table.py [strict|loose]   (default loose)
+Usage:  python3 blog_repair_table.py [loose]   (the repair rate; `loose` is accepted for the old command line)
 Writes blog_results_repair_<kind>_table.md next to this file and prints it.
 """
 import csv
@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-CSV = ROOT / "analysis" / "out" / "comparison_2026-12-03" / "comparison.csv"
+CSV = HERE / "data" / "results.csv"
 CC_DIRS = [ROOT / "runs" / d for d in ("test_ccopus55_cc336_2026-12-03",
                                       "test_ccopus55_cc336_s1_2026-12-07",
                                       "test_ccopus55_cc336_s2_2026-12-07")]
@@ -25,7 +25,7 @@ MODELS = [("standard", "Qwen"), ("Haiku 5.5", "Haiku 5.5"), ("Sonnet 5.5", "Sonn
 ARMS = [("B0 three seeds", "Baseline"), ("RVLC (B0 rewrite + B2)", "Full LLM check"),
         ("RVG1 (B0 rewrite + D1 vG1)", "MD Doctor")]
 KIND = sys.argv[1] if len(sys.argv) > 1 else "loose"
-assert KIND in ("strict", "loose")
+assert KIND == "loose", "results.csv has the repair rate (loose) only"
 
 rows = {}
 with open(CSV, newline="") as fh:

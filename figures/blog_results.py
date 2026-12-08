@@ -20,7 +20,7 @@ results were read; never pooled with or differenced against the other arms.
 Repair rate = repaired / broken runs the design calls for (66 per arm and model; a run that
 could not be counted is a failure: the user's ruling of 2026-12-05). With 22 broken runs per
 seed this equals the mean of the three per-seed rates, so each bar is the seed mean and its
-error bar the sample standard deviation (n - 1) over the three seeds (comparison.csv
+error bar the sample standard deviation (n - 1) over the three seeds (results.csv
 <kind>_share_s0..s2 and <kind>_share_seed_std). Nothing is pooled across models.
 
 Outputs, next to this file:
@@ -41,7 +41,7 @@ counted run (controls included), prompt tokens priced uncached; Claude Code's to
 four kinds (most are cache reads) and it is priced at cache rates; Qwen dollars are the course
 API's own tier; wall time includes hosted-service latency.
 
-Source: analysis/out/comparison_2026-12-03/comparison.csv (three-seed rows) and
+Source: data/results.csv (rows trimmed from the analysis's comparison.csv of 2026-12-03) and
 runs/test_ccopus55_cc336_{2026-12-03,s1_2026-12-07,s2_2026-12-07}/t*__CC__s<k>/{score,cc_metrics}.json.
 
 Usage:  python3 blog_results.py [preview_dir]
@@ -63,7 +63,7 @@ from matplotlib.patches import Patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-CSV = ROOT / "analysis" / "out" / "comparison_2026-12-03" / "comparison.csv"
+CSV = HERE / "data" / "results.csv"
 CC_DIRS = [ROOT / "runs" / d for d in ("test_ccopus55_cc336_2026-12-03",
                                       "test_ccopus55_cc336_s1_2026-12-07",
                                       "test_ccopus55_cc336_s2_2026-12-07")]

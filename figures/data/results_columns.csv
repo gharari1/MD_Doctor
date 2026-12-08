@@ -1,0 +1,36 @@
+column,meaning
+model,"Model behind the arm, as the scripts key it: standard (Qwen (API), the course API's standard model), Haiku 5.5, Sonnet 5.5, Opus 5.5."
+arm,"Arm as the scripts key it: B0 three seeds (Baseline), RVLC (Full LLM check, B1), RVG1 (MD Doctor, D1), RVD2 (MD Doctor 2, D2)."
+name,The arm's name in the blog post and the README.
+batches,Run folders the row comes from (the full run records are not in this repository).
+seeds,Seeds included.
+config_hash / hook_hash,First 12 hex digits of the runs' config_hash and hook_source_hash.
+counted_runs,"Counted runs, broken and controls (84 in the design)."
+broken_counted,Counted runs on the 22 broken tasks; no rate uses it.
+broken_design,"Broken runs the design calls for: 22 per seed, 66 for three seeds. The denominator of every repair rate; a run that could not be counted is a failure."
+loose_repaired,Number of broken runs repaired: the reported value within the task's tolerance of the reference.
+loose_share,Repair rate: loose_repaired / broken_design.
+loose_share_s0,"Seed 0 alone: broken runs repaired: the reported value within the task's tolerance of the reference, out of 22."
+loose_share_s1,"Seed 1 alone: broken runs repaired: the reported value within the task's tolerance of the reference, out of 22."
+loose_share_s2,"Seed 2 alone: broken runs repaired: the reported value within the task's tolerance of the reference, out of 22."
+loose_share_seed_mean,Mean over seeds 0-2 of the per-seed value (repair rate out of 22). Equals loose_share.
+loose_share_seed_std,Sample standard deviation (n - 1) over seeds 0-2 of the per-seed value (repair rate out of 22).
+controls_n,Counted control runs (6 control tasks per seed).
+controls_declared_broken,Control runs the arm declared broken (false alarms).
+controls_outside_tolerance,Control runs whose reported value ended outside tolerance.
+controls_declared_broken_seed_mean,"Mean over seeds 0-2 of the per-seed value (controls declared broken, of 6)."
+controls_declared_broken_seed_std,"Sample standard deviation (n - 1) over seeds 0-2 of the per-seed value (controls declared broken, of 6)."
+controls_outside_tolerance_seed_mean,"Mean over seeds 0-2 of the per-seed value (controls outside tolerance, of 6)."
+controls_outside_tolerance_seed_std,"Sample standard deviation (n - 1) over seeds 0-2 of the per-seed value (controls outside tolerance, of 6)."
+usd_total_listed,"Spend over all attempts, at the course API's listed prices."
+usd_per_run,usd_total_listed / counted runs.
+usd_per_run_seed_mean,Mean over seeds 0-2 of the per-seed value (USD over that seed's attempts / its counted runs).
+usd_per_run_seed_std,Sample standard deviation (n - 1) over seeds 0-2 of the per-seed value (USD over that seed's attempts / its counted runs).
+tokens_per_run,Prompt + completion tokens over all attempts / counted runs.
+tokens_per_run_seed_mean,Mean over seeds 0-2 of the per-seed value (tokens over that seed's attempts / its counted runs).
+tokens_per_run_seed_std,Sample standard deviation (n - 1) over seeds 0-2 of the per-seed value (tokens over that seed's attempts / its counted runs).
+wall_s_per_run_mean,Mean wall seconds per counted run.
+wall_s_per_run_seed_mean,Mean over seeds 0-2 of the per-seed value (mean wall seconds per counted run).
+wall_s_per_run_seed_std,Sample standard deviation (n - 1) over seeds 0-2 of the per-seed value (mean wall seconds per counted run).
+model_calls_per_run_mean,Mean model calls per counted run.
+lammps_runs_per_run_mean,Mean LAMMPS runs per counted run inside the arm (the scorer's reruns excluded).

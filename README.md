@@ -8,7 +8,7 @@ back to fix what it finds. This repository holds two things:
   (`harness/`), the 42-task LAMMPS suite with its scorer and private references (`suite/`), the code of each arm
   (`tools/` and `repro/code/`), and the environment pins (`env/`, `repro/env/`).
 - **The result figures of our blog post** (`figures/`): their scripts and outputs, and the measurements they read:
-  the per-model, per-arm table `analysis/out/comparison_2026-12-03/comparison.csv` and the run files the scripts
+  the per-model, per-arm table `figures/data/results.csv` and the run files the scripts
   open (`runs/`). `figures/README.md` lists each figure, its command, its inputs and the software it was drawn with.
 
 The agent is URSA's `LammpsAgent` (ursa-ai 0.18.0). Each task gives it a statement of what to simulate, a LAMMPS
@@ -52,8 +52,8 @@ matplotlib 3.10.9 and NumPy 2.4.4):
 
 ```bash
 python3 figures/blog_results.py                       # repair rate, controls, cost, Pareto plots
-python3 figures/blog_mdd_vs_llm_by_family.py --loose  # MD Doctor minus Full LLM check, per failure family
-python3 figures/blog_repair_table.py loose            # the repair-rate table
+python3 figures/blog_mdd_vs_llm_by_family.py          # MD Doctor minus Full LLM check, per failure family
+python3 figures/blog_repair_table.py                  # the repair-rate table
 python3 figures/blog_mdd_vs_mdd2_table.py             # MD Doctor against MD Doctor 2
 ```
 
@@ -129,7 +129,7 @@ the machine.
 |---|---|
 | Suite | 42 tasks (`suite/tasks`, split in `suite/split.json`): 14 development tasks and 28 test tasks (22 broken, 6 correct controls) |
 | Main result | Per model and arm: the 28 test tasks × seeds 0, 1, 2 = 84 runs (66 broken, 18 controls); four arms × four models = 1,344 runs, plus 84 Claude Code runs |
-| Run folders | B0: `runs/test_<model>_b01_v14_2026-12-01` (seed 0; Qwen (API): `test_standard_v1_2026-11-29`) and `runs/test_<model>_b0s12_v14_2026-12-02` (seeds 1-2). B1: `runs/test_<model>_b0b2_s{0,1,2}_2026-12-04`. D1: `runs/test_<model>_b0d1vG1_2026-12-04` (Qwen (API): one folder per seed). D2: `runs/test_<model>_b0d2o1_s{0,1,2}_2026-12-05`. Only the files the figure scripts read are in this repository; `comparison.csv` carries the per-arm numbers of all of them |
+| Run folders | B0: `runs/test_<model>_b01_v14_2026-12-01` (seed 0; Qwen (API): `test_standard_v1_2026-11-29`) and `runs/test_<model>_b0s12_v14_2026-12-02` (seeds 1-2). B1: `runs/test_<model>_b0b2_s{0,1,2}_2026-12-04`. D1: `runs/test_<model>_b0d1vG1_2026-12-04` (Qwen (API): one folder per seed). D2: `runs/test_<model>_b0d2o1_s{0,1,2}_2026-12-05`. Only the files the figure scripts read are in this repository; `figures/data/results.csv` carries the per-arm numbers of all of them |
 | Scoring | `suite/score.py` on every run, against `suite/private` (checked against `repro/reference/private_manifest.sha256`) |
 | Costs | Tokens from the model replies; dollars at the course API's prices (Haiku $0.10 / $0.50, Sonnet $2 / $10, Opus $4 / $20, Qwen (API) $0.08 / $0.28 per million prompt / completion tokens) |
 
@@ -143,7 +143,6 @@ the machine.
 | `tools/` | The wrappers of the rewrite-first arms (B1, D1, D2) |
 | `env/` | The pip lock, the conda environment file and the LAMMPS smoke inputs |
 | `figures/` | The blog post's result figures and tables: scripts, outputs, and an index (`figures/README.md`) |
-| `analysis/out/comparison_2026-12-03/` | The per-model, per-arm table the plots read, and its column definitions |
 | `runs/` | The run files the figure scripts read: `summary.json`, `combined.json`, and per-run `score.json` and `cc_metrics.json` |
 
 ## License

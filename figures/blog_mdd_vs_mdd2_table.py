@@ -8,15 +8,15 @@ rewrite, seeds 0-2 on the same 28 test tasks (22 broken, 6 controls). Both are I
 run as separate batches: a description, not a test.
 
 Each cell is the seed mean ± the sample standard deviation over the three seeds.
-  repair rate (loose) and strict repair: per-seed repaired / 22 (comparison.csv <kind>_share_s0..s2,
+  repair rate: per-seed repaired / 22 (results.csv loose_share_s0..s2,
     rebuilt as exact counts and checked against the totals);
-  tokens and wall seconds per run: comparison.csv *_seed_mean / *_seed_std;
+  tokens and wall seconds per run: results.csv *_seed_mean / *_seed_std;
   USD per run: from each batch's summary.json (usd_listed of every attempt / counted runs, per seed),
-    because comparison.csv rounds dollars to four decimals;
+    because results.csv rounds dollars to four decimals;
   controls: correct scripts declared broken, total of 18.
 The "change" row: repair in percentage points; costs as MD Doctor 2 / MD Doctor.
 
-Source: analysis/out/comparison_2026-12-03/comparison.csv and the batches under runs/ named below.
+Source: data/results.csv and the batches under runs/ named below.
 Usage:  python3 blog_mdd_vs_mdd2_table.py   (writes blog_mdd_vs_mdd2_table.md next to this file)
 """
 import csv
@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-CSV = ROOT / "analysis" / "out" / "comparison_2026-12-03" / "comparison.csv"
+CSV = HERE / "data" / "results.csv"
 MODELS = [("standard", "Qwen", "standard"), ("Haiku 5.5", "Haiku 5.5", "haiku55"),
           ("Sonnet 5.5", "Sonnet 5.5", "sonnet55"), ("Opus 5.5", "Opus 5.5", "opus55")]
 ARMS = [("RVG1 (B0 rewrite + D1 vG1)", "MD Doctor"), ("RVD2 (D2 on RVG1)", "MD Doctor 2")]
@@ -71,9 +71,9 @@ def repair_per_seed(r, kind):
 
 
 ms = lambda xs, nd: f"{statistics.mean(xs):.{nd}f} ± {statistics.stdev(xs):.{nd}f}"
-lines = ["| Model | Arm | Repair rate (%) | Strict repair (%) | Tokens per run | USD per run | Wall time per run (s) "
+lines = ["| Model | Arm | Repair rate (%) | Tokens per run | USD per run | Wall time per run (s) "
          "| Controls declared broken |",
-         "|---|---|---:|---:|---:|---:|---:|---:|"]
+         "|---|---|---:|---:|---:|---:|---:|"]
 for m, mlab, tag in MODELS:
     vals = {}
     for a, alab in ARMS:
@@ -81,18 +81,18 @@ for m, mlab, tag in MODELS:
         assert r["seeds"] == "0,1,2" and r["broken_design"] == "66" and r["controls_n"] == "18", (m, a)
         usd = usd_per_seed(tag, a)
         assert abs(statistics.mean(usd) - float(r["usd_per_run"])) < 6e-5, (m, a, usd, r["usd_per_run"])
-        v = dict(loose=repair_per_seed(r, "loose"), strict=repair_per_seed(r, "strict"), usd=usd,
+        v = dict(loose=repair_per_seed(r, "loose"), usd=usd,
                  tok=(float(r["tokens_per_run_seed_mean"]), float(r["tokens_per_run_seed_std"])),
                  wall=(float(r["wall_s_per_run_seed_mean"]), float(r["wall_s_per_run_seed_std"])),
                  ctrl=int(r["controls_declared_broken"]))
         vals[alab] = v
         usd_nd = 4 if statistics.mean(usd) < 0.01 else 3
-        lines.append(f"| {mlab} | {alab} | {ms(v['loose'], 1)} | {ms(v['strict'], 1)} | "
+        lines.append(f"| {mlab} | {alab} | {ms(v['loose'], 1)} | "
                      f"{v['tok'][0]:,.0f} ± {v['tok'][1]:,.0f} | {ms(usd, usd_nd)} | "
                      f"{v['wall'][0]:.1f} ± {v['wall'][1]:.1f} | {v['ctrl']}/18 |")
     a, b = vals["MD Doctor"], vals["MD Doctor 2"]
     pp = lambda k: f"{statistics.mean(b[k]) - statistics.mean(a[k]):+.1f} pp".replace("-", "−")
-    lines.append(f"| {mlab} | change | {pp('loose')} | {pp('strict')} | ×{b['tok'][0] / a['tok'][0]:.2f} | "
+    lines.append(f"| {mlab} | change | {pp('loose')} | ×{b['tok'][0] / a['tok'][0]:.2f} | "
                  f"×{statistics.mean(b['usd']) / statistics.mean(a['usd']):.2f} | ×{b['wall'][0] / a['wall'][0]:.2f} | "
                  f"{b['ctrl'] - a['ctrl']:+d} |".replace("+0 |", "0 |").replace("|-", "|−"))
 text = "\n".join(lines) + "\n"

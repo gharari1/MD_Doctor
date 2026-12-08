@@ -26,11 +26,9 @@ Repairs are read from the run folders, counted broken runs of seeds 0-2: for RVL
 models) and standard's RVG1, runs/combined_test_<tag>_<variant>_s012_2026-12-04/
 combined.json per_task; for the Claude models' RVG1, runs/test_<tag>_b0d1vG1_2026-12-04/
 summary.json (seeds 0-2 in one batch). Each task's family comes from its seed-0
-score.json. The counts are checked against the three-seed rows of
-analysis/out/comparison_2026-12-03/comparison.csv (analyst commit 731c81830): strict and
-loose totals, broken_design, strict per family.
+score.json. The totals are checked against data/results.csv (loose_repaired, broken_design).
 
-Default: strict repair (the scorer's primary verdict); --loose for loose repair.
+Repair rate: the reported value within tolerance (`--loose` is accepted for the old command line).
 Usage:  python3 blog_mdd_vs_llm_by_family.py [--loose] [preview.png]
 Writes blog_mdd_vs_llm_by_family_<kind>.svg/.pdf and _<kind>_table.md next to this file.
 """
@@ -53,11 +51,11 @@ from matplotlib.patches import Patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-CSV = ROOT / "analysis" / "out" / "comparison_2026-12-03" / "comparison.csv"
+CSV = HERE / "data" / "results.csv"
 
-LOOSE = "--loose" in sys.argv
+LOOSE = True   # the repair rate; the strict verdict is not used
 ARGV = [a for a in sys.argv[1:] if a != "--loose"]
-KIND = "loose" if LOOSE else "strict"
+KIND = "loose"
 OUT = f"blog_mdd_vs_llm_by_family_{KIND}"
 
 MODELS = [  # (csv model, label, tag, marker)
@@ -137,11 +135,8 @@ def counts(model, tag, arm):
         fam[f][2] = 3 * n_tasks
     R = rows[(model, CSV_ARM[arm])]
     assert R["seeds"] == "0,1,2", (model, arm)
-    assert (sum(v[0] for v in fam.values()), sum(v[1] for v in fam.values()),
-            sum(v[2] for v in fam.values())) == (
-        int(R["strict_repaired"]), int(R["loose_repaired"]), int(R["broken_design"])), (model, arm)
-    for f, v in fam.items():
-        assert f"{v[0]}/{v[2]}" == R["strict_" + f], (model, arm, f, v, R["strict_" + f])
+    assert (sum(v[1] for v in fam.values()), sum(v[2] for v in fam.values())) == (
+        int(R["loose_repaired"]), int(R["broken_design"])), (model, arm)
     return fam
 
 
