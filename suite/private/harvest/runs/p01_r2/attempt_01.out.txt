@@ -1,0 +1,17 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Illegal atom_modify command argument: box (src/atom.cpp:892)
+Last input line: atom_modify box yes map yes 
+                             ^^^
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-80437@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

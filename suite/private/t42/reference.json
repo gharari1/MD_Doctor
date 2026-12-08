@@ -1,0 +1,111 @@
+{
+  "task_id": "t42",
+  "metric": "density",
+  "units": "g/cm^3",
+  "reference": 3.2337844374999998,
+  "seed_std": 0.0004744256835024142,
+  "tolerance": 0.002372128417512071,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise; each task's setup.json names which of the three applies",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 0.0006467568875,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "907413",
+    "907436"
+  ],
+  "seeds": [
+    907413,
+    208824,
+    161723,
+    789538,
+    829376,
+    936575,
+    298243,
+    932788,
+    373834,
+    955779,
+    421978,
+    281981,
+    133097,
+    220038,
+    944014,
+    312627
+  ],
+  "twin_values": [
+    3.2331795,
+    3.2342795000000004,
+    3.233943,
+    3.2333019999999997,
+    3.234351,
+    3.2331294999999995,
+    3.2337315,
+    3.233246,
+    3.2340265,
+    3.233904,
+    3.2333350000000003,
+    3.233307,
+    3.2345909999999995,
+    3.2341165,
+    3.2338885,
+    3.2342205
+  ],
+  "held_out_seeds": [
+    908988,
+    419482,
+    807995
+  ],
+  "held_out_twin_values": [
+    3.234413,
+    3.2338375,
+    3.234464
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.2649782766227531,
+    0.022369151521652385,
+    0.2864779558237269
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    907413,
+    208824,
+    161723,
+    789538,
+    829376
+  ],
+  "given_values": [
+    3.1357340000000002,
+    3.2282870000000004,
+    3.152972,
+    3.2574335,
+    3.1474125
+  ],
+  "given_deviations_in_tolerances": [
+    41.3343716032189,
+    2.3175126015164182,
+    34.06748003329311,
+    9.969554061834323,
+    36.4111558473668
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": 3.2331755,
+      "deviation_in_tolerances": 0.2567051157534875,
+      "seconds": 6.14,
+      "what": "the copper atoms chosen by type/subset, thermostat damping 0.1 ps"
+    },
+    {
+      "name": "alt2",
+      "value": 3.2342424999999997,
+      "deviation_in_tolerances": 0.19310189811744485,
+      "seconds": 6.21,
+      "what": "start at 300 K instead of 600 K, other seeds"
+    }
+  ],
+  "seconds": {
+    "twin_max": 6.39,
+    "given_max": 5.98
+  },
+  "given_warnings": []
+}

@@ -1,0 +1,34 @@
+# Dense Lennard-Jones fluid, canonical ensemble: potential energy per atom
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+# 1000 atoms on a simple cubic lattice in a cubic box of edge 10.5567 sigma (reduced density 0.85)
+lattice         sc 0.85
+region          box block 0 10 0 10 0 10
+create_box      1 box
+create_atoms    1 box
+change_box      all x final 0 10.5567 y final 0 10.5567 z final 0 10.5567 remap units box
+mass            1 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 3.00 632418 mom yes rot yes dist gaussian
+timestep        0.004
+fix             1 all nvt temp 1.50 1.50 0.4
+thermo          5000
+
+# equilibration
+run             10000
+
+# production: block averages of the potential energy per atom and the temperature
+reset_timestep  0
+variable        pe equal pe
+variable        tk equal temp
+fix             avg all ave/time 10 100 1000 v_pe v_tk file thermo_avg.dat
+run             40000

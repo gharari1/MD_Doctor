@@ -1,0 +1,36 @@
+{
+  "task_id": "t33",
+  "control": false,
+  "family": "integration_stability",
+  "accepted_families": [
+    "integration_stability",
+    "ensemble_thermostat"
+  ],
+  "tier": "warning",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "I3",
+  "description": "Two time-integration fixes act on the same atoms: `fix nvt` and `fix nve`. Every atom is moved twice per step, so the dynamics run about twice as fast as the timestep says and the thermostat no longer holds the target (the log shows T* near 1.77 instead of 1.50). The diffusion coefficient comes out about twice too large. LAMMPS prints `WARNING: One or more atoms are time integrated more than once` and exits 0.",
+  "fixing_edit": "in.lammps: remove `fix 2 all nve`.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L16.2"
+      ],
+      "note": "The manual lists the warning `One or more atoms are time integrated more than once`."
+    },
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F3"
+      ],
+      "note": "Threads matsci.org/t/13011 and /t/8689: fix nve together with fix npt or fix nph, and the warning."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -20,7 +20,6 @@\n velocity        all create 1.50 662029 mom yes rot yes dist gaussian\n timestep        0.004\n fix             1 all nvt temp 1.50 1.50 0.4\n-fix             2 all nve\n thermo          10000\n \n # equilibration\n"
+}

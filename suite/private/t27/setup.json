@@ -1,0 +1,46 @@
+{
+  "key": "C_SEM",
+  "base": "lj_liquid_nve_rho0.80_T1.10",
+  "property": "potential_energy_standard_error",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "127031"
+  ],
+  "twin_seeds": [
+    127031,
+    747523,
+    476816,
+    929634,
+    317457,
+    318346,
+    725019,
+    681208,
+    352007,
+    960970,
+    707189,
+    629091,
+    458212,
+    174290,
+    355042,
+    113491
+  ],
+  "held_out_seeds": [
+    523016,
+    134231,
+    486575
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "thermostat damping 2.0 and twice the equilibration before the constant-energy run, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "200 blocks of 1000 steps instead of 400 blocks of 500, another seed",
+      "analyze": "alt2.analyze.py"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

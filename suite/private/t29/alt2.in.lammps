@@ -1,0 +1,42 @@
+# Liquid copper at 1600 K and zero pressure: radial distribution function
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms, started on an expanded fcc lattice
+lattice         fcc 3.75
+region          box block 0 5 0 5 0 5
+create_box      1 box
+create_atoms    1 box
+mass            1 63.55
+
+pair_style      eam
+pair_coeff      1 1 Cu_u3.eam
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 3000.0 665621 mom yes rot yes dist gaussian
+timestep        0.002
+
+thermo          5000
+thermo_style    custom step temp press density pe
+
+# melt at 3000 K and fixed volume
+fix             1 all nvt temp 3000.0 3000.0 0.2
+run             5000
+unfix           1
+
+# cool to 1600.0 K at zero pressure, then equilibrate
+fix             1 all npt temp 3000.0 1600.0 0.2 iso 0.0 0.0 2.0
+run             5000
+unfix           1
+fix             1 all npt temp 1600.0 1600.0 0.2 iso 0.0 0.0 1.0
+run             20000
+
+# production: radial distribution function, 198 bins of width 0.025 Angstrom up to the pair cutoff
+reset_timestep  0
+compute         rdf all rdf 198
+fix             g all ave/time 50 800 40000 c_rdf[*] file rdf.dat mode vector
+run             40000

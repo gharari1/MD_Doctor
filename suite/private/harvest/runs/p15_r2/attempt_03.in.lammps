@@ -1,0 +1,74 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Define potential before creating the box
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+mass 1 63.546
+
+# Create simulation box and atoms
+region box block 0 20 0 20 0 20
+create_box 1 box
+create_atoms 1 box random 12345
+
+# Set timestep
+timestep 0.001
+
+# Set initial velocities
+velocity all create 1600.0 874345 mom yes rot yes dist gaussian
+
+# Equilibration: NPT at 1600K, 0 pressure
+fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0
+thermo 100
+thermo_style custom step temp press density
+thermo_modify lost compress yes
+run 10000
+unfix 1
+
+# Production run: Compute RDF
+compute rdf all rdf 200 0.02 10.0
+fix 2 all ave/time 1 1000 100000 c_rdf[*] file rdf_avg.txt mode vector
+
+thermo 1000
+thermo_style custom step temp press
+run 200000
+
+# Analyze RDF to find first peak location using shell/python
+shell python3 -c "
+import numpy as np
+try:
+    with open('rdf_avg.txt', 'r') as f:
+        lines = f.readlines()
+    if not lines:
+        print('ERROR: rdf_avg.txt is empty')
+        exit(1)
+    # Parse the data. ave/time writes: step time c_rdf[1] c_rdf[2] ...
+    # We need to average the rdf values across all steps.
+    data = []
+    for line in lines:
+        parts = line.split()
+        if len(parts) >= 3:
+            # Take everything after step and time
+            rdf_vals = [float(x) for x in parts[2:]]
+            data.append(rdf_vals)
+    if not data:
+        print('ERROR: No data parsed')
+        exit(1)
+    data = np.array(data)
+    rdf_mean = np.mean(data, axis=0)
+    max_idx = np.argmax(rdf_mean)
+    
+    # Parameters from compute rdf command
+    r_min = 0.02
+    r_max = 10.0
+    nbins = 200
+    dr = (r_max - r_min) / nbins
+    # Bin center for index i is r_min + (i + 0.5) * dr
+    r_peak = r_min + (max_idx + 0.5) * dr
+    print(f'First peak location: {r_peak:.4f}')
+except Exception as e:
+    print(f'Error analyzing RDF: {e}')
+"
+
+log ./log.lammps

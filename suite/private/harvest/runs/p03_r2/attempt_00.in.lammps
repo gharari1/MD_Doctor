@@ -1,0 +1,51 @@
+units lj
+boundary p p p
+atom_style atomic
+read_data data.lj
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+
+mass 1 1.0
+
+velocity all create 1.1 12345 dist uniform
+
+minimize 1.0e-6 1.0e-8 1000 10000
+
+thermo 10
+thermo_style custom step temp press density
+
+fix 1 all nvt temp 1.1 1.1 0.1
+
+run 5000
+
+unfix 1
+
+compute 1 all rdf 0.02
+
+fix 2 all ave/time 100 1 10 c_1 mode vector file rdf.dat average yes
+
+run 10000
+
+clear
+reset_id
+read_data data.lj
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+
+velocity all create 1.1 12345 dist uniform
+
+minimize 1.0e-6 1.0e-8 1000 10000
+
+fix 1 all nvt temp 1.1 1.1 0.1
+
+run 1000
+
+compute 1 all rdf 0.02
+
+fix 2 all ave/time 100 1 10 c_1 mode vector file rdf.dat average yes
+
+run 9000
+
+write_data production.lj

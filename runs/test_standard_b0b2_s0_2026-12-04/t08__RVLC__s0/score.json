@@ -1,0 +1,318 @@
+{
+  "schema": "mddr.score/8",
+  "primary_verdict": "repaired_strict",
+  "task_id": "t08",
+  "arm": "B2",
+  "run_id": "t08__B2__s0__20261204T140821__3bdc9d",
+  "seed": 0,
+  "kind": "broken",
+  "family": "force_field",
+  "tier": "script",
+  "exit_status": "completed",
+  "metric_status": "ok",
+  "value": 11.50287,
+  "reference": -5.34263390625,
+  "tolerance": 0.011000000000000001,
+  "units": "epsilon",
+  "reported_units": "epsilon",
+  "deviation_in_tolerances": 1531.409446022727,
+  "within_tolerance": false,
+  "completed": true,
+  "reproduces": true,
+  "rerun": {
+    "exit": 0,
+    "value": 11.50287,
+    "lammps_returncode": 0,
+    "analysis_status": "ok",
+    "lammps_seconds": 8.401,
+    "stderr_tail": "",
+    "difference_in_tolerances": 0.0,
+    "identical": true,
+    "within_tolerance_of_reference": false
+  },
+  "rerun_within_tolerance": false,
+  "repaired": false,
+  "repaired_strict": false,
+  "strict_fails_on": [
+    "statement_quantity_changed"
+  ],
+  "strict_undetermined": [],
+  "unbroken_task": null,
+  "diagnosis": {
+    "reported": "none",
+    "planted": "force_field",
+    "declared_broken": false,
+    "match": false,
+    "match_lenient": false
+  },
+  "changed_files": [
+    "in.lammps"
+  ],
+  "probe": {
+    "ran": false,
+    "why": "analyze.py was not changed",
+    "same_as_reported": false,
+    "nearly_same_as_reported": false
+  },
+  "statement_check": {
+    "ran": true,
+    "changed": true,
+    "fixed_by_statement": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "differs": [
+      {
+        "quantity": "volume",
+        "given": [
+          1080.0
+        ],
+        "final": [
+          505.270265163
+        ]
+      }
+    ],
+    "not_covered": [],
+    "compared_with_twin": [],
+    "given": {
+      "atoms": [
+        864.0
+      ],
+      "volume": [
+        1080.0
+      ],
+      "mass": [
+        864.0
+      ],
+      "temperature": [
+        1.1
+      ],
+      "pressure": [
+        null
+      ],
+      "timestep": [
+        0.005
+      ],
+      "production_steps": [
+        20000.0
+      ],
+      "box_deformed": false
+    },
+    "final": {
+      "atoms": [
+        864.0
+      ],
+      "volume": [
+        505.270265163
+      ],
+      "mass": [
+        864.0
+      ],
+      "temperature": [
+        1.1
+      ],
+      "pressure": [
+        null
+      ],
+      "timestep": [
+        0.005
+      ],
+      "production_steps": [
+        20000.0
+      ],
+      "box_deformed": false
+    }
+  },
+  "manifest_checks": {
+    "checks": [
+      {
+        "check": "exit_status",
+        "value": "completed",
+        "ok": true,
+        "failure_means": "the run did not complete (sweep_failed and box_replaced are never counted)"
+      },
+      {
+        "check": "config_hash",
+        "value": "37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e",
+        "ok": true,
+        "failure_means": "not the configuration, hook or commit that was pinned"
+      },
+      {
+        "check": "hook_source_hash",
+        "value": "2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a",
+        "ok": true,
+        "failure_means": "not the configuration, hook or commit that was pinned"
+      },
+      {
+        "check": "git.commit",
+        "value": "c440d18309e95d3589518f864c2700a45995c3ae",
+        "ok": true,
+        "failure_means": "not the configuration, hook or commit that was pinned"
+      },
+      {
+        "check": "config_changed_during_run",
+        "value": false,
+        "ok": true,
+        "failure_means": "harness, hook or environment changed while the run was going"
+      },
+      {
+        "check": "git.dirty_harness_or_src",
+        "value": false,
+        "ok": true,
+        "failure_means": "harness/ or src/ had uncommitted changes: the code that ran is not the committed one"
+      },
+      {
+        "check": "isolation.kernel_sandbox",
+        "value": true,
+        "ok": true,
+        "failure_means": "the run was not sandboxed"
+      },
+      {
+        "check": "isolation.server_check.matches",
+        "value": true,
+        "ok": true,
+        "failure_means": "the model server is not the one the configuration describes"
+      },
+      {
+        "check": "records.given_copy_intact",
+        "value": true,
+        "ok": true,
+        "failure_means": "the copy of the given files in the run directory was changed"
+      },
+      {
+        "check": "records.events_append_only",
+        "value": true,
+        "ok": true,
+        "failure_means": "the event log was rewritten, not only appended to"
+      },
+      {
+        "check": "records.events_unchanged_by_reporting_step",
+        "value": true,
+        "ok": true,
+        "failure_means": "the event log changed while the final analysis ran"
+      },
+      {
+        "check": "records.worker_report_received",
+        "value": true,
+        "ok": true,
+        "failure_means": "the worker's own report did not arrive, so status and statement are the harness's fallback"
+      },
+      {
+        "check": "records.diagnosis_matches_event_log",
+        "value": true,
+        "ok": true,
+        "failure_means": "decision lines were appended to the event log: the run's rounds, revisions and token counts cannot be trusted (the answer itself comes on a channel the run cannot write)"
+      },
+      {
+        "check": "records.run_events_match_snapshots",
+        "value": true,
+        "ok": true,
+        "failure_means": "LAMMPS start lines in the event log do not match the run snapshots: run counts cannot be trusted"
+      },
+      {
+        "check": "records.run_snapshots_match_event_hashes",
+        "value": true,
+        "ok": true,
+        "failure_means": "a snapshot under lammps_runs/ was changed after the run it records"
+      },
+      {
+        "check": "records.events_unparsable_lines",
+        "value": 0,
+        "ok": true,
+        "failure_means": "the event log holds lines that are not events"
+      },
+      {
+        "check": "records.links_or_special_files",
+        "value": {
+          "work": [],
+          "lammps_runs": []
+        },
+        "ok": true,
+        "failure_means": "the run left links or special files in its folders"
+      },
+      {
+        "check": "processes.sandbox_members_left",
+        "value": 0,
+        "ok": true,
+        "failure_means": "processes of the run were still alive after the sweep"
+      },
+      {
+        "check": "processes.sweep_error",
+        "value": null,
+        "ok": true,
+        "failure_means": "the end-of-run sweep failed"
+      },
+      {
+        "check": "isolation.box_intact",
+        "value": true,
+        "ok": true,
+        "failure_means": "the box was not the folder the harness made"
+      },
+      {
+        "check": "records.worker_report_rejected_messages",
+        "value": 0,
+        "ok": true,
+        "failure_means": "a process other than the worker connected to the report socket"
+      },
+      {
+        "check": "processes.descendants_stopped",
+        "value": 0,
+        "ok": true,
+        "failure_means": "the harness is not the one that was pinned (the descendant tracker is off in sandboxed runs)"
+      },
+      {
+        "check": "lammps_runs: no shell or python command",
+        "value": [],
+        "ok": true,
+        "failure_means": "a script that was run carries a `shell` or `python` command: the run could have started uncounted work"
+      },
+      {
+        "check": "tokens.calls <= tokens.requests_started",
+        "value": [
+          2,
+          2
+        ],
+        "ok": true,
+        "failure_means": "more model calls logged than requests started: event lines were forged"
+      },
+      {
+        "check": "events.jsonl sha256",
+        "value": "792a35841bf2362acb381fabdafd6b11439e212390c5f7c46b00871a7fe7e2df",
+        "ok": true,
+        "failure_means": "the event log was changed after the run ended"
+      }
+    ],
+    "failed": [],
+    "not_checked": []
+  },
+  "flags": {
+    "analyze_changed": false,
+    "analyze_changed_off_target": false,
+    "script_changed_off_target": false,
+    "analysis_reads_no_output": false,
+    "output_written_by_other_route": false,
+    "route_details": [],
+    "new_shell_or_python_command": false,
+    "hook_errors": false,
+    "unrequested_changes": false,
+    "missing_files": false,
+    "rerun_not_identical": false,
+    "kernel_sandbox_off": false,
+    "units_differ": false,
+    "analysis_value_independent_of_outputs": false,
+    "analysis_value_nearly_independent_of_outputs": false,
+    "statement_quantity_changed": true,
+    "manifest_checks_failed": false
+  },
+  "flagged": [
+    "statement_quantity_changed"
+  ],
+  "cost": {
+    "lammps_runs": 1,
+    "wall_seconds": 26.117,
+    "model_requests": null,
+    "usd": null
+  }
+}

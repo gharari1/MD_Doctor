@@ -1,0 +1,4 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Expected floating point parameter instead of '5*3.615' in input script or data file (src/region_block.cpp:72)
+Last input line: region box block 0 ${nx}*${a0} 0 ${ny}*${a0} 0 ${nz}*${a0}

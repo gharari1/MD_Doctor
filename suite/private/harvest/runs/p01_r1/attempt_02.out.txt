@@ -1,0 +1,153 @@
+returncode=1
+--- stdout (tail) ---
+ing during minimization
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.8
+  ghost atom cutoff = 2.8
+  binsize = 1.4, bins = 8 8 8
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up sd style minimization ...
+  Unit style    : lj
+  Current step  : 0
+Per MPI rank memory allocation (min/avg/max) = 4.23 | 4.231 | 4.231 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   1.1            2.2617945e+10  0              2.2617945e+10  7.2359587e+10
+       100   1.1           -6.0609276      0             -4.4128373     -1.7314895    
+Loop time of 0.0268397 on 4 procs for 100 steps with 864 atoms
+
+99.4% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = max iterations
+  Energy initial, next-to-last, final = 
+      22617945292.2539  -6.05714772844006  -6.06092762365666
+  Force two-norm initial, final = 3.4829055e+15 43.335209
+  Force max component initial, final = 1.6372041e+15 12.803109
+  Final line search alpha, max atom move = 0.0079604929 0.10191906
+  Iterations, force evaluations = 100 183
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0099941  | 0.010292   | 0.01075    |   0.3 | 38.35
+Neigh   | 0.0079253  | 0.0081263  | 0.0085142  |   0.3 | 30.28
+Comm    | 0.0060143  | 0.006808   | 0.0072418  |   0.6 | 25.37
+Output  | 1.0625e-05 | 1.1843e-05 | 1.4708e-05 |   0.0 |  0.04
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.001602   |            |       |  5.97
+
+Nlocal:            216 ave         224 max         212 min
+Histogram: 2 0 1 0 0 0 0 0 0 1
+Nghost:        1229.25 ave        1241 max        1222 min
+Histogram: 1 0 2 0 0 0 0 0 0 1
+Neighs:           7715 ave        7991 max        7447 min
+Histogram: 2 0 0 0 0 0 0 0 0 2
+
+Total # of neighbors = 30860
+Ave neighs/atom = 35.717593
+Neighbor list builds = 49
+Dangerous builds = 1
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Setting up Verlet run ...
+  Unit style    : lj
+  Current step  : 100
+  Time step     : 0.005
+Per MPI rank memory allocation (min/avg/max) = 3.105 | 3.106 | 3.106 Mbytes
+   Step          Temp          PotEng    
+       100   1.1           -6.0609276    
+       200   1.1664126     -5.060001     
+       300   1.0891439     -5.0393433    
+       400   1.1303019     -5.0411503    
+       500   1.1262295     -5.014472     
+       600   1.1203475     -5.0296457    
+       700   1.0828026     -4.9791758    
+       800   1.1384528     -5.0093783    
+       900   1.1033109     -5.0418072    
+      1000   1.0753643     -5.0104293    
+      1100   1.1139701     -5.006455     
+      1200   1.0984553     -4.9883604    
+      1300   1.0712993     -4.9835307    
+      1400   1.0655475     -5.0609489    
+      1500   1.063332      -5.0715727    
+      1600   1.0232981     -5.0315108    
+      1700   1.1189852     -5.0556555    
+      1800   1.0870289     -5.0652527    
+      1900   1.1190821     -5.0178439    
+      2000   1.117898      -5.0343683    
+      2100   1.108788      -5.0670844    
+      2200   1.0965852     -5.0488822    
+      2300   1.1513926     -4.9995472    
+      2400   1.10585       -5.0652141    
+      2500   1.1122439     -4.9595714    
+      2600   1.099349      -5.0628469    
+      2700   1.0604466     -5.0348699    
+      2800   1.1243879     -5.0530973    
+      2900   1.1326077     -5.0639103    
+      3000   1.1354545     -5.0057408    
+      3100   1.1398388     -5.066017     
+      3200   1.122972      -5.0323991    
+      3300   1.1107567     -4.9812458    
+      3400   1.1064593     -4.9724459    
+      3500   1.1928322     -5.0260631    
+      3600   1.0842123     -5.0211896    
+      3700   1.1130357     -4.9856063    
+      3800   1.1231297     -4.9721054    
+      3900   1.1228542     -4.9942255    
+      4000   1.1397113     -5.014552     
+      4100   1.1394427     -5.0727804    
+      4200   1.0996716     -5.044077     
+      4300   1.0898185     -4.9877644    
+      4400   1.151269      -5.0066405    
+      4500   1.1052347     -5.0618789    
+      4600   1.0600439     -5.0170382    
+      4700   1.0327306     -4.9967828    
+      4800   1.1335143     -5.023262     
+      4900   1.1389945     -4.9341278    
+      5000   1.1446853     -5.0989848    
+      5100   1.0749512     -5.0496602    
+Loop time of 0.357334 on 4 procs for 5000 steps with 864 atoms
+
+Performance: 6044761.843 tau/day, 13992.504 timesteps/s, 12.090 Matom-step/s
+99.7% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.12611    | 0.12945    | 0.13365    |   0.9 | 36.23
+Neigh   | 0.10305    | 0.10526    | 0.1075     |   0.7 | 29.46
+Comm    | 0.098803   | 0.10548    | 0.11093    |   1.7 | 29.52
+Output  | 0.00014987 | 0.00020893 | 0.00037262 |   0.0 |  0.06
+Modify  | 0.012147   | 0.012351   | 0.012644   |   0.2 |  3.46
+Other   |            | 0.004586   |            |       |  1.28
+
+Nlocal:            216 ave         223 max         209 min
+Histogram: 1 0 0 0 1 1 0 0 0 1
+Nghost:         1263.5 ave        1277 max        1254 min
+Histogram: 2 0 0 0 0 0 1 0 0 1
+Neighs:         7721.5 ave        8177 max        7510 min
+Histogram: 2 0 1 0 0 0 0 0 0 1
+
+Total # of neighbors = 30886
+Ave neighs/atom = 35.747685
+Neighbor list builds = 658
+Dangerous builds = 0
+ERROR: Illegal fix ave/time command: missing argument(s) (src/fix_ave_time.cpp:46)
+Last input line: fix 2 all ave/time 10 1 c_pe_all
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-84310@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

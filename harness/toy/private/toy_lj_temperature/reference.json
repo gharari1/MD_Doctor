@@ -1,0 +1,32 @@
+{
+  "task_id": "toy_lj_temperature",
+  "metric": "potential_energy_per_atom",
+  "units": "epsilon",
+  "reference": -5.112235,
+  "seed_std": 0.001058,
+  "tolerance": 0.02,
+  "tolerance_rule": "max(5 * seed standard deviation, 0.02); a placeholder for the toy task only",
+  "seeds": [
+    4928459,
+    11,
+    222,
+    3333,
+    44444
+  ],
+  "correct_values": [
+    -5.111617,
+    -5.112221,
+    -5.112937,
+    -5.113542,
+    -5.110859
+  ],
+  "broken_values": [
+    -4.324899,
+    -4.324458,
+    -4.333552,
+    -4.328093,
+    -4.319196
+  ],
+  "broken_outside_tolerance_for_every_seed": true,
+  "mpi_procs": 4
+}

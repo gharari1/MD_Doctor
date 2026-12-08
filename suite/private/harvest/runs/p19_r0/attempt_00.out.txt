@@ -1,0 +1,17 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Mass command before simulation box is defined
+For more information see https://docs.lammps.org/err0033 (src/input.cpp:1635)
+Last input line: mass 1 63.546
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-93204@1,0]
+   Exit code:    1
+--------------------------------------------------------------------------
+

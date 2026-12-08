@@ -1,0 +1,27 @@
+units metal
+boundary p p p
+atom_style atomic
+log ./log.lammps
+timestep 1.0
+
+lattice fcc 3.6153 units metal
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 1 box
+
+mass 1 63.546
+
+pair_style eam Cu_u3.eam
+pair_coeff * * Cu_u3.eam
+
+velocity all create 300.0 12345 mom yes rot yes
+
+fix 1 all npt temp 300.0 300.0 100.0 pressure 100000.0 100000.0 1000.0 iso
+
+variable a equal lx/5
+fix 2 all ave/time 1000 1000 10000 v_a
+
+thermo 100
+run 20000
+
+print "Time-averaged lattice constant (Angstrom): ${v_2_1}"

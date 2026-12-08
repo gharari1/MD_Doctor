@@ -1,0 +1,33 @@
+units lj
+atom_style atomic
+boundary p p p
+log ./log.lammps
+timestep 0.005
+
+lattice fcc 1.709976
+region box block 0 6 0 6 0 6
+create_box 1 box
+create_atoms 1 region box
+mass 1 1.0
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+pair_modify tail no
+
+neighbor 2.5 bin
+neigh_modify delay 0 every 1
+
+thermo 100
+
+velocity all create 1.1 12345 dist gaussian mom yes rot yes
+fix 1 all nvt temp 1.1 1.1 0.5
+run 5000
+unfix 1
+
+neighbor 1.5 bin
+neigh_modify every 1 delay 0 check yes
+compute cn all property/atom nn
+fix 2 all ave/time 100 100 10000 c_cn[1] file coord.dat ave yes
+run 10000
+unfix 2
+uncompute cn

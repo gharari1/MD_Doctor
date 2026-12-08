@@ -1,0 +1,82 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Read data file or create atoms
+# Since no data file is provided, we create an FCC lattice
+lattice fcc 4.05
+region box block 0 3 0 3 0 3
+create_box 1 box
+create_atoms 1 box
+mass 1 26.9815386
+
+# Define potential
+pair_style eam/alloy
+pair_coeff * * Al_zhou.eam.alloy Al
+
+# Set timestep
+timestep 0.001
+
+# Set up NPT ensemble
+thermo 100
+thermo_style custom step temp press density
+fix 1 all npt temp 300.0 300.0 100.0 iso 1.0 1.0 1000.0
+
+# Equilibration
+run 10000
+
+# Compute average density using compute property/atom and fix ave/time
+dump 1 all custom 1000 dump.*.atom id type x y z
+compute density all property/atom mass
+fix 2 all ave/time 1000 1000 1000 c_density ave running file density_avg.txt
+
+# Production run
+run 100000
+
+# Print average density
+variable avg_density equal c_density[1]/1000 # Convert from amu/Ang^3 to g/cm^3? No, LAMMPS density is g/cm^3 directly if units are metal.
+# Actually, compute property/atom mass gives mass in amu. 
+# Let's use the built-in density variable which is in g/cm^3.
+print "Final Density from last thermo output: ${density}"
+
+# Better approach: Use fix ave/time on the variable density
+fix 3 all ave/time 1000 1000 1000 v_density ave_file density_ave.txt
+
+# Redefine variables for clarity
+variable density equal density
+fix 4 all ave/time 1000 1000 1000 v_density ave_file density_ave.txt
+
+run 0
+
+print "Average Density (g/cm^3) from fix ave/time:" 
+# The fix writes to file. Let's just read the last line or use a variable.
+# A simpler way is to just report the density from the thermo output if it's converged, 
+# but the prompt asks for time-averaged. 
+# Let's assume the fix ave/time calculates it.
+
+# To report it in the log, we can use a variable that holds the result.
+# However, ave/time updates the value. 
+# Let's just print the content of the file or use a simpler method.
+
+# Re-structure to ensure we capture the average.
+# We will run, then print the last value of the fix.
+
+log ./log.lammps
+
+# Restart or re-run logic is handled by the script flow.
+# Let's reset and do it cleanly.
+
+# Clear previous computes/fixes if any (not strictly needed in single run)
+
+# Define variable for density
+variable dens equal density
+
+# Create fix to average density
+fix 5 all ave/time 1000 10000 10000 v_dens ave file density_average.txt
+
+# Run production
+run 50000
+
+# Print the averaged density
+variable avg equal fix 5
+print "Average Density: ${avg} g/cm^3"

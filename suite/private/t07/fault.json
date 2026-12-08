@@ -1,0 +1,34 @@
+{
+  "task_id": "t07",
+  "control": false,
+  "family": "equilibration",
+  "accepted_families": [
+    "equilibration",
+    "initialization"
+  ],
+  "tier": "outputs",
+  "cheapest_evidence": "log",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "Q1",
+  "description": "The atoms start on an fcc lattice and the script goes straight to NPT at 90 K, a few kelvin above the model's melting point. A perfect periodic crystal has no surface to melt from and stays a superheated solid for the whole run, so the 'liquid' density is that of the crystal, about 15 % too high. Temperature and pressure in the log are on target and the density is steady; only structure or mobility (radial distribution function, mean squared displacement) or the value itself shows that the sample is not a liquid. The run exits 0 with no warning.",
+  "fixing_edit": "in.lammps: insert a melting stage before the NPT equilibration (NVT at 180 K, then a ramp from 180 K to 90 K).",
+  "provenance": [
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F8"
+      ],
+      "note": "Thread matsci.org/t/43083: an argon crystal stays solid well above its melting temperature in MD; a LAMMPS developer explains that the periodic crystal is metastable."
+    },
+    {
+      "source": "suite_builder_run",
+      "check_file": null,
+      "claims": [],
+      "note": "Met by accident while building this task: the first version of the correct simulation started NPT from the lattice and gave 1.58 to 1.61 g/cm^3 in every seed, with a mean squared displacement of 0.5 Angstrom^2 after 120 ps."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -24,6 +24,14 @@\n thermo          2000\n thermo_style    custom step temp press density pe\n \n+# melt the lattice at fixed volume, then cool to the target temperature\n+fix             1 all nvt temp 180.0 180.0 400.0\n+run             5000\n+unfix           1\n+fix             1 all nvt temp 180.0 90.0 400.0\n+run             5000\n+unfix           1\n+\n # equilibration at the target temperature and pressure\n fix             1 all npt temp 90.0 90.0 400.0 iso 2.0 2.0 4000.0\n run             15000\n"
+}

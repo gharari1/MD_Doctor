@@ -1,0 +1,79 @@
+units metal
+atom_style atomic
+boundary p p p
+log ./log.lammps
+
+# Create an FCC lattice of Ni
+# Number of atoms = 500
+# FCC has 4 atoms per unit cell
+# N_cells = 500 / 4 = 125
+# We can use nx=ny=nz=5, since 5*5*5*4 = 500 atoms
+lattice fcc 3.5235
+region box block 0 5 0 5 0 5
+create_box 1 box
+create_atoms 1 box
+
+# Set mass
+mass 1 58.6934
+
+# Pair style and coefficients must come AFTER the box is defined
+pair_style eam
+pair_coeff 1 1 Ni_u3.eam
+
+# Time step
+timestep 0.001
+
+# Thermostat and barostat settings
+# iso 0.0 0.0 1000.0 -> iso pressure target 0, damping 1000 (metal units: bar, fs or ps? metal units use bar and femtoseconds)
+# Actually, in metal units, time is femtoseconds, pressure is bars.
+# NPT damping: temp damping time is in timesteps (or time units? LAMMPS docs say: 'The time constant for the thermostat is in units of time.' For metal, this is fs? No, usually timesteps for the fix itself? Let's check.
+# LAMMPS fix npt: 'tstyle iso target press damp'
+# If units is metal, time is femtoseconds. So damping should be in fs? 
+# Wait, LAMMPS manual for NPT: 'damp' is the damping parameter. For 'iso', it's the time constant for the barostat/thermostat in units of time? Or timesteps?
+# Actually, for fix npt, the damping parameters are specified in units of time. In metal units, time is femtoseconds.
+# So 100.0 and 1000.0 are in femtoseconds. 
+# However, often people use timesteps. Let's stick to a reasonable value. 
+# A common practice is to use a damping time constant that is several times the timestep. 
+# Let's use 1000 timesteps worth of time constant? 
+# If I use 100.0 in metal units, it is 100 fs. With dt=1 fs, that's 100 steps. That's very stiff.
+# Let's use larger values to avoid instability. 10000 fs and 100000 fs? 
+# Or simply use 'tstep' style if available? No, metal units don't support 'tstep'.
+# Let's use 'iso 0.0 0.0 10000.0' and 'iso 0.0 0.0 100000.0' (in fs). 
+# This corresponds to 10000 steps and 100000 steps. This is smoother.
+
+fix 1 all npt temp 600.0 600.0 10000.0 iso 0.0 0.0 100000.0
+
+# Equilibration run
+run 50000
+
+# Production run to compute average lattice constant
+# We define variables for the box lengths
+variable lx equal lx
+variable ly equal ly
+variable lz equal lz
+
+# fix ave/time: nevery nrepeat nfreq 
+# nevery: accumulate every 'nevery' steps
+# nrepeat: print average every 'nrepeat' accumulations? No.
+# Syntax: fix ID group-ID ave/time n1 n2 n3 v1 v2 ... style args
+# n1: number of steps between accumulations
+# n2: number of accumulations in each averaging window
+# n3: number of output intervals
+# Average is calculated over n1 * n2 steps.
+# We want to average over a long production run. 
+# Let's run 10000 steps of production.
+# We can set n1=1, n2=10000, n3=1. This will output one average over the entire 10000 steps.
+# But n3 is the number of times to output. If we just want the final average, we can use n3=1.
+# However, we need to ensure n2 is a multiple of n1? No, n2 is the count of accumulations.
+# Let's try: fix 2 all ave/time 1 10000 1 v_lx v_ly v_lz ave one file lattice_constant.dat
+# This will average over 10000 steps and write 1 line at the end.
+
+fix 2 all ave/time 1 10000 1 v_lx v_ly v_lz ave one file lattice_constant.dat
+
+run 10000
+
+print "Simulation complete. Average lattice constant is the average of lx, ly, lz from lattice_constant.dat."
+print "Please check lattice_constant.dat for the final average values."
+
+unfix 2
+unfix 1

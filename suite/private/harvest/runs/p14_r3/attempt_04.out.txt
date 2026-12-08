@@ -1,0 +1,84 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (0 0 0) to (30 30 30)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (30 30 30)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6.95
+  ghost atom cutoff = 6.95
+  binsize = 3.475, bins = 9 9 9
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up cg style minimization ...
+  Unit style    : metal
+  Current step  : 0
+WARNING: A per-atom density exceeded rhomax of EAM potential table - a linear extrapolation to the energy was made (src/MANYBODY/pair_eam.cpp:335)
+Per MPI rank memory allocation (min/avg/max) = 4.446 | 4.446 | 4.446 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   1600           2164.4043      0              2267.6056      211550.47    
+       100   1600          -1056.5952      0             -953.3939      -17998.369    
+Loop time of 0.0118155 on 4 procs for 100 steps with 500 atoms
+
+99.7% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = max iterations
+  Energy initial, next-to-last, final = 
+      2164.40430594545  -1056.59003913067  -1056.59519963474
+  Force two-norm initial, final = 18685.536 113.54175
+  Force max component initial, final = 7562.2488 56.88169
+  Final line search alpha, max atom move = 0.00078300711 0.044538768
+  Iterations, force evaluations = 100 249
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0062989  | 0.0065267  | 0.0066962  |   0.2 | 55.24
+Neigh   | 0.00010433 | 0.00011118 | 0.00012346 |   0.0 |  0.94
+Comm    | 0.0035268  | 0.0036685  | 0.0038654  |   0.2 | 31.05
+Output  | 8.958e-06  | 1.0729e-05 | 1.5666e-05 |   0.0 |  0.09
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.001498   |            |       | 12.68
+
+Nlocal:            125 ave         132 max         115 min
+Histogram: 1 0 0 0 0 0 1 1 0 1
+Nghost:         543.25 ave         554 max         534 min
+Histogram: 1 1 0 0 0 0 0 1 0 1
+Neighs:        1631.75 ave        1763 max        1388 min
+Histogram: 1 0 0 0 0 0 1 0 0 2
+
+Total # of neighbors = 6527
+Ave neighs/atom = 13.054
+Neighbor list builds = 1
+Dangerous builds = 0
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 100
+  Time step     : 0.002
+WARNING: A per-atom density exceeded rhomax of EAM potential table - a linear extrapolation to the energy was made (src/MANYBODY/pair_eam.cpp:335)
+Per MPI rank memory allocation (min/avg/max) = 3.321 | 3.321 | 3.322 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+       100   1600          -1056.5952      0             -953.3939      -17998.369      27000        
+ERROR: Lost atoms: original 500 current 310
+For more information see https://docs.lammps.org/err0008 (src/thermo.cpp:526)
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-86468@1,3]
+   Exit code:    1
+--------------------------------------------------------------------------
+

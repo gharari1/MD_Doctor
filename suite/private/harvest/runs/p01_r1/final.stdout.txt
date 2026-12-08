@@ -1,0 +1,65 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (0 0 0) to (10.2607 10.2607 10.2607)
+  1 by 2 by 2 MPI processor grid
+Created 864 atoms
+  using lattice units in orthogonal box = (0 0 0) to (10.2607 10.2607 10.2607)
+  create_atoms CPU = 0.000 seconds
+Switching to 'neigh_modify every 1 delay 0 check yes' setting during minimization
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.8
+  ghost atom cutoff = 2.8
+  binsize = 1.4, bins = 8 8 8
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up sd style minimization ...
+  Unit style    : lj
+  Current step  : 0
+Per MPI rank memory allocation (min/avg/max) = 4.23 | 4.231 | 4.231 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   1.1            2.2617945e+10  0              2.2617945e+10  7.2359587e+10
+       100   1.1           -6.0609276      0             -4.4128373     -1.7314895    
+Loop time of 0.0257654 on 4 procs for 100 steps with 864 atoms
+
+99.5% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = max iterations
+  Energy initial, next-to-last, final = 
+      22617945292.2539  -6.05714772844006  -6.06092762365666
+  Force two-norm initial, final = 3.4829055e+15 43.335209
+  Force max component initial, final = 1.6372041e+15 12.803109
+  Final line search alpha, max atom move = 0.0079604929 0.10191906
+  Iterations, force evaluations = 100 183
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.009607   | 0.0099348  | 0.010349   |   0.3 | 38.56
+Neigh   | 0.0072808  | 0.0076983  | 0.0083135  |   0.4 | 29.88
+Comm    | 0.0055294  | 0.0065759  | 0.0071499  |   0.8 | 25.52
+Output  | 9.667e-06  | 1.2344e-05 | 1.9542e-05 |   0.0 |  0.05
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.001544   |            |       |  5.99
+
+Nlocal:            216 ave         224 max         212 min
+Histogram: 2 0 1 0 0 0 0 0 0 1
+Nghost:        1229.25 ave        1241 max        1222 min
+Histogram: 1 0 2 0 0 0 0 0 0 1
+Neighs:           7715 ave        7991 max        7447 min
+Histogram: 2 0 0 0 0 0 0 0 0 2
+
+Total # of neighbors = 30860
+Ave neighs/atom = 35.717593
+Neighbor list builds = 49
+Dangerous builds = 1
+ERROR: No values from computes, fixes, or variables used in fix ave/time command (src/fix_ave_time.cpp:71)
+Last input line: fix 2 all ave/time 10 100 50000 file results.dat c_pe_all 
+                                                 ^^^^

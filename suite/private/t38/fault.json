@@ -1,0 +1,43 @@
+{
+  "task_id": "t38",
+  "control": false,
+  "family": "ensemble_thermostat",
+  "accepted_families": [
+    "ensemble_thermostat"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "E2 (second instance; replaces E3)",
+  "description": "The fluid is thermostatted with `fix langevin` at a damping time of 0.1 tau during the production run in which diffusion is measured. A Langevin thermostat adds friction and random kicks to every atom; at this coupling the friction, not the collisions between atoms, limits how far an atom travels, and the diffusion coefficient comes out at well under half its value. Temperature and energies look normal.",
+  "fixing_edit": "in.lammps: thermostat with `fix nvt` (or run the production at constant energy, or use a damping time of tens of tau) instead of `fix langevin ... 0.1`.",
+  "provenance": [
+    {
+      "source": "maginn2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "M3"
+      ],
+      "note": "Thermostats can perturb the dynamics; production for transport properties should be at constant energy or with a thermostat known not to disturb them."
+    },
+    {
+      "source": "braun2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "B4"
+      ],
+      "note": "Thermostats, stochastic ones especially, change the dynamics, so dynamical properties need care."
+    },
+    {
+      "source": "basconi2013",
+      "check_file": "provenance/checks/journals.json",
+      "claims": [
+        "T1"
+      ],
+      "note": "Abstract only: thermostats that randomize velocities reduce diffusion when strongly coupled."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -19,8 +19,7 @@\n \n velocity        all create 1.30 915013 mom yes rot yes dist gaussian\n timestep        0.004\n-fix             1 all nve\n-fix             2 all langevin 1.30 1.30 0.1 915014\n+fix             1 all nvt temp 1.30 1.30 0.4\n thermo          10000\n \n # equilibration\n"
+}

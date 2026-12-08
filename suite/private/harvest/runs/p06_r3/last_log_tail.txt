@@ -1,0 +1,82 @@
+
+# Create initial configuration
+lattice fcc 0.87
+Lattice spacing in x,y,z = 1.6628264 1.6628264 1.6628264
+region box block 0 4 0 4 0 4
+create_box 1 box
+Created orthogonal box = (0 0 0) to (6.6513056 6.6513056 6.6513056)
+  1 by 2 by 2 MPI processor grid
+create_atoms 1 box
+Created 256 atoms
+  using lattice units in orthogonal box = (0 0 0) to (6.6513056 6.6513056 6.6513056)
+  create_atoms CPU = 0.000 seconds
+
+# Set mass and potential parameters
+mass 1 1.0
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+
+# Neighbor list settings
+neigh_modify delay 5 every 1 check yes
+
+# Setup thermostats and timestepping
+velocity all create 1.1 546234 dist gaussian
+timestep 0.005
+
+# Equilibration run
+fix 1 all nvt temp 1.1 1.1 0.1
+thermo 1000
+thermo_style custom step temp pe ke press density
+run 5000
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 5 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.8
+  ghost atom cutoff = 2.8
+  binsize = 1.4, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.095 | 3.095 | 3.095 Mbytes
+   Step          Temp          PotEng         KinEng         Press         Density    
+         0   1.1           -6.9906839      1.6435547     -5.1648811      0.87         
+      1000   1.1830326     -5.3706719      1.7676171      3.6418         0.87         
+      2000   1.0971188     -5.3824297      1.6392497      3.7524401      0.87         
+      3000   1.1589402     -5.3059428      1.7316196      4.1220643      0.87         
+      4000   1.0747393     -5.4181637      1.6058116      3.3306991      0.87         
+      5000   1.1688456     -5.4179763      1.7464197      3.4882088      0.87         
+Loop time of 0.153976 on 4 procs for 5000 steps with 256 atoms
+
+Performance: 14028119.440 tau/day, 32472.499 timesteps/s, 8.313 Matom-step/s
+99.7% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.040174   | 0.040721   | 0.041364   |   0.2 | 26.45
+Neigh   | 0.03265    | 0.03293    | 0.033282   |   0.1 | 21.39
+Comm    | 0.068581   | 0.069882   | 0.071137   |   0.4 | 45.38
+Output  | 3.9126e-05 | 4.7272e-05 | 7.1084e-05 |   0.0 |  0.03
+Modify  | 0.0062366  | 0.0066843  | 0.0071106  |   0.5 |  4.34
+Other   |            | 0.003712   |            |       |  2.41
+
+Nlocal:             64 ave          66 max          63 min
+Histogram: 2 0 0 1 0 0 0 0 0 1
+Nghost:         768.75 ave         778 max         760 min
+Histogram: 1 1 0 0 0 0 0 1 0 1
+Neighs:        2472.25 ave        2564 max        2337 min
+Histogram: 1 0 0 0 0 1 0 0 1 1
+
+Total # of neighbors = 9889
+Ave neighs/atom = 38.628906
+Neighbor list builds = 603
+Dangerous builds = 0
+unfix 1
+
+# Define computation for coordination number
+compute cn all coordinate/number 1.5
+ERROR: Unrecognized compute style 'coordinate/number' (src/modify.cpp:1298)

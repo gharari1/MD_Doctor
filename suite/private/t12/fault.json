@@ -1,0 +1,52 @@
+{
+  "task_id": "t12",
+  "control": false,
+  "family": "force_field",
+  "accepted_families": [
+    "force_field"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "F1",
+  "description": "The statement asks for the Lennard-Jones model with long-range tail corrections to energy and pressure. The given script has no `pair_modify tail yes`, and LAMMPS's default is no correction. Without the (negative) pressure correction the barostat settles at a density about 7 % too low. The run exits 0 with no warning.",
+  "fixing_edit": "in.lammps: add `pair_modify tail yes` after the pair_coeff line.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L4.1",
+        "L4.2"
+      ],
+      "note": "pair_modify page: `tail yes` adds a long-range van der Waals correction to energy and pressure; the default is `tail no`."
+    },
+    {
+      "source": "braun2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "B5"
+      ],
+      "note": "Dispersion interactions cut at a finite distance need a long-range correction to energy and pressure (confirmed as 'partly': the paper names energy and pressure, not density)."
+    },
+    {
+      "source": "schappals2017",
+      "check_file": "provenance/checks/journals.json",
+      "claims": [
+        "R2"
+      ],
+      "note": "Round-robin study: cutoffs and long-range corrections are in its list of possible reasons for densities that differ between groups."
+    },
+    {
+      "source": "harvest",
+      "check_file": "provenance/checks/harvest_claims.json",
+      "claims": [
+        "H3"
+      ],
+      "note": "Unmodified LammpsAgent left the tail correction out in 6 of 9 scripts written for prompts that ask for it."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -13,6 +13,7 @@\n \n pair_style      lj/cut 2.5\n pair_coeff      1 1 1.0 1.0\n+pair_modify     tail yes\n \n neighbor        0.3 bin\n neigh_modify    every 1 delay 0 check yes\n"
+}

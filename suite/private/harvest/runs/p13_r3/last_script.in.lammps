@@ -1,0 +1,54 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Define lattice and create initial configuration
+variable lattice equal 3.61
+variable na equal 5
+variable nb equal 5
+variable nc equal 5
+
+lattice fcc ${lattice}
+region box block 0 ${na} 0 ${nb} 0 ${nc} units lattice
+create_atoms 1 region box
+
+# Define potential
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+# Neighbors
+neighbor 2.0
+neigh_modify delay 0 every 1 check yes
+
+# Time step
+timestep 0.001
+
+# Logging
+log ./log.lammps
+
+# Thermodynamics output
+thermo 100
+thermo_style custom step temp press density
+
+# Initial velocities
+velocity all create 1600 492845 dist gaussian
+
+# Equilibration in NPT ensemble
+fix 1 all npt temp 1600 1600 0.1 press 0 0 1.0
+run 5000
+
+# Production run with averaging
+variable density equal density
+
+# Average density over the production run
+# 100 steps interval, 500 samples total (50000 steps), file output
+fix 2 all ave/time 100 500 50000 v_density file density.dat mode average
+
+# Continue simulation for production run
+thermo 1000
+run 50000
+
+# Print the average density
+# The fix ave/time stores the average in variables ave_f_ID
+# For fix 2, averaging 1 variable, it's av_f_1
+print "Average Density: ${av_f_1} g/cm3" file output.log

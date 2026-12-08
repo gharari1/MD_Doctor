@@ -1,0 +1,110 @@
+{
+  "task_id": "t32",
+  "metric": "potential_energy_standard_error",
+  "units": "kcal/mol",
+  "reference": 7.370651969582572e-05,
+  "seed_std": 1.909029327084491e-06,
+  "tolerance": 9.545146635422455e-06,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 1.4741303939165145e-07,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "318047"
+  ],
+  "seeds": [
+    318047,
+    670571,
+    988731,
+    636627,
+    605525,
+    851656,
+    447134,
+    107878,
+    641208,
+    210617,
+    498106,
+    502971,
+    819658,
+    819578,
+    951996,
+    736001
+  ],
+  "twin_values": [
+    7.072499243646367e-05,
+    7.73589578824693e-05,
+    7.477184138705597e-05,
+    7.367878665366942e-05,
+    7.305598151306354e-05,
+    7.382226919779192e-05,
+    7.303965988233252e-05,
+    7.683762845518168e-05,
+    7.489859439506119e-05,
+    7.271981730982231e-05,
+    7.121045020911588e-05,
+    7.14457402188966e-05,
+    7.240274801276184e-05,
+    7.529596702596992e-05,
+    7.512856878958197e-05,
+    7.291231176397383e-05
+  ],
+  "held_out_seeds": [
+    645257,
+    956714,
+    680502
+  ],
+  "held_out_twin_values": [
+    7.539266948138115e-05,
+    7.404915114783072e-05,
+    7.065531847513035e-05
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.17664996148912518,
+    0.03589588144549615,
+    0.3196599630405083
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    318047,
+    670571,
+    988731,
+    636627,
+    605525
+  ],
+  "given_values": [
+    6.601249098591767e-06,
+    4.559291753192284e-06,
+    5.2481287690410754e-06,
+    6.6224531681931465e-06,
+    6.763544727485737e-06
+  ],
+  "given_deviations_in_tolerances": [
+    7.030302745502449,
+    7.2442289871194925,
+    7.172062781385943,
+    7.028081295124443,
+    7.0132997978167975
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": 6.710287475539755e-05,
+      "deviation_in_tolerances": 0.6918327389462788,
+      "seconds": 19.87,
+      "what": "thermostat damping 1000 fs in the equilibration, another seed"
+    },
+    {
+      "name": "alt2",
+      "value": 6.974248216901562e-05,
+      "deviation_in_tolerances": 0.41529351807958453,
+      "seconds": 20.51,
+      "what": "blocks of 1000 steps instead of 500, another seed"
+    }
+  ],
+  "seconds": {
+    "twin_max": 20.51,
+    "given_max": 19.09
+  },
+  "given_warnings": []
+}

@@ -1,0 +1,5180 @@
+{
+  "all_ok": true,
+  "lammps_runs": 0,
+  "tasks": [
+    {
+      "task_id": "t01",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          416.666666667
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.003
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t02",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          864.533415171
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          0.4
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.02
+        ],
+        "production_steps": [
+          48000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              866.617493492
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.4
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              48000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              869.071393783
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.4
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.0025
+            ],
+            "production_steps": [
+              96000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              858.701988611
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.4
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              48000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t03",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          25006.6926964
+        ],
+        "mass": [
+          41899.0
+        ],
+        "temperature": [
+          130.0
+        ],
+        "pressure": [
+          10.0
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          24000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              29763.7972063
+            ],
+            "mass": [
+              41899.0
+            ],
+            "temperature": [
+              130.0
+            ],
+            "pressure": [
+              10.0
+            ],
+            "timestep": [
+              5.0
+            ],
+            "production_steps": [
+              24000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              29875.9678749
+            ],
+            "mass": [
+              41899.0
+            ],
+            "temperature": [
+              130.0
+            ],
+            "pressure": [
+              10.0
+            ],
+            "timestep": [
+              5.0
+            ],
+            "production_steps": [
+              24000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              29968.934755
+            ],
+            "mass": [
+              41899.0
+            ],
+            "temperature": [
+              130.0
+            ],
+            "pressure": [
+              10.0
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t04",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          8072.42413856
+        ],
+        "mass": [
+          13491.0
+        ],
+        "temperature": [
+          300.0
+        ],
+        "pressure": [
+          1.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8072.42413856
+            ],
+            "mass": [
+              13491.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              1.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8089.57058922
+            ],
+            "mass": [
+              13491.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              1.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8083.81106466
+            ],
+            "mass": [
+              13491.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              1.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t05",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature",
+        "timestep",
+        "production_steps"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          6998.01117892
+        ],
+        "mass": [
+          31775.0
+        ],
+        "temperature": [
+          1600.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          200000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6998.01117892
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              1600.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6998.01117892
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              1600.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6998.01117892
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              1600.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t06",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature",
+        "timestep",
+        "production_steps"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1080.0
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          1.1
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          200000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t07",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          36197.8138314
+        ],
+        "mass": [
+          34515.072
+        ],
+        "temperature": [
+          90.0
+        ],
+        "pressure": [
+          2.0
+        ],
+        "timestep": [
+          4.0
+        ],
+        "production_steps": [
+          30000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42052.1942004
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              90.0
+            ],
+            "pressure": [
+              2.0
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              41592.0988739
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              90.0
+            ],
+            "pressure": [
+              2.0
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              40686.7816696
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              90.0
+            ],
+            "pressure": [
+              2.0
+            ],
+            "timestep": [
+              2.0
+            ],
+            "production_steps": [
+              60000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t08",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1080.0
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          1.1
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t09",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1080.0
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          3.0,
+          1.1
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          5000.0,
+          10000.0,
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t10",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          11157.6538177
+        ],
+        "mass": [
+          54907.2
+        ],
+        "temperature": [
+          1450.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          60000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              11730.6321456
+            ],
+            "mass": [
+              54907.2
+            ],
+            "temperature": [
+              1450.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              60000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              11662.6869912
+            ],
+            "mass": [
+              54907.2
+            ],
+            "temperature": [
+              1450.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              60000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              11662.146006
+            ],
+            "mass": [
+              54907.2
+            ],
+            "temperature": [
+              1450.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              60000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t11",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          14054.4824938
+        ],
+        "mass": [
+          23312.448
+        ],
+        "temperature": [
+          400.0
+        ],
+        "pressure": [
+          5.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              13273.9330275
+            ],
+            "mass": [
+              23312.448
+            ],
+            "temperature": [
+              400.0
+            ],
+            "pressure": [
+              50000.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              13294.9785851
+            ],
+            "mass": [
+              23312.448
+            ],
+            "temperature": [
+              400.0
+            ],
+            "pressure": [
+              50000.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              13247.8170551
+            ],
+            "mass": [
+              23312.448
+            ],
+            "temperature": [
+              400.0
+            ],
+            "pressure": [
+              50000.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [
+        "pressure"
+      ],
+      "given_script_flagged_for": [
+        "pressure"
+      ],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t12",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1168.13390377
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          0.9
+        ],
+        "pressure": [
+          0.5
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.79071981
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.9
+            ],
+            "pressure": [
+              0.5
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1091.83814501
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.9
+            ],
+            "pressure": [
+              0.5
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1074.89347246
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.9
+            ],
+            "pressure": [
+              0.5
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              60000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t13",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1080.0
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          1.1
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t14",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          510.966620992
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          0.5
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              510.966620992
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              0.5
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              513.515293724
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              0.5
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              510.679570397
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              0.5
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              60000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t15",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          6413.52831154
+        ],
+        "mass": [
+          31165.875
+        ],
+        "temperature": [
+          1550.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          30000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6701.2483512
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              1550.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6678.61894109
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              1550.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6737.39778045
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              1550.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t16",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          833.333333333
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.5
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          150000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              250000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t17",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1080.81748532
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          0.9
+        ],
+        "pressure": [
+          0.5
+        ],
+        "timestep": [
+          0.02
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1085.14185573
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.9
+            ],
+            "pressure": [
+              0.5
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1068.57522753
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.9
+            ],
+            "pressure": [
+              0.5
+            ],
+            "timestep": [
+              0.0025
+            ],
+            "production_steps": [
+              80000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1083.27898324
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              0.9
+            ],
+            "pressure": [
+              0.5
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t18",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          42461.0643021
+        ],
+        "mass": [
+          34515.072
+        ],
+        "temperature": [
+          95.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          4.0
+        ],
+        "production_steps": [
+          150000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t19",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          833.333333333
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.5
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          150000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              250000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t20",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          5690.27009053
+        ],
+        "mass": [
+          29951.625
+        ],
+        "temperature": [
+          300.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5926.17967316
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5832.0,
+              5935.47059512
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5832.0,
+              5930.19257724
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [
+        "mass"
+      ],
+      "given_script_flagged_for": [
+        "mass"
+      ],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t21",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature",
+        "timestep",
+        "production_steps"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          416.666666667
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          200000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t22",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1080.0
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          1.1
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t23",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          9695.07923679
+        ],
+        "mass": [
+          50725.44
+        ],
+        "temperature": [
+          600.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              9695.07923679
+            ],
+            "mass": [
+              50725.44
+            ],
+            "temperature": [
+              600.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              9698.45276211
+            ],
+            "mass": [
+              50725.44
+            ],
+            "temperature": [
+              600.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              9420.668928,
+              9662.55771567
+            ],
+            "mass": [
+              50725.44
+            ],
+            "temperature": [
+              600.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t24",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          8570.05590001
+        ],
+        "mass": [
+          53935.0
+        ],
+        "temperature": [
+          500.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8857.32053251
+            ],
+            "mass": [
+              53935.0
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8855.02774136
+            ],
+            "mass": [
+              53935.0
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8829.20885718
+            ],
+            "mass": [
+              53935.0
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t25",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          833.333333333
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.5
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          150000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              250000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t26",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          416.666666667
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              416.666666667
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.003
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t27",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature",
+        "timestep",
+        "production_steps"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          1080.0
+        ],
+        "mass": [
+          864.0
+        ],
+        "temperature": [
+          1.1
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.005
+        ],
+        "production_steps": [
+          200000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              1080.0
+            ],
+            "mass": [
+              864.0
+            ],
+            "temperature": [
+              1.1
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.005
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t28",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          5987.49485317
+        ],
+        "mass": [
+          31775.0
+        ],
+        "temperature": [
+          300.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5987.49485317
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6003.96456932
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5970.87032615
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t29",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          6899.01727148
+        ],
+        "mass": [
+          31775.0
+        ],
+        "temperature": [
+          1600.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6899.01727148
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              1600.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6826.58871052
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              1600.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6808.68231587
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              1600.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t30",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          5934.51448694
+        ],
+        "mass": [
+          31165.875
+        ],
+        "temperature": [
+          300.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5934.51448694
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5832.0,
+              5929.65485973
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5832.0,
+              5958.3034737
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t31",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          10331.743752
+        ],
+        "mass": [
+          54907.2
+        ],
+        "temperature": [
+          null
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              10331.743752
+            ],
+            "mass": [
+              54907.2
+            ],
+            "temperature": [
+              null
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": [
+            "temperature"
+          ]
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              10331.743752
+            ],
+            "mass": [
+              54907.2
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": [
+            "temperature"
+          ]
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              10331.743752
+            ],
+            "mass": [
+              54907.2
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": [
+            "temperature"
+          ]
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [
+        "temperature"
+      ],
+      "ok": true
+    },
+    {
+      "task_id": "t32",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature",
+        "timestep",
+        "production_steps"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          42461.0643021
+        ],
+        "mass": [
+          34515.072
+        ],
+        "temperature": [
+          95.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          4.0
+        ],
+        "production_steps": [
+          200000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t33",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          833.333333333
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.5
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          150000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              833.333333333
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              250000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t34",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          41316.434286
+        ],
+        "mass": [
+          34515.072
+        ],
+        "temperature": [
+          90.0
+        ],
+        "pressure": [
+          2.0
+        ],
+        "timestep": [
+          4.0
+        ],
+        "production_steps": [
+          30000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              41316.434286
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              90.0
+            ],
+            "pressure": [
+              2.0
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              41072.6947263
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              90.0
+            ],
+            "pressure": [
+              2.0
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              41654.7325646
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              90.0
+            ],
+            "pressure": [
+              2.0
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              30000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t35",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          8820.60629442
+        ],
+        "mass": [
+          53935.0
+        ],
+        "temperature": [
+          500.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8820.60629442
+            ],
+            "mass": [
+              53935.0
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8768.05989024
+            ],
+            "mass": [
+              53935.0
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              8788.33561592
+            ],
+            "mass": [
+              53935.0
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t36",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          15105.858048
+        ],
+        "mass": [
+          93199.68
+        ],
+        "temperature": [
+          500.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              15105.858048
+            ],
+            "mass": [
+              93199.68
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              15105.858048
+            ],
+            "mass": [
+              93199.68
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              15105.858048
+            ],
+            "mass": [
+              93199.68
+            ],
+            "temperature": [
+              500.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t37",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          42461.0643021
+        ],
+        "mass": [
+          34515.072
+        ],
+        "temperature": [
+          95.0
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          4.0
+        ],
+        "production_steps": [
+          150000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              42461.0643021
+            ],
+            "mass": [
+              34515.072
+            ],
+            "temperature": [
+              95.0
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              4.0
+            ],
+            "production_steps": [
+              200000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t38",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          714.285714286
+        ],
+        "mass": [
+          500.0
+        ],
+        "temperature": [
+          1.3
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          150000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              714.285714286
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.3
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              714.285714286
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.3
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              150000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              714.285714286
+            ],
+            "mass": [
+              500.0
+            ],
+            "temperature": [
+              1.3
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              250000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t39",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          5946.89870369
+        ],
+        "mass": [
+          31165.875
+        ],
+        "temperature": [
+          300.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5946.89870369
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5832.0,
+              5931.15729782
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5832.0,
+              5949.15152951
+            ],
+            "mass": [
+              31165.875
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t40",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          500.0
+        ],
+        "volume": [
+          5913.10015766
+        ],
+        "mass": [
+          31775.0
+        ],
+        "temperature": [
+          300.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5983.43606141
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              6002.31724468
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.001
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              500.0
+            ],
+            "volume": [
+              5989.88273873
+            ],
+            "mass": [
+              31775.0
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t41",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "volume",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          973.0
+        ],
+        "volume": [
+          1176.47997632
+        ],
+        "mass": [
+          973.0
+        ],
+        "temperature": [
+          1.5
+        ],
+        "pressure": [
+          null
+        ],
+        "timestep": [
+          0.004
+        ],
+        "production_steps": [
+          40000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              1000.0
+            ],
+            "volume": [
+              1176.47997632
+            ],
+            "mass": [
+              1000.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              1000.0
+            ],
+            "volume": [
+              1176.47997632
+            ],
+            "mass": [
+              1000.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              1000.0
+            ],
+            "volume": [
+              1176.47997632
+            ],
+            "mass": [
+              1000.0
+            ],
+            "temperature": [
+              1.5
+            ],
+            "pressure": [
+              null
+            ],
+            "timestep": [
+              0.004
+            ],
+            "production_steps": [
+              40000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [
+        "atoms",
+        "mass"
+      ],
+      "given_script_flagged_for": [
+        "atoms",
+        "mass"
+      ],
+      "not_covered_in_given": [],
+      "ok": true
+    },
+    {
+      "task_id": "t42",
+      "fixed_by_statement": [
+        "atoms",
+        "mass",
+        "pressure",
+        "temperature"
+      ],
+      "given": {
+        "atoms": [
+          864.0
+        ],
+        "volume": [
+          14135.552151
+        ],
+        "mass": [
+          26639.772
+        ],
+        "temperature": [
+          300.0
+        ],
+        "pressure": [
+          0.0
+        ],
+        "timestep": [
+          0.002
+        ],
+        "production_steps": [
+          20000.0
+        ],
+        "box_deformed": false
+      },
+      "versions": {
+        "twin": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              13994.7622496
+            ],
+            "mass": [
+              27261.36
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt1": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              14003.183886
+            ],
+            "mass": [
+              27261.36
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        },
+        "alt2": {
+          "state": {
+            "atoms": [
+              864.0
+            ],
+            "volume": [
+              13991.0856548
+            ],
+            "mass": [
+              27261.36
+            ],
+            "temperature": [
+              300.0
+            ],
+            "pressure": [
+              0.0
+            ],
+            "timestep": [
+              0.002
+            ],
+            "production_steps": [
+              20000.0
+            ],
+            "box_deformed": false
+          },
+          "differs": [],
+          "not_covered": []
+        }
+      },
+      "compared_with_twin": [
+        "mass"
+      ],
+      "given_script_flagged_for": [
+        "mass"
+      ],
+      "not_covered_in_given": [],
+      "ok": true
+    }
+  ]
+}

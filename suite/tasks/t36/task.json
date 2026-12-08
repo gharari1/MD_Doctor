@@ -1,0 +1,11 @@
+{
+  "id": "t36",
+  "statement": "Simulate face-centred cubic silver with the embedded-atom potential in the file Ag_u3.eam, 864 atoms (6 x 6 x 6 conventional cells), at the fixed lattice constant 4.12 Angstrom (constant volume) and a temperature of 500 K. After equilibration, report the time-averaged potential energy per atom in eV over the production run.",
+  "metric": {
+    "name": "potential_energy_per_atom",
+    "units": "eV"
+  },
+  "elements": [
+    "Ag"
+  ]
+}

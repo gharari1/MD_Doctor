@@ -1,0 +1,35 @@
+units metal
+atom_style atomic
+boundary p p p
+pair_style eam
+pair_coeff 1 1 Ni_u3.eam
+
+# Create an FCC lattice of Ni
+# Number of atoms = 500
+# FCC has 4 atoms per unit cell
+# N_cells = 500 / 4 = 125
+# We can use nx=ny=nz=5, since 5*5*5*4 = 500 atoms
+lattice fcc 3.5235
+region box block 0 5 0 5 0 5
+create_box 1 box
+create_atoms 1 box
+
+# Set mass
+mass 1 58.6934
+
+# Thermostat and barostat settings
+thermo 10
+thermo_style custom step temp press lx ly lz density
+fix 1 all npt temp 600.0 600.0 100.0 iso 0.0 0.0 1000.0
+
+# Equilibration
+run 5000
+
+# Unfix to stop NPT if needed, but usually we just output average
+# However, the prompt asks for time-averaged lattice constant AFTER equilibration.
+# Let's run a production phase and compute the average.
+fix 2 all ave/time 100 10 5000 lx ly lz ave one file lattice_constant.dat
+
+run 10000
+
+print "See lattice_constant.dat for the time-averaged lattice parameters."

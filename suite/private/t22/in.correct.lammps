@@ -1,0 +1,32 @@
+# Lennard-Jones liquid, canonical ensemble: radial distribution function
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+# 864 atoms at reduced density 0.80
+lattice         fcc 0.80
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 1.10 590021 mom yes rot yes dist gaussian
+timestep        0.005
+fix             1 all nvt temp 1.10 1.10 0.5
+thermo          5000
+
+# equilibration (melts the starting lattice)
+run             10000
+
+# production: radial distribution function, 125 bins of width 0.02 up to the pair cutoff
+reset_timestep  0
+compute         rdf all rdf 125 cutoff 2.5
+fix             g all ave/time 50 800 40000 c_rdf[*] file rdf.dat mode vector
+run             40000

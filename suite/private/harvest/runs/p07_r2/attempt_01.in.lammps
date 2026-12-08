@@ -1,0 +1,61 @@
+units real
+atom_style atomic
+boundary p p p
+
+# Create a simple cubic box of liquid argon
+# 864 atoms. Let's determine the box size for initial density guess.
+# Approximate density of liquid Ar is ~1.4 g/cm3.
+# Volume = mass / density = (864 * 39.948) / 1.4 ~ 24645 amu / (1.4 g/cm3 * 1.66e-24 g/amu) -> bad mental math.
+# Let's just create a box with enough volume to accommodate 864 atoms at reasonable density.
+# For LJ units, sigma=3.405 A. A typical liquid density is around rho* = 0.84.
+# rho = 0.84 / sigma^3 = 0.84 / 39.93 = 0.021 atoms/A^3.
+# Volume per atom = 47 A^3.
+# Total Volume = 864 * 47 = 40608 A^3.
+# L = (40608)^(1/3) = 34.38 A.
+# Let's create a box of size 40 x 40 x 40 A to be safe for NPT relaxation.
+
+create_box 1 10.0 10.0 10.0
+create_atoms 1 random 864 12345 box yes
+
+# Set mass
+set type 1 mass 39.948
+
+# Define Lennard-Jones parameters
+pair_style lj/cut 10.0
+pair_coeff 1 1 0.238 3.405
+
+# Neighbors
+neigh_modify delay 5 every 2
+
+# Velocity init
+velocity all create 85.0 12345 dist uniform
+
+# NPT Integration
+fix 1 all npt temp 85.0 85.0 0.5 iso 1.0 1.0 1.0 tloop oscillate
+
+# Dump info for averaging
+# We want to measure density. In LAMMPS, density is often computed as mass/volume.
+# We can use compute pressure and volume, or just let npt output.
+# However, the previous attempt used fix ave/time. Let's compute volume explicitly.
+# compute vol all volume
+# fix 2 all ave/time 100 100 500 c_vol file vol.dat mode scalar
+# Actually, easier: fix 2 all property/atom density? No, that's not standard.
+# We can use 'thermo_style custom pvol dens' if we define density.
+# Let's just use thermo to print volume and mass, and calculate density externally or use fix ave/time on volume.
+
+# Equilibration
+run 5000
+
+# Production
+fix 2 all ave/time 100 100 500 c_vol file density.dat mode scalar
+
+print "Average volume over the last 50000 steps:"
+fix 2
+
+# Calculate density
+# Mass = 864 * 39.948 = 34515.072 amu
+# Volume is in A^3. Density in g/cm3 = (Mass * 1.66054e-24 g) / (Vol * 1e-24 cm3) = Mass * 1.66054 / Vol
+
+variable mtotal value 34515.072
+variable rho equal ${mtotal}*1.66054/volume
+print "Estimated density from last state: ${rho}"

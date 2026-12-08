@@ -1,0 +1,43 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 3.52 3.52 3.52
+Created orthogonal box = (0 0 0) to (61.952 61.952 61.952)
+  1 by 2 by 2 MPI processor grid
+Created 23328 atoms
+  using lattice units in orthogonal box = (0 0 0) to (61.952 61.952 61.952)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Ni_u3.eam with DATE: 2007-06-11
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6.8
+  ghost atom cutoff = 6.8
+  binsize = 3.4, bins = 19 19 19
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 1
+WARNING: A per-atom density exceeded rhomax of EAM potential table - a linear extrapolation to the energy was made (src/MANYBODY/pair_eam.cpp:335)
+Per MPI rank memory allocation (min/avg/max) = 5.188 | 5.188 | 5.188 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+         0   0             -52592.577      0             -52592.577      731938.74      237774.89    
+ERROR: Lost atoms: original 23328 current 275
+For more information see https://docs.lammps.org/err0008 (src/thermo.cpp:526)
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-84819@1,1]
+   Exit code:    1
+--------------------------------------------------------------------------
+

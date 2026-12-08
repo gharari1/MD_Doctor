@@ -1,0 +1,11 @@
+{
+  "id": "t32",
+  "statement": "Simulate liquid argon with a Lennard-Jones potential (epsilon = 0.238 kcal/mol, sigma = 3.405 Angstrom, pair cutoff 10 Angstrom with the standard long-range tail corrections), 864 atoms at a mass density of 1.35 g/cm^3 (cubic box of edge 34.887 Angstrom) and a temperature of 95 K. Equilibrate at that temperature, then run a production of exactly 200000 timesteps of 4 fs at constant energy (NVE). Report the standard error of the mean potential energy per atom over that production run, that is the statistical uncertainty of the time average, allowing for the correlation between successive configurations, in kcal/mol.",
+  "metric": {
+    "name": "potential_energy_standard_error",
+    "units": "kcal/mol"
+  },
+  "elements": [
+    "Ar"
+  ]
+}

@@ -1,0 +1,84 @@
+units real
+atom_style atomic
+boundary p p p
+
+# Create a simple cubic box of liquid argon
+# 864 atoms. 
+# Approximate density of liquid Ar is ~1.4 g/cm3.
+# Volume = mass / density = (864 * 39.948) / 1.4 g/cm3
+# mass_total = 34515.072 amu
+# 1 amu = 1.66054e-24 g
+# mass_total_g = 34515.072 * 1.66054e-24 = 5.731e-20 g
+# volume_cm3 = 5.731e-20 / 1.4 = 4.094e-20 cm3
+# 1 cm = 1e8 A, so 1 cm3 = 1e24 A3
+# volume_A3 = 4.094e-20 * 1e24 = 40940 A3
+# L = (40940)^(1/3) = 34.46 A
+# Let's create a box of size 35 x 35 x 35 A to start, allowing NPT to relax.
+
+create_box 1 35 35 35
+create_atoms 1 random 864 12345 box yes
+
+# Set mass
+set type 1 mass 39.948
+
+# Define Lennard-Jones parameters
+pair_style lj/cut 10.0
+tail yes
+pair_coeff 1 1 0.238 3.405
+
+# Neighbors
+neigh_modify delay 5 every 2
+
+# Velocity init
+velocity all create 85.0 12345 dist uniform
+
+# Compute volume
+compute vol all volume
+
+# NPT Integration
+fix 1 all npt temp 85.0 85.0 0.5 iso 1.0 1.0 1.0 tloop oscillate
+
+# Equilibration
+run 5000
+
+# Production run for averaging
+# We want to measure density. Density = Mass / Volume.
+# Mass is constant. We average volume and compute density.
+# Fix 2 averages the volume every 100 steps, over 500 steps (50000 total if run 50000), outputs to file.
+fix 2 all ave/time 100 500 50000 c_vol file density_vol.dat mode scalar
+
+# Run production
+run 50000
+
+# Print average volume from the fix
+classify fix 2 print
+
+# Calculate density
+# Mass = 864 * 39.948 = 34515.072 amu
+# 1 amu = 1.66054e-24 g
+# Volume is in A^3. 1 A^3 = 1e-24 cm^3
+# Density (g/cm3) = (Mass * 1.66054e-24 g) / (Avg_Volume * 1e-24 cm^3) = Mass * 1.66054 / Avg_Volume
+
+variable mtotal value 34515.072
+
+# We need the average volume from the fix. 
+# LAMMPS fix ave/time stores the average. We can access it via c_fix2[1] if we defined it as a compute?
+# No, c_fix2 is not standard. 
+# Alternative: Use thermo_style custom to print density directly if we define it.
+# But density is mass/volume. We can compute it dynamically.
+
+# Let's redefine the approach for the final print.
+# We will use a variable that computes density based on the current volume.
+# But we need the *time-averaged* density.
+# The fix ave/time averages the volume. Let's assume the average volume is printed to density_vol.dat.
+# Or, we can use fix ave/time on the density variable directly.
+
+# Let's create a variable for density
+variable rho equal ${mtotal}*1.66054/vol
+
+fix 3 all ave/time 100 500 50000 v_rho file density.dat mode scalar
+
+run 0 # Already ran
+
+# The above runs are sequential. We need to combine them.
+# Let's restart the script logic.

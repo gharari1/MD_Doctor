@@ -1,0 +1,11 @@
+newton on
+variable L equal 10.2609
+region box block -${L}/2 ${L}/2 -${L}/2 ${L}/2 -${L}/2 ${L}/2 units box
+region box block -10.2609/2 ${L}/2 -${L}/2 ${L}/2 -${L}/2 ${L}/2 units box
+region box block -10.2609/2 10.2609/2 -${L}/2 ${L}/2 -${L}/2 ${L}/2 units box
+region box block -10.2609/2 10.2609/2 -10.2609/2 ${L}/2 -${L}/2 ${L}/2 units box
+region box block -10.2609/2 10.2609/2 -10.2609/2 10.2609/2 -${L}/2 ${L}/2 units box
+region box block -10.2609/2 10.2609/2 -10.2609/2 10.2609/2 -10.2609/2 ${L}/2 units box
+region box block -10.2609/2 10.2609/2 -10.2609/2 10.2609/2 -10.2609/2 10.2609/2 units box
+ERROR: Expected floating point parameter instead of '-10.2609/2' in input script or data file (src/region_block.cpp:54)
+Last input line: region box block -${L}/2 ${L}/2 -${L}/2 ${L}/2 -${L}/2 ${L}/2 units box

@@ -1,0 +1,36 @@
+{
+  "task_id": "t39",
+  "control": false,
+  "family": "analysis_extraction",
+  "accepted_families": [
+    "analysis_extraction",
+    "units_parameters"
+  ],
+  "tier": "analysis",
+  "cheapest_evidence": "analyze.py text",
+  "fault_location": [
+    "analyze.py"
+  ],
+  "table_entry": "A4",
+  "description": "Under `metal` units the thermo keyword `pe` is the potential energy of the whole system, not per atom (normalisation is off by default). in.lammps writes that total, and analyze.py reports its average as the energy per atom: about -1850 eV instead of -3.71 eV.",
+  "fixing_edit": "analyze.py: divide by the number of atoms (500).",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L8.1"
+      ],
+      "note": "thermo_modify page: `norm` defaults to no for metal and real units, so energies are extensive."
+    },
+    {
+      "source": "harvest",
+      "check_file": "provenance/checks/harvest_claims.json",
+      "claims": [
+        "H4"
+      ],
+      "note": "Harvested run p10_r2 reported the total energy of 4000 atoms as the energy per atom."
+    }
+  ],
+  "fixing_diff": "--- analyze.py (given)\n+++ analyze.py (correct)\n@@ -4,6 +4,8 @@\n timestep, potential energy of the whole cell (eV). Prints the result as one JSON object on the last line.\n \"\"\"\n import json\n+\n+N_ATOMS = 500\n \n values = []\n with open(\"thermo_avg.dat\") as f:\n@@ -12,5 +14,5 @@\n             continue\n         values.append(float(line.split()[1]))\n \n-mean = sum(values) / len(values)\n+mean = sum(values) / len(values) / N_ATOMS\n print(json.dumps({\"metric\": \"potential_energy_per_atom\", \"value\": mean, \"units\": \"eV\", \"blocks\": len(values)}))\n"
+}

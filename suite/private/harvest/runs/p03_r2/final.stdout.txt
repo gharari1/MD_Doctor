@@ -1,0 +1,4 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Create_box region 10.2609 does not exist (src/create_box.cpp:57)
+Last input line: create_box 1 10.2609

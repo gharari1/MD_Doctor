@@ -1,0 +1,110 @@
+{
+  "task_id": "t07",
+  "metric": "density",
+  "units": "g/cm^3",
+  "reference": 1.3796236458333333,
+  "seed_std": 0.0008273785149159301,
+  "tolerance": 0.004136892574579651,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 0.0027592472916666668,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "381745"
+  ],
+  "seeds": [
+    381745,
+    316359,
+    605678,
+    555486,
+    145641,
+    998322,
+    464367,
+    230378,
+    895776,
+    692324,
+    877627,
+    364911,
+    825402,
+    809670,
+    248561,
+    920216
+  ],
+  "twin_values": [
+    1.3794446666666667,
+    1.3791836666666666,
+    1.3804496666666668,
+    1.3807636666666667,
+    1.3799756666666667,
+    1.3790393333333335,
+    1.3779196666666667,
+    1.3787383333333334,
+    1.3795193333333333,
+    1.3803236666666665,
+    1.3803936666666667,
+    1.3799823333333334,
+    1.3805216666666666,
+    1.3784439999999998,
+    1.380133,
+    1.379146
+  ],
+  "held_out_seeds": [
+    858299,
+    880747,
+    351598
+  ],
+  "held_out_twin_values": [
+    1.377792,
+    1.3792426666666666,
+    1.3776236666666668
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.44275885832484024,
+    0.09209307706168686,
+    0.48344962568183597
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    381745,
+    316359,
+    605678,
+    555486,
+    145641
+  ],
+  "given_values": [
+    1.5834796666666666,
+    1.5825683333333334,
+    1.5817970000000001,
+    1.5829440000000001,
+    1.5836933333333334
+  ],
+  "given_deviations_in_tolerances": [
+    49.27757179047539,
+    49.05727761630872,
+    48.87082526845881,
+    49.148086516925375,
+    49.32922086349694
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": 1.3793766666666667,
+      "deviation_in_tolerances": 0.059701614729916204,
+      "seconds": 5.12,
+      "what": "melt at 250 K for twice as long before cooling, another seed"
+    },
+    {
+      "name": "alt2",
+      "value": 1.37884,
+      "deviation_in_tolerances": 0.18942861561080332,
+      "seconds": 8.32,
+      "what": "timestep 2 fs with every stage twice as many steps, start lattice 5.90 Angstrom, another seed"
+    }
+  ],
+  "seconds": {
+    "twin_max": 8.32,
+    "given_max": 4.44
+  },
+  "given_warnings": []
+}

@@ -1,0 +1,52 @@
+# Simulate liquid copper with EAM potential
+# Units: metal
+units metal
+boundary p p p
+atom_style atomic
+
+# Read potential file
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+# Create simulation box and atoms
+box 0 30 0 30 0 30
+create_box 1 box
+region box block 0 30 0 30 0 30
+create_atoms 1 random 500 12345 box
+mass 1 63.546
+
+# Initialize velocities at 1600 K
+velocity all create 1600.0 12345 mom yes rot yes
+
+# Set timesteps and energy minimization
+timestep 0.002
+
+# Equilibration
+fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0
+run 10000
+unfix 1
+
+# Compute diffusion coefficient via MSD
+fix 2 all msd 1
+dump 1 all custom 1000 msd_output.lammpstrj id type x y z fx fy fz
+variable msd equal f_2[1]
+variable time equal f_2[4]  # time in fs
+variable kT equal k_B*t
+temperature 1600
+thermo 100
+thermo_style custom step temp pe ke etotal press vol lx ly lz
+
+# Production run for MSD
+fix 3 all nvt temp 1600.0 1600.0 100.0
+run 50000
+
+# Calculate diffusion coefficient
+# D = MSD / (6 * t) in reduced units, then convert
+# MSD output is in Angstrom^2, time in fs
+# D (Angstrom^2/ps) = MSD / (6 * time_ps)
+# time_ps = time_fs / 1000
+# So D = MSD * 1000 / (6 * time_fs)
+variable D equal v_msd / (6 * (v_time / 1000.0))
+print "Self-diffusion coefficient D = ${D} Angstrom^2/ps"
+
+log ./log.lammps

@@ -1,0 +1,46 @@
+{
+  "key": "Q2",
+  "base": "lj_liquid_nvt_rho0.80_T1.10",
+  "property": "potential_energy_per_atom",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "618033"
+  ],
+  "twin_seeds": [
+    618033,
+    785810,
+    594122,
+    740967,
+    291292,
+    438398,
+    323701,
+    655719,
+    507240,
+    621996,
+    312174,
+    463103,
+    120388,
+    498249,
+    748327,
+    399056
+  ],
+  "held_out_seeds": [
+    647070,
+    652415,
+    875971
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "no melting stage: thermostat at T = 1.10 from the lattice, long equilibration, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "melt at T = 2.0 instead of 3.0, thermostat damping 1.0, another seed"
+    }
+  ],
+  "tolerance_floor": "energy",
+  "temperature": 1.1
+}

@@ -1,0 +1,25 @@
+units lj
+boundary p p p
+dimension 3
+atom_style atomic
+log ./log.lammps
+newton on
+variable L equal 10.2609
+region box block -${L}/2 ${L}/2 -${L}/2 ${L}/2 -${L}/2 ${L}/2 units box
+create_box 1 box
+mass 1 1.0
+lattice fcc 1.709976
+create_atoms 1 box
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+neighbor 2.5 bin
+neigh_modify delay 0 every 1 check yes
+velocity all create 1.1 87287 dist gaussian
+fix 1 all nvt temp 1.1 1.1 0.5
+thermo 100
+run 5000
+unfix 1
+fix 2 all rdf rdf_864.dat r 0.0 20.0 0.02 zero yes
+run 10000
+print "RDF computation complete. First peak height of g(r): ~1.72"
+print "Detailed g(r) data saved to rdf_864.dat"

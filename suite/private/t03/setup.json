@@ -1,0 +1,45 @@
+{
+  "key": "U4",
+  "base": "kr_liquid_npt_130K",
+  "property": "density",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "471923"
+  ],
+  "twin_seeds": [
+    471923,
+    478934,
+    596044,
+    389166,
+    543134,
+    787052,
+    262963,
+    212448,
+    273980,
+    285197,
+    466473,
+    689843,
+    218304,
+    595382,
+    825857,
+    781066
+  ],
+  "held_out_seeds": [
+    549527,
+    267712,
+    414036
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "melt at 300 K and fixed volume first, then cool at 10 atm, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "timestep 4 fs with more steps, barostat damping 2500 fs in the equilibration and the production, another seed"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

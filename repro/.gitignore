@@ -1,0 +1,4 @@
+# the staged Docker build context (repro/stage.sh) and the default output folder of repro/mddr.sh
+_build/
+out/
+__pycache__/

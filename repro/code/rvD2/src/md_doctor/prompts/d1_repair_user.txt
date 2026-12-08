@@ -1,0 +1,45 @@
+## Task
+
+{{statement}}
+
+Quantity to report: {{metric_name}} (units: {{metric_units}})
+
+After the last LAMMPS run, `python analyze.py` is run in the working directory and the value it prints is recorded as the result.
+
+## Input script (in.lammps)
+
+```
+{{script}}
+```
+
+## Analysis script (analyze.py)
+
+```python
+{{analysis_source}}
+```
+
+## Findings of the checks
+
+{{findings}}
+
+## What the run wrote
+
+{{outputs}}
+
+## Earlier corrections in this task
+
+{{earlier}}
+
+## Limits
+
+{{limits}}
+
+## LAMMPS command syntax (general reference)\n\n```\n{{syntax}}\n```\n\n## Your answer
+
+Start your reply with one line:
+
+DIAGNOSIS: one or two sentences saying what you changed and why
+
+Then give your edits.
+
+{{file_rules}}

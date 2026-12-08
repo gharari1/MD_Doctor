@@ -1,0 +1,42 @@
+# Liquid argon at 95 K and 1.35 g/cm^3: self-diffusion coefficient
+
+units           real
+atom_style      atomic
+boundary        p p p
+
+# 864 atoms at 1.35 g/cm^3 (fcc lattice constant 5.8145 Angstrom), started hot
+lattice         fcc 5.8145
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 39.948
+
+pair_style      lj/cut 10.0
+pair_coeff      1 1 0.238 3.405
+pair_modify     tail yes
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 200.0 194839 mom yes rot yes dist gaussian
+timestep        4.0
+thermo          10000
+
+# melt the lattice, then cool to 95 K
+fix             1 all nvt temp 200.0 200.0 400.0
+run             5000
+unfix           1
+fix             1 all nvt temp 200.0 95.0 400.0
+run             5000
+unfix           1
+
+# thermostat at 95 K for equilibration and production
+fix             1 all nvt temp 95.0 95.0 1000.0
+run             10000
+
+# production: mean squared displacement every 50 steps
+reset_timestep  0
+compute         msd all msd com yes
+variable        t equal step*dt
+fix             out all ave/time 50 1 50 v_t c_msd[4] file msd.dat
+run             200000

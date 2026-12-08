@@ -1,0 +1,45 @@
+{
+  "key": "A2",
+  "base": "lj_fluid_diffusion_rho0.60_T1.50",
+  "property": "self_diffusion_coefficient",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "118061"
+  ],
+  "twin_seeds": [
+    118061,
+    818867,
+    323559,
+    282560,
+    171483,
+    913191,
+    684589,
+    144587,
+    371358,
+    865762,
+    643026,
+    660482,
+    856847,
+    240607,
+    755756,
+    805361
+  ],
+  "held_out_seeds": [
+    732337,
+    913815,
+    956691
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "production at constant energy (fix nve) after the thermostatted equilibration, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "weaker thermostat (damping 2.0), longer production, another seed"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

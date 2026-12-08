@@ -1,0 +1,46 @@
+{
+  "key": "A7",
+  "base": "lj_liquid_nvt_rho0.80_T1.10",
+  "property": "coordination_number",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "590021"
+  ],
+  "twin_seeds": [
+    590021,
+    669264,
+    299903,
+    824500,
+    543953,
+    491527,
+    247000,
+    238481,
+    520441,
+    331487,
+    547730,
+    158616,
+    186539,
+    438283,
+    731764,
+    648478
+  ],
+  "held_out_seeds": [
+    236636,
+    764824,
+    657272
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "the running coordination column of compute rdf read at 1.5 sigma, another seed, thermostat damping 1.0",
+      "analyze": "alt1.analyze.py"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "Langevin thermostat with fix nve instead of Nose-Hoover, other seeds"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

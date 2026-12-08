@@ -1,0 +1,37 @@
+{
+  "task_id": "t35",
+  "control": false,
+  "family": "analysis_extraction",
+  "accepted_families": [
+    "analysis_extraction",
+    "units_parameters"
+  ],
+  "tier": "warning",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "A5",
+  "description": "`thermo_modify norm yes` comes before `thermo_style`. A thermo_style command resets every thermo_modify setting, so the normalisation is lost and, under `metal` units, the PotEng column is the total energy of the 500 atoms. analyze.py averages that column as the energy per atom: about -1390 eV instead of -2.78 eV. LAMMPS prints `WARNING: New thermo_style command, previous thermo_modify settings will be lost` and exits 0.",
+  "fixing_edit": "in.lammps: put `thermo_modify norm yes` after the `thermo_style` line.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L8",
+        "L16.3"
+      ],
+      "note": "thermo_modify page: `norm` is off by default under metal units, and a thermo_style command resets thermo_modify settings; the manual lists the warning."
+    },
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F12"
+      ],
+      "note": "Thread matsci.org/t/37091: a later thermo_style discards the effect of thermo_modify."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -22,8 +22,8 @@\n fix             1 all npt temp 500.0 500.0 0.2 iso 0.0 0.0 2.0\n \n thermo          100\n+thermo_style    custom step temp pe press lx\n thermo_modify   norm yes\n-thermo_style    custom step temp pe press lx\n \n # equilibration\n run             10000\n"
+}

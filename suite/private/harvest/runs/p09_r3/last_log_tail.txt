@@ -1,0 +1,93 @@
+
+# Define lattice and create atoms FIRST, before pair_coeff
+lattice fcc 3.615
+Lattice spacing in x,y,z = 3.615 3.615 3.615
+region box block 0 5 0 5 0 5
+create_box 1 box
+Created orthogonal box = (0 0 0) to (18.075 18.075 18.075)
+  1 by 2 by 2 MPI processor grid
+create_atoms 1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.075 18.075 18.075)
+  create_atoms CPU = 0.000 seconds
+mass 1 63.546
+
+# Read potential file (must be after box creation)
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+
+# Neighbor list settings
+neighbor 2.0 bin
+neigh_modify delay 10
+
+# Initial velocities
+velocity all create 300.0 12345 dist gaussian
+
+# NPT ensemble for equilibration and production
+# fix ID group-ID style args...
+# fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+# Note: 'zerop' is not a valid keyword in newer LAMMPS versions for 'npt'.
+# To apply zero pressure, use 'iso 0.0 0.0 1000.0' or 'tri 0.0 0.0 1000.0 ...'.
+# Since we want zero pressure and cubic symmetry is likely maintained or averaged,
+# iso is safer for simple cubic expansion. The previous error was 'zerop'.
+fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+
+# Timestep
+timestep 0.002
+
+# Equilibration run
+run 5000
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6.95
+  ghost atom cutoff = 6.95
+  binsize = 3.475, bins = 6 6 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.359 | 3.359 | 3.359 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+         0   300           -1770           0             -1750.6498      3499.9929      5905.2042    
+      5000   151.67491     -1760.3897      0             -1750.6065      9188.4674      5907.6618    
+Loop time of 0.303709 on 4 procs for 5000 steps with 500 atoms
+
+Performance: 2844.827 ns/day, 0.008 hours/ns, 16463.121 timesteps/s, 8.232 Matom-step/s
+99.6% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20147    | 0.20391    | 0.2086     |   0.6 | 67.14
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.068611   | 0.073062   | 0.075339   |   1.0 | 24.06
+Output  | 7.917e-06  | 9.8645e-06 | 1.5458e-05 |   0.0 |  0.00
+Modify  | 0.020685   | 0.020935   | 0.021123   |   0.1 |  6.89
+Other   |            | 0.005788   |            |       |  1.91
+
+Nlocal:            125 ave         125 max         125 min
+Histogram: 4 0 0 0 0 0 0 0 0 0
+Nghost:           1099 ave        1099 max        1099 min
+Histogram: 4 0 0 0 0 0 0 0 0 0
+Neighs:           8375 ave        8375 max        8375 min
+Histogram: 4 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 33500
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Compute lattice constant from box dimensions
+# Since we created a 5x5x5 supercell, the lattice constant a = box_x / 5
+variable la equal lx/5.0
+
+# Time-average the lattice constant over a production run
+# Averaging block every 100 steps, over 2000 steps (20000 timesteps) for good statistics
+# We output to screen and file
+fix 2 all ave/time 100 1 2000 v_la screen yes file lattice_constant_avg.dat
+ERROR: Unknown fix ave/time keyword screen (src/fix_ave_time.cpp:1097)
+Last input line: fix 2 all ave/time 100 1 2000 v_la screen yes file lattice_constant_avg.dat

@@ -1,0 +1,25 @@
+log ./log.lammps
+units lj
+atom_style atomic
+boundary p p p
+variable a equal 1.077217345
+variable lx equal 8.61773876
+variable ly equal 9.69495611
+variable lz equal 12.92660814
+region box block 0 ${lx} 0 ${ly} 0 ${lz}
+create_box 1 box
+lattice sc ${a}
+create_atoms 1 region box
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+velocity all create 1.10 87287 dist uniform
+minimize 0.0 1.0e-6 1000 1000
+timestep 0.005
+fix 1 all nvt temp 1.10 1.10 0.1
+variable natoms equal count(all)
+variable peatom equal pe / ${natoms}
+fix 2 all ave/time 1000 0 50000 v_peatom
+run 50000
+unfix 1
+unfix 2
+print "Average PE/atom: ${fix_2_ave[0]}"

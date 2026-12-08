@@ -1,0 +1,12 @@
+{
+  "id": "t20",
+  "statement": "Simulate a random face-centred cubic solid solution of 75 at.% copper and 25 at.% nickel with the embedded-atom potential in the file CuNi.eam.alloy, 500 atoms (375 Cu and 125 Ni on 5 x 5 x 5 conventional cells), at 300 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged cubic lattice constant in Angstrom over the production run.",
+  "metric": {
+    "name": "lattice_constant",
+    "units": "Angstrom"
+  },
+  "elements": [
+    "Cu",
+    "Ni"
+  ]
+}

@@ -1,0 +1,105 @@
+column,meaning
+model,Model behind the arm. CC is Claude Code driving claude-fable-5.1.
+system,"URSA agent with the MD Doctor harness, or Claude Code with its own runner."
+arm,"B0 no hook (seed 0, or three seeds); B1 no-op hook; B2 generic recheck; D1 v1.4 frozen domain checks; first hybrid v1.4 and review-first v1.4 (D1 v1.4 plus a model review); D1 v2.0; hybrid v2.0 (D1 v2.0 plus a review, hook 3ac657a21325); RV14 (B0's rewrite, then the D1 v1.4 hook; in-sample, unreviewed); D1 vG1 (category-guided D1, hook 2af3c1910953); RVG1 (B0's rewrite, then D1 vG1; in-sample); RVLC (B0's rewrite, then B2's generic re-check; in-sample, RVG1's like-for-like partner); RVD2 (harness arm D2: B0's rewrite, D1 vG1's script-only checks before the first LAMMPS run, then D1 vG1; in-sample, 2026-12-05; overlap 1 unless the arm says --no-overlap, the Haiku attribution batch with the statement request after the script); CC Claude Code. An arm ending in ', seed 0' is that arm's seed-0 slice (added 2026-12-04), so every model can be read at the one seed all arms have."
+sample,"out-of-sample (pre-registered for standard; secondary for the Claude models), in-sample (built after the test failures were read: description only), or the CC secondary batch."
+note,Caveats that travel with the row.
+batches,Run folders under runs/.
+seeds,Seeds included.
+config_hash / hook_hash,First 12 hex of config_hash and hook_source_hash over counted runs.
+attempts,Attempts including reruns of runs lost to the service.
+counted_runs,Counted runs (broken and controls).
+broken_counted,Counted runs on the 22 broken tasks (shown so the reader can see them; no rate uses it).
+strict_repaired,"Strict repairs (primary verdict), after the blind rulings where blind_read is yes."
+strict_share,strict_repaired / broken_design (a run not counted is a failure).
+loose_repaired,"Value back within tolerance, strict conditions not required."
+loose_share,loose_repaired / broken_design.
+blind_read,Whether the batch's packets were read blind and ruled (a ruling can only take a repair away).
+controls_n,Counted control runs (6 control tasks per seed).
+controls_changed_a_file,Control runs that changed a task file.
+controls_declared_broken,Control runs the arm declared broken (false alarms). Undefined for CC.
+controls_outside_tolerance,Control runs pushed outside tolerance.
+diagnosis_family_match_broken,Broken runs whose diagnosis named the planted family. Blank: the arm writes no diagnosis.
+usd_total_listed,Spend over all attempts at listed prices. Blank for B1 (no model call).
+usd_per_run,usd_total_listed / counted runs.
+usd_per_strict_success,usd_total_listed / strict_repaired (controls' spend included).
+tokens_per_run,"Tokens over all attempts / counted runs. URSA rows: prompt + completion. CC row: all four kinds (input, output, cache write, cache read), so not on the same footing."
+tokens_per_strict_success,Tokens / strict_repaired.
+wall_s_per_run_mean,Mean wall seconds per counted run.
+model_calls_per_run_mean,Mean model calls per counted run (CC: API requests).
+lammps_runs_per_run_mean,Mean LAMMPS runs per counted run inside the arm (scorer reruns excluded).
+strict_share_s0,Seed 0 alone: strict repairs / the 22 broken runs of that seed.
+strict_share_s1,Seed 1 alone: strict repairs / the 22 broken runs of that seed.
+strict_share_s2,Seed 2 alone: strict repairs / the 22 broken runs of that seed.
+strict_share_seed_mean,"Mean over the seeds of the per-seed value (strict repairs / the 22 broken runs of that seed). For the shares it equals the pooled share, since every seed has 22 broken runs in the design."
+strict_share_seed_std,"Sample standard deviation (n - 1) of the per-seed value over the seeds (strict repairs / the 22 broken runs of that seed); blank with one seed. Three seeds give a rough spread, not a precise one."
+loose_share_s0,Seed 0 alone: loose repairs / the 22 broken runs of that seed.
+loose_share_s1,Seed 1 alone: loose repairs / the 22 broken runs of that seed.
+loose_share_s2,Seed 2 alone: loose repairs / the 22 broken runs of that seed.
+loose_share_seed_mean,"Mean over the seeds of the per-seed value (loose repairs / the 22 broken runs of that seed). For the shares it equals the pooled share, since every seed has 22 broken runs in the design."
+loose_share_seed_std,"Sample standard deviation (n - 1) of the per-seed value over the seeds (loose repairs / the 22 broken runs of that seed); blank with one seed. Three seeds give a rough spread, not a precise one."
+controls_declared_broken_seed_mean,"Mean over the seeds of the per-seed value (controls declared broken (of 6 per seed)). For the shares it equals the pooled share, since every seed has 22 broken runs in the design."
+controls_declared_broken_seed_std,"Sample standard deviation (n - 1) of the per-seed value over the seeds (controls declared broken (of 6 per seed)); blank with one seed. Three seeds give a rough spread, not a precise one."
+controls_outside_tolerance_seed_mean,"Mean over the seeds of the per-seed value (controls outside tolerance (of 6 per seed)). For the shares it equals the pooled share, since every seed has 22 broken runs in the design."
+controls_outside_tolerance_seed_std,"Sample standard deviation (n - 1) of the per-seed value over the seeds (controls outside tolerance (of 6 per seed)); blank with one seed. Three seeds give a rough spread, not a precise one."
+usd_per_run_seed_mean,"Mean over the seeds of the per-seed value (USD over that seed's attempts / its counted runs). For the shares it equals the pooled share, since every seed has 22 broken runs in the design."
+usd_per_run_seed_std,"Sample standard deviation (n - 1) of the per-seed value over the seeds (USD over that seed's attempts / its counted runs); blank with one seed. Three seeds give a rough spread, not a precise one."
+tokens_per_run_seed_mean,"Mean over the seeds of the per-seed value (tokens over that seed's attempts / its counted runs). For the shares it equals the pooled share, since every seed has 22 broken runs in the design."
+tokens_per_run_seed_std,"Sample standard deviation (n - 1) of the per-seed value over the seeds (tokens over that seed's attempts / its counted runs); blank with one seed. Three seeds give a rough spread, not a precise one."
+wall_s_per_run_seed_mean,"Mean over the seeds of the per-seed value (mean wall seconds per counted run). For the shares it equals the pooled share, since every seed has 22 broken runs in the design."
+wall_s_per_run_seed_std,"Sample standard deviation (n - 1) of the per-seed value over the seeds (mean wall seconds per counted run); blank with one seed. Three seeds give a rough spread, not a precise one."
+seeds_in_stats,Number of seeds behind the _seed_mean / _seed_std columns (1: no standard deviation).
+tasks_with_counted_runs,Broken tasks (of 22) with at least one counted run.
+tasks_repaired_any_seed,Broken tasks repaired (strict) at one or more seeds.
+tasks_repaired_most_seeds,Broken tasks repaired (strict) at more than half of the design's seeds (a seed with no counted run is not repaired).
+tasks_repaired_every_seed,Broken tasks repaired (strict) at every seed of the design.
+strict_lenient_rule2,Out-of-sample only: strict repairs with rule-2 takeaways of the other-side-only kind restored.
+strict_literal_rule2,Out-of-sample only: strict repairs under the literal rule-2 reading (the file test).
+strict_integration_stability,Strict repairs / the design's broken runs in the integration_stability family (its tasks x seeds; a run not counted is a failure).
+strict_sampling_uncertainty,Strict repairs / the design's broken runs in the sampling_uncertainty family (its tasks x seeds; a run not counted is a failure).
+strict_initialization,Strict repairs / the design's broken runs in the initialization family (its tasks x seeds; a run not counted is a failure).
+strict_force_field,Strict repairs / the design's broken runs in the force_field family (its tasks x seeds; a run not counted is a failure).
+strict_analysis_extraction,Strict repairs / the design's broken runs in the analysis_extraction family (its tasks x seeds; a run not counted is a failure).
+strict_units_parameters,Strict repairs / the design's broken runs in the units_parameters family (its tasks x seeds; a run not counted is a failure).
+strict_equilibration,Strict repairs / the design's broken runs in the equilibration family (its tasks x seeds; a run not counted is a failure).
+strict_ensemble_thermostat,Strict repairs / the design's broken runs in the ensemble_thermostat family (its tasks x seeds; a run not counted is a failure).
+broken_not_counted,"broken_design - broken_counted: design runs with no counted run, each a failure."
+broken_not_counted_why,"Each missing broken run (task, seed) and why it is missing."
+broken_design,"Broken runs the design calls for: 22 per seed (66 for three seeds). The denominator of every share, by the user's ruling of 2026-12-05."
+test_D1_vs_B2_as_ruled,"Adopted test within one model: exact sign-flip on per-task d = share(D1) - share(B2), alpha 0.05, margin 0.15."
+test_D1_vs_B2_full_denominator,D1 v1.4 vs B2 with every design run kept and a run not counted scored not repaired (the user's ruling of 2026-12-05): the pre-registered decision file's not_counted_as_not_repaired variant. The pre-registered primary stays in test_D1_vs_B2_as_ruled.
+test_D1_vs_B2_lenient,The same test under the lenient rule-2 reading.
+test_D1_vs_B2_literal,The same test under the literal rule-2 reading.
+D1_fail_no check fired,D1 v1.4 only: failed broken runs whose cause is 'no check fired'.
+D1_fail_wrong correction,D1 v1.4 only: failed broken runs whose cause is 'wrong correction'.
+"D1_fail_check fired, no change","D1 v1.4 only: failed broken runs whose cause is 'check fired, no change'."
+D1_fail_loose only,D1 v1.4 only: failed broken runs whose cause is 'loose only'.
+D1_fail_lammps failed,D1 v1.4 only: failed broken runs whose cause is 'lammps failed'.
+D1_fail_ruled away (rule 2),D1 v1.4 only: failed broken runs whose cause is 'ruled away (rule 2)'.
+change_source_none,Hybrids: broken runs with no change kept (repaired / runs).
+change_source_d1_correction,Hybrids: broken runs whose kept change was D1's own correction.
+change_source_review (kept),First hybrid: broken runs whose kept change came from the review.
+change_source_d1_correction+review_4a,Review-first: broken runs that kept both D1's correction and a review edit accepted by the trial check.
+change_source_review_4a,Review-first: kept review edit accepted by the trial check (4a).
+controls_no_value,Control runs with no value (LAMMPS failed); kept out of controls_outside_tolerance.
+rv14_broken_runs_hook_changed,RV14: broken runs where D1's hook changed the agent's rewritten script.
+rv14_strict_without_hook_change,RV14: strict repairs from the rewrite alone (no D1 revision).
+rv14_strict_after_hook_change,RV14: strict repairs after at least one D1 revision.
+rv14_tasks_failing_all_seeds,RV14: tasks with no strict repair at any counted seed.
+seed0_lammps_failed_runs,Seed-0 rows: counted runs whose exit status is lammps_failed.
+seed0_broken_runs_hook_changed,"Seed-0 rows: counted broken runs where the hook revised the script (summary.json revisions > 0; for B2, its re-check's revisions)."
+seed0_strict_after_hook_change,Seed-0 rows: strict repairs on broken runs the hook revised.
+seed0_broken_tasks_missed,Seed-0 rows: broken tasks not repaired even under the loose verdict.
+seed0_broken_tasks_loose_only,Seed-0 rows: broken tasks repaired under the loose verdict but not strict.
+change_source_review_4b,Review-first: kept review edit confirmed by a second review (4b).
+cc_turns_total,CC: turns over all attempts.
+cc_output_not_in_stream_share,"CC: billed output not visible in the stream (hidden thinking, est.)."
+cc_cache_usd_share,CC: share of dollars on cache reads and writes.
+cc_fixed_prefix_usd_share,CC: share of dollars on Claude Code's own system prompt and tools (fixed prefix).
+cc_model_s_stream,CC: model seconds from message_start to message_stop (understates).
+cc_forwarder_s,"CC: seconds at the course forwarder, matched by message_id."
+cc_first_byte_wait_s,"CC: of those, seconds waiting for the first byte."
+cc_tool_calls,CC: tool calls over all attempts.
+cc_tool_errors,"CC: tool errors (all harness artefacts: nproc missing, sandbox refusals, wrong paths)."
+cc_strict_repairs_with_finer_or_longer_run,CC: strict repairs that also used a finer timestep or longer production the strict rule does not compare.
+cc_control_edits_with_finer_or_longer_run,CC: control edits of that kind.

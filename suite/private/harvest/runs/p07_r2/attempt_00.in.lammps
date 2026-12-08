@@ -1,0 +1,29 @@
+units real
+atom_style atomic
+boundary p p p
+read_data argon.data
+
+# Define Lennard-Jones parameters
+set type 1 mass 39.948
+pair_style lj/cut 10.0
+tail yes
+pair_coeff 1 1 0.238 3.405
+
+# Setup neighbors
+neigh_modify delay 5 every 2
+
+# Setup integrator
+fix 1 all npt temp 85.0 85.0 0.5 \
+  iso 1.0 1.0 1.0 tloop oscillate
+
+# Equilibration steps
+run 5000
+
+# Production run for averaging
+fix 2 all ave/time 100 100 500 \
+  c_density \
+  file density_profile.dat mode vector
+
+# Report final density
+print "Average density over the last 50000 steps:"
+fix 2

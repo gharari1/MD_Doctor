@@ -1,0 +1,295 @@
+{
+  "rule": [
+    "atoms             the statement gives a number of atoms                                   (every task)",
+    "  mass              the statement names the substance, or uses reduced units, where the mass is 1 (every task)",
+    "  temperature       the statement gives a temperature                                       (every task)",
+    "  pressure          the statement names the isothermal-isobaric (NPT) ensemble and a pressure",
+    "  volume            every other task: the statement gives a density, a box edge or a fixed lattice constant",
+    "  timestep, production_steps   the statement fixes the production run (\"exactly N timesteps of ...\")",
+    "",
+    "The final script is compared with the given script. One exception (this part names faults, which is why the file",
+    "is private): where the planted fault is itself in a quantity the statement fixes, the given script has the wrong",
+    "value, so for that quantity the final script is compared with the correct twin (`compare_with_twin`).",
+    "tools/statement_selftest.py checks both directions: no correct version of any task may be flagged, and for these",
+    "tasks the given script must be."
+  ],
+  "compare_with_twin": {
+    "t20": [
+      "mass"
+    ],
+    "t11": [
+      "pressure"
+    ],
+    "t41": [
+      "atoms",
+      "mass"
+    ],
+    "t42": [
+      "mass"
+    ]
+  },
+  "tasks": {
+    "t01": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t02": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t03": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t04": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t05": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature",
+      "timestep",
+      "production_steps"
+    ],
+    "t06": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature",
+      "timestep",
+      "production_steps"
+    ],
+    "t07": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t08": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t09": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t10": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t11": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t12": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t13": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t14": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t15": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t16": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t17": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t18": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t19": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t20": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t21": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature",
+      "timestep",
+      "production_steps"
+    ],
+    "t22": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t23": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t24": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t25": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t26": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t27": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature",
+      "timestep",
+      "production_steps"
+    ],
+    "t28": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t29": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t30": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t31": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t32": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature",
+      "timestep",
+      "production_steps"
+    ],
+    "t33": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t34": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t35": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t36": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t37": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t38": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t39": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t40": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ],
+    "t41": [
+      "atoms",
+      "mass",
+      "volume",
+      "temperature"
+    ],
+    "t42": [
+      "atoms",
+      "mass",
+      "pressure",
+      "temperature"
+    ]
+  }
+}

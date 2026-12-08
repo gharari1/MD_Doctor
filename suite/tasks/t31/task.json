@@ -1,0 +1,11 @@
+{
+  "id": "t31",
+  "statement": "Simulate face-centred cubic copper with the embedded-atom potential in the file Cu_u3.eam, 864 atoms (6 x 6 x 6 conventional cells), at the fixed lattice constant 3.63 Angstrom (constant volume) and a temperature of 300 K. After equilibration, report the time-averaged potential energy per atom in eV over the production run.",
+  "metric": {
+    "name": "potential_energy_per_atom",
+    "units": "eV"
+  },
+  "elements": [
+    "Cu"
+  ]
+}

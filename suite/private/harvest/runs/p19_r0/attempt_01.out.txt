@@ -1,0 +1,21 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (0 0 0) to (4 4 4)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (4 4 4)
+  create_atoms CPU = 0.000 seconds
+ERROR: Illegal pair_style command (src/MANYBODY/pair_eam.cpp:440)
+Last input line: pair_style eam Cu_u3.eam
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-93742@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

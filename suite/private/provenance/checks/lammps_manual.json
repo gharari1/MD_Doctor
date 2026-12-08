@@ -1,0 +1,809 @@
+{
+ "checked_on": "2026-11-26",
+ "version": "stable_22Jul2025_update6",
+ "pages": [
+  {
+   "id": "L1",
+   "page": "units.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/units.rst",
+   "claims": [
+    {
+     "claim": "real: time unit is femtoseconds",
+     "verdict": "confirmed",
+     "where": "units, style real list",
+     "quote": "* time = femtoseconds",
+     "note": "Listed under the real style (also 'electron' and others use fs, but real is fs)."
+    },
+    {
+     "claim": "metal: time unit is picoseconds",
+     "verdict": "confirmed",
+     "where": "units, style metal list",
+     "quote": "* time = picoseconds",
+     "note": "Listed under metal."
+    },
+    {
+     "claim": "default timestep 0.005 tau for lj",
+     "verdict": "confirmed",
+     "where": "units, end of page (defaults per style)",
+     "quote": "For style *lj* these are dt = 0.005",
+     "note": "Page says units sets timestep and skin defaults; lj dt = 0.005 tau, skin 0.3 sigma."
+    },
+    {
+     "claim": "default timestep 1.0 fs for real",
+     "verdict": "confirmed",
+     "where": "units, defaults per style",
+     "quote": "dt = 1.0 femtoseconds and skin = 2.0 Angstroms.",
+     "note": "Matches."
+    },
+    {
+     "claim": "default timestep 0.001 ps for metal",
+     "verdict": "confirmed",
+     "where": "units, defaults per style",
+     "quote": "dt = 0.001 picoseconds and skin = 2.0 Angstroms.",
+     "note": "Matches."
+    },
+    {
+     "claim": "pressure is atmospheres for real",
+     "verdict": "confirmed",
+     "where": "units, style real list",
+     "quote": "* pressure = atmospheres",
+     "note": "Matches."
+    },
+    {
+     "claim": "pressure is bars for metal",
+     "verdict": "confirmed",
+     "where": "units, style metal list",
+     "quote": "* pressure = bars",
+     "note": "Matches."
+    },
+    {
+     "claim": "energy is kcal/mol for real",
+     "verdict": "confirmed",
+     "where": "units, style real list",
+     "quote": "* energy = kcal/mol",
+     "note": "Matches."
+    },
+    {
+     "claim": "energy is eV for metal",
+     "verdict": "confirmed",
+     "where": "units, style metal list",
+     "quote": "* energy = eV",
+     "note": "Matches."
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "page": "fix_nh.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_nh.rst",
+   "claims": [
+    {
+     "claim": "Tdamp is specified in time units",
+     "verdict": "confirmed",
+     "where": "fix_nh, description of temp keyword",
+     "quote": "parameter is specified in time units and determines how rapidly",
+     "note": "Argument list also says 'temperature damping parameter (time units)'. Relaxes temperature in roughly 10 time units for a value of 10."
+    },
+    {
+     "claim": "Pdamp is specified in time units",
+     "verdict": "confirmed",
+     "where": "fix_nh, arguments and barostat keywords",
+     "quote": "Pdamp = pressure damping parameter (time units)",
+     "note": "Barostat Pdamp operates like Tdamp."
+    },
+    {
+     "claim": "good Tdamp is about 100 timesteps",
+     "verdict": "confirmed",
+     "where": "fix_nh, note under temp keyword",
+     "quote": "A good choice for many models is a *Tdamp* of around",
+     "note": "Continues '100 timesteps'. The page adds an immediate-variable example using the thermo keyword dt, e.g. $(100.0*dt)."
+    },
+    {
+     "claim": "good Pdamp is about 1000 timesteps",
+     "verdict": "confirmed",
+     "where": "fix_nh, note under barostat keywords",
+     "quote": "A good choice for many models is a *Pdamp*",
+     "note": "Continues 'of around 1000 timesteps'."
+    },
+    {
+     "claim": "warns that 100 timesteps is not 100 time units for most units settings",
+     "verdict": "confirmed",
+     "where": "fix_nh, note on Tdamp",
+     "quote": "Note that this is NOT the same as 100 time units for",
+     "note": "Continues 'most units settings'. The Pdamp note says timesteps are NOT the same as time units for most units settings."
+    },
+    {
+     "claim": "badly chosen Tdamp gives poor temperature control",
+     "verdict": "confirmed",
+     "where": "fix_nh, note on Tdamp",
+     "quote": "will not work well for arbitrary values",
+     "note": "Too small: temperature can fluctuate wildly; too large: takes a very long time to equilibrate. Same for Pdamp and pressure/volume."
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "page": "fix_langevin.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_langevin.rst",
+   "claims": [
+    {
+     "claim": "fix langevin does not perform time integration and needs a fix such as nve",
+     "verdict": "confirmed",
+     "where": "fix_langevin, note in description",
+     "quote": "this fix does NOT perform time",
+     "note": "Continues 'integration'; says you must use a separate time integration fix like fix nve to update velocities and positions."
+    },
+    {
+     "claim": "damp parameter is in time units",
+     "verdict": "confirmed",
+     "where": "fix_langevin, arguments and description",
+     "quote": "The *damp* parameter is specified in time units and determines how",
+     "note": "Also in argument list: 'damping parameter (time units)'."
+    },
+    {
+     "claim": "a smaller damp value means stronger coupling",
+     "verdict": "partly",
+     "where": "fix_langevin, description of damp",
+     "quote": "a small relaxation time implies a high-viscosity",
+     "note": "Page does not use the words 'stronger coupling'. It says a small relaxation time (damp) implies a high-viscosity solvent, and the drag force is m/damp, so smaller damp gives larger drag. The claim holds by implication, not by an explicit sentence."
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "page": "pair_modify.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/pair_modify.rst",
+   "claims": [
+    {
+     "claim": "tail yes adds a long-range vdW tail correction to energy and pressure",
+     "verdict": "confirmed",
+     "where": "pair_modify, tail keyword",
+     "quote": "add a long-range VanderWaals tail \"correction\" to the energy and",
+     "note": "Continues 'pressure'. Corrections do not affect dynamics unless a constant-pressure run is performed. Only certain pair styles support it."
+    },
+    {
+     "claim": "default is tail no",
+     "verdict": "confirmed",
+     "where": "pair_modify, Default",
+     "quote": "mix = geometric, shift = no, table = 12,",
+     "note": "Defaults line also lists tail = no."
+    },
+    {
+     "claim": "shift yes shifts the pair energy to zero at the cutoff, forces unchanged",
+     "verdict": "confirmed",
+     "where": "pair_modify, shift keyword",
+     "quote": "does not affect pair forces or atom trajectories",
+     "note": "Says a Lennard-Jones potential is shifted at its cutoff to 0.0, adding an energy term that appears in thermo output. Applies to pair styles that support the option. Also: shift yes cannot be combined with tail yes."
+    },
+    {
+     "claim": "default mixing rule is geometric",
+     "verdict": "confirmed",
+     "where": "pair_modify, Default",
+     "quote": "The option defaults are mix = geometric, shift = no",
+     "note": "Matches."
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "page": "pair_coeff.rst and pair_lj.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/pair_coeff.rst ; https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/pair_lj.rst",
+   "claims": [
+    {
+     "claim": "unset I != J coefficients are generated by the mixing rule",
+     "verdict": "confirmed",
+     "where": "pair_coeff, description; pair_lj, mixing section",
+     "quote": "the values are inferred",
+     "note": "pair_coeff: for many potentials, unset I != J coefficients are inferred from I,I and J,J by mixing rules (see pair_modify). pair_lj: epsilon, sigma and cutoff for lj/cut can be mixed, default mix geometric."
+    },
+    {
+     "claim": "a cutoff in pair_coeff overrides the global pair_style cutoff",
+     "verdict": "partly",
+     "where": "pair_lj, coefficients list",
+     "quote": "The last coefficient is optional.  If not specified, the global",
+     "note": "pair_lj says the per-pair LJ cutoff is optional and, if not given, the global pair_style cutoff is used. That implies a given value is used instead, but the word 'override' is not used for cutoffs. pair_coeff.rst only says a later pair_coeff can override a previous setting."
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "page": "neigh_modify.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/neigh_modify.rst",
+   "claims": [
+    {
+     "claim": "meaning of delay",
+     "verdict": "confirmed",
+     "where": "neigh_modify, description",
+     "quote": "never build",
+     "note": "Delay N means never build new lists until at least N steps after the previous build. Default delay = 0."
+    },
+    {
+     "claim": "meaning of every",
+     "verdict": "confirmed",
+     "where": "neigh_modify, description",
+     "quote": "attempt to build lists every M steps",
+     "note": "Applies after the delay has passed. Default every = 1. Page also says a nonzero delay must be a multiple of every."
+    },
+    {
+     "claim": "meaning of check",
+     "verdict": "confirmed",
+     "where": "neigh_modify, description",
+     "quote": "at least one atom has moved more than half the neighbor",
+     "note": "Continues 'skin distance'. check yes: build only if some atom moved more than half the skin since last build; check no: build on the first step satisfying delay and every. Default check = yes."
+    },
+    {
+     "claim": "caution that settings letting atoms move too far lead to missed interactions / wrong results",
+     "verdict": "confirmed",
+     "where": "neigh_modify, note 'Impact of neighbor list settings'",
+     "quote": "interacting pairs may be missing and thus the resulting pairwise interactions",
+     "note": "Continues 'incorrect'. Says rebuilding too infrequently causes missing pairs; defaults are chosen conservatively to guarantee correctness. The once yes option should only be used if atoms will not move far (e.g. cold crystal)."
+    },
+    {
+     "claim": "the page references 'dangerous' builds",
+     "verdict": "not_found",
+     "where": "neigh_modify, whole page",
+     "quote": "",
+     "note": "The word dangerous does not occur in neigh_modify.rst. Dangerous builds are described in Run_output.rst (L7). Errors_details.rst (Neighbor list settings) says rebuilding less often has diminishing returns and increasing risks."
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "page": "Run_output.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/Run_output.rst",
+   "claims": [
+    {
+     "claim": "meaning of the Dangerous builds count",
+     "verdict": "confirmed",
+     "where": "Run_output, neighbor list statistics paragraph",
+     "quote": "number of potentially *dangerous* rebuilds",
+     "note": "If atom movement triggered the rebuild, dangerous rebuilds are those triggered on the first timestep atom movement was checked for."
+    },
+    {
+     "claim": "what to do when the count is not zero",
+     "verdict": "confirmed",
+     "where": "Run_output, same paragraph",
+     "quote": "you may wish to reduce the delay factor",
+     "note": "Reduce the delay (neigh_modify) so atoms cannot move beyond the skin distance before a rebuild and miss force interactions. The page wording is 'may wish to', advisory."
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "page": "thermo_modify.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/thermo_modify.rst",
+   "claims": [
+    {
+     "claim": "norm default is yes for lj, no for real and metal",
+     "verdict": "confirmed",
+     "where": "thermo_modify, Default",
+     "quote": "norm = yes for unit",
+     "note": "Default section: norm = yes for lj, norm = no for real and metal. So energies are totals (extensive) in real and metal and per-atom in lj."
+    },
+    {
+     "claim": "energies are extensive in real/metal",
+     "verdict": "confirmed",
+     "where": "thermo_modify, norm keyword",
+     "quote": "all energy-related keywords are extensive, such",
+     "note": "Continues 'as pe or ebond or enthalpy'. A value is only normalized when norm is yes and the quantity is extensive."
+    },
+    {
+     "claim": "lost ignore option does not check for lost atoms",
+     "verdict": "confirmed",
+     "where": "thermo_modify, lost keyword",
+     "quote": "LAMMPS does not check for lost atoms",
+     "note": "ignore: no check. error (default): exits with an error. warn: warns once, first time an atom is lost, and continues. Page calls it a useful debugging option."
+    },
+    {
+     "claim": "thermo_style resets thermo_modify settings, so thermo_modify must come after thermo_style",
+     "verdict": "confirmed",
+     "where": "thermo_modify, note near top",
+     "quote": "thermodynamic settings are restored to their default values,",
+     "note": "Note under the arguments: specifying a thermo_style command restores all thermodynamic settings to defaults, including earlier thermo_modify changes, so thermo_modify should come after thermo_style."
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "page": "thermo_style.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/thermo_style.rst",
+   "claims": [
+    {
+     "claim": "same reset statement is present",
+     "verdict": "confirmed",
+     "where": "thermo_style, note in description",
+     "quote": "settings are restored to their default values, including those",
+     "note": "Same note as in thermo_modify: a thermo_style command resets all thermodynamic settings, including earlier thermo_modify ones; put thermo_modify after it."
+    },
+    {
+     "claim": "pe, ke, etotal are extensive unless normalized",
+     "verdict": "partly",
+     "where": "thermo_style keyword list and Description; thermo_modify norm",
+     "quote": "extensive quantities (ones which scale with the number of",
+     "note": "thermo_style lists pe, ke, etotal as total energies and says thermo_modify controls total versus per-atom values for extensive quantities. The explicit statement that all energy keywords (pe, etc.) are extensive is on thermo_modify.rst. ke is inferred from temperature (a separate paragraph) and the page does not label ke or etotal extensive by name."
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "page": "compute_msd.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/compute_msd.rst",
+   "claims": [
+    {
+     "claim": "result is a vector of 4 quantities (dx^2, dy^2, dz^2, total)",
+     "verdict": "confirmed",
+     "where": "compute_msd, description and output info",
+     "quote": "A vector of four quantities is calculated by this compute.",
+     "note": "First three are squared dx, dy, dz displacements averaged over group atoms; fourth is the total squared displacement. Global vector of length 4, 'intensive'."
+    },
+    {
+     "claim": "reference positions are those at the time the compute command is issued",
+     "verdict": "confirmed",
+     "where": "compute_msd, description",
+     "quote": "normally the original position at the time",
+     "note": "Continues 'the compute command was issued', unless average is yes (then the reference is a running average of positions over calls)."
+    },
+    {
+     "claim": "the com option",
+     "verdict": "confirmed",
+     "where": "compute_msd, description and defaults",
+     "quote": "any drift in",
+     "note": "Page: if com is yes, drift in the center of mass of the group is subtracted before each atom's displacement is computed. Default com = no, average = no."
+    },
+    {
+     "claim": "diffusion coefficient from the slope",
+     "verdict": "confirmed",
+     "where": "compute_msd, description",
+     "quote": "proportional to the diffusion coefficient of the diffusing atoms",
+     "note": "Page only says the slope of MSD versus time is proportional to D. It gives no factor (no 2d or 6D formula). Also notes unwrapped coordinates via image flags are used."
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "page": "compute_rdf.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/compute_rdf.rst",
+   "claims": [
+    {
+     "claim": "output columns are bin coordinate, g(r), coordination number",
+     "verdict": "confirmed",
+     "where": "compute_rdf, output info",
+     "quote": "The first column has the bin coordinate (center of the bin)",
+     "note": "Global array with Nbins rows and 1 + 2*Npairs columns; after the first column each pair gets g(r) then coord(r)."
+    },
+    {
+     "claim": "maximum distance is the pair cutoff unless cutoff keyword is given",
+     "verdict": "confirmed",
+     "where": "compute_rdf, description and defaults",
+     "quote": "the RDF is computed out to the maximum force cutoff defined",
+     "note": "Bins span 0 to the maximum force cutoff of the pair_style or to Rcut if given; default cutoff = 0.0 means use the pair force cutoff."
+    },
+    {
+     "claim": "related caveats on the cutoff keyword",
+     "verdict": "confirmed",
+     "where": "compute_rdf, notes after cutoff paragraph",
+     "quote": "incurs extra computation and possibly communication",
+     "note": "Use cutoff only if no pair style is defined or force cutoff is too short; it builds an extra neighbor list, may need comm_modify cutoff to cover Rcut + skin, and is only valid with neighbor styles bin and nsq. g(r) is only appropriate for atoms uniformly distributed in the cell."
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "page": "fix_ave_time.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_ave_time.rst",
+   "claims": [
+    {
+     "claim": "Nevery meaning",
+     "verdict": "confirmed",
+     "where": "fix_ave_time, arguments",
+     "quote": "Nevery = use input values every this many time steps",
+     "note": "Must be non-zero even if Nrepeat = 1."
+    },
+    {
+     "claim": "Nrepeat meaning",
+     "verdict": "confirmed",
+     "where": "fix_ave_time, arguments",
+     "quote": "Nrepeat = # of times to use input values for calculating averages",
+     "note": "Average is over Nrepeat values taken every Nevery steps before an Nfreq step."
+    },
+    {
+     "claim": "Nfreq meaning",
+     "verdict": "confirmed",
+     "where": "fix_ave_time, arguments and description",
+     "quote": "Nfreq = calculate averages every this many time steps",
+     "note": "Nfreq must be a multiple of Nevery and Nrepeat*Nevery cannot exceed Nfreq. Example: Nevery 2, Nrepeat 6, Nfreq 100 uses steps 90..100."
+    },
+    {
+     "claim": "ave keyword values one / running / window M",
+     "verdict": "confirmed",
+     "where": "fix_ave_time, keyword list",
+     "quote": "window M = output average of M most recent Nfreq steps",
+     "note": "one = new independent average every Nfreq steps, output as is; running = cumulative average of all previous Nfreq-step values; window M = moving average of the last M values."
+    },
+    {
+     "claim": "what running means",
+     "verdict": "confirmed",
+     "where": "fix_ave_time, ave description",
+     "quote": "average of the value produced on that time step with all preceding",
+     "note": "Continues 'values'. Running average begins when the fix is defined and can only be restarted by unfix or redefining the fix."
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "page": "velocity.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/velocity.rst",
+   "claims": [
+    {
+     "claim": "create semantics",
+     "verdict": "confirmed",
+     "where": "velocity, description of create style",
+     "quote": "generates an ensemble of velocities using a random",
+     "note": "Uses a random number generator with the given seed at the given temperature. Args are temp and seed. temp keyword picks the compute used; bias, loop, dist, mom, rot, sum apply."
+    },
+    {
+     "claim": "default mom is yes",
+     "verdict": "confirmed",
+     "where": "velocity, Default",
+     "quote": "sum = no, mom = yes, rot =",
+     "note": "Defaults line: dist = uniform, sum = no, mom = yes, rot = no, bias = no, loop = all, units = lattice."
+    },
+    {
+     "claim": "default rot is no",
+     "verdict": "confirmed",
+     "where": "velocity, Default",
+     "quote": "no, bias = no, loop = all, and units = lattice.",
+     "note": "rot = no."
+    },
+    {
+     "claim": "default dist is uniform",
+     "verdict": "confirmed",
+     "where": "velocity, Default",
+     "quote": "The keyword defaults are dist = uniform",
+     "note": "gaussian is the alternative."
+    },
+    {
+     "claim": "default loop is all",
+     "verdict": "confirmed",
+     "where": "velocity, Default",
+     "quote": "loop = all",
+     "note": "Slow for large systems but gives velocities independent of processor count if atom IDs are consecutive. Also note default units = lattice, which matters for velocity set."
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "page": "lattice.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/lattice.rst",
+   "claims": [
+    {
+     "claim": "in lj units scale is the reduced density rho*",
+     "verdict": "confirmed",
+     "where": "lattice, arguments",
+     "quote": "scale = reduced density rho\\* (for LJ units)",
+     "note": "Description: LAMMPS converts rho* to a factor via factor^dim = rho/rho*."
+    },
+    {
+     "claim": "in other units scale is the lattice constant in distance units",
+     "verdict": "confirmed",
+     "where": "lattice, arguments",
+     "quote": "scale = lattice constant in distance units (for all other units)",
+     "note": "Example: metal or real with unit cube and scale 3.52 gives 3.52 Angstrom spacing."
+    }
+   ]
+  },
+  {
+   "id": "L15",
+   "page": "pair_eam.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/pair_eam.rst",
+   "claims": [
+    {
+     "claim": "eam/alloy: pair_coeff * * file Elem... maps element names in order to atom types 1,2,...",
+     "verdict": "confirmed",
+     "where": "pair_eam, eam/alloy section",
+     "quote": "N element names = mapping of *setfl* elements to atom types",
+     "note": "Example with 4 types: 'Ni Ni Ni Al' maps types 1,2,3 to Ni and type 4 to Al. First two arguments must be * *. NULL means no mapping for that type."
+    },
+    {
+     "claim": "eam/fs uses the same form",
+     "verdict": "confirmed",
+     "where": "pair_eam, eam/fs section",
+     "quote": "the form of the pair_coeff command is exactly",
+     "note": "Continues 'the same as for style eam/alloy' (also eam/he)."
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "page": "Errors_warnings.rst (and Errors_details.rst, Errors_common.rst)",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/Errors_warnings.rst ; .../Errors_details.rst ; .../Errors_common.rst",
+   "claims": [
+    {
+     "claim": "(a) warning that no fixes with time integration, atoms won't move",
+     "verdict": "partly",
+     "where": "Errors_warnings: 'No fixes defined, atoms won't move'; Errors_details: 'No fixes with time integration, atoms won't move'",
+     "quote": "No fixes defined, atoms won't move",
+     "note": "Two different strings. Errors_warnings.rst entry is exactly 'No fixes defined, atoms won't move' (text: without a fix like nve, nvt, npt velocities and coordinates are not updated). Errors_details.rst heading is 'No fixes with time integration, atoms won't move' (issued when a run has no preceding fix performing velocity-Verlet integration such as fix nve; other fixes like fix print or ave/time do not count; user must judge if intended). The claim wording matches the Errors_details heading only. The manual does not say which string the binary prints; check by running it."
+    },
+    {
+     "claim": "(b) one or more atoms are time integrated more than once",
+     "verdict": "confirmed",
+     "where": "Errors_warnings and Errors_details",
+     "quote": "One or more atoms are time integrated more than once",
+     "note": "Probably an error: you do not want to advance positions or velocities of an atom more than once per step. Details page: typically multiple fixes with overlapping groups advancing positions; some fix styles include integration without obvious signs."
+    },
+    {
+     "claim": "(c) new thermo_style command, previous thermo_modify settings will be lost",
+     "verdict": "confirmed",
+     "where": "Errors_warnings",
+     "quote": "New thermo_style command, previous thermo_modify settings will be lost",
+     "note": "Explanation: using thermo_style after thermo_modify resets the modify settings to defaults, because thermo_modify acts on the current style and thermo_style creates a new one."
+    },
+    {
+     "claim": "(d) lost atoms",
+     "verdict": "confirmed",
+     "where": "Errors_warnings (and Errors_details, 'Lost atoms ...')",
+     "quote": "Lost atoms: original %ld current %ld",
+     "note": "Related strings: 'Lost atoms via change_box: original %ld current %ld' and 'Lost atoms via displace_atoms: original %ld current %ld'. Checked each time thermo output is done (see thermo_modify lost); usually means bad dynamics, atoms blown out of box or moved over a processor subdomain before reneighboring. Details page: default is error; expected only in sputtering or evaporation cases."
+    },
+    {
+     "claim": "(e) any warning about neighbor list / dangerous builds",
+     "verdict": "partly",
+     "where": "Errors_warnings; Errors_details 'Neighbor list settings'",
+     "quote": "Proc subdomain size < neighbor skin, could lead to lost atoms",
+     "note": "No warning about dangerous builds exists in Errors_warnings.rst. Closest warning strings found: 'Proc subdomain size < neighbor skin, could lead to lost atoms' and 'Resetting reneighboring criteria during minimization' (also PRD, TAD). Errors_details 'Neighbor list settings' says too-infrequent rebuilds have diminishing returns and increasing risks, and to check neighbor stats. Dangerous builds only appear in Run_output.rst."
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "page": "Howto_thermostat.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/Howto_thermostat.rst",
+   "claims": [
+    {
+     "claim": "which thermostat fixes do not perform time integration and need fix nve",
+     "verdict": "partly",
+     "where": "Howto_thermostat, note after fix list",
+     "quote": "Not all thermostat fixes perform time integration",
+     "note": "Page says the other thermostat fixes only adjust velocities and must be used with a constant NVE fix (nve, nve/sphere, nve/asphere). It lists the thermostats (nvt, temp/berendsen, temp/csvr, langevin, temp/rescale, etc.) but does not name which of them lack integration on this page. Individual pages do: fix langevin, temp/berendsen and press/berendsen say they do NOT integrate."
+    },
+    {
+     "claim": "atoms should be integrated by only one fix",
+     "verdict": "not_found",
+     "where": "Howto_thermostat, whole page",
+     "quote": "",
+     "note": "Howto_thermostat.rst has no explicit statement that atoms should be integrated by only one fix. The idea appears in Errors_warnings/Errors_details (L16b) as a warning about integrating more than once per timestep."
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "page": "Howto_diffusion.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/Howto_diffusion.rst",
+   "claims": [
+    {
+     "claim": "MSD slope route",
+     "verdict": "confirmed",
+     "where": "Howto_diffusion, first method",
+     "quote": "The slope of the MSD versus time is proportional to",
+     "note": "Continues 'the diffusion coefficient'. Use compute msd, accumulate with fix vector, fit a line with the variable slope function."
+    },
+    {
+     "claim": "VACF integral route",
+     "verdict": "confirmed",
+     "where": "Howto_diffusion, second method",
+     "quote": "The time-integral of the VACF is proportional to the",
+     "note": "Use compute vacf, accumulate with fix vector, integrate with the variable trap function. Examples in examples/DIFFUSE."
+    },
+    {
+     "claim": "any caveats",
+     "verdict": "not_found",
+     "where": "Howto_diffusion, whole page",
+     "quote": "",
+     "note": "The page is short and gives no caveats and no prefactors (proportional only)."
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "page": "fix_temp_berendsen.rst and fix_press_berendsen.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_temp_berendsen.rst ; https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_press_berendsen.rst",
+   "claims": [
+    {
+     "claim": "fix temp/berendsen does no time integration",
+     "verdict": "confirmed",
+     "where": "fix_temp_berendsen, note",
+     "quote": "this fix does NOT",
+     "note": "Continues 'perform time integration. It only modifies velocities'; needs a separate integration fix such as nve. May be combined with another fix that thermostats, per the page; it errors if the temperature is zero."
+    },
+    {
+     "claim": "fix press/berendsen does no time integration",
+     "verdict": "confirmed",
+     "where": "fix_press_berendsen, note",
+     "quote": "this fix does NOT perform time integration.",
+     "note": "It only modifies box size and atom coordinates; use with nve or nvt; needs a thermostat for temperature control."
+    },
+    {
+     "claim": "any note on the ensemble they generate",
+     "verdict": "not_found",
+     "where": "both pages",
+     "quote": "",
+     "note": "Neither page says anything about the ensemble or distribution the fix generates (no mention of canonical or incorrect fluctuations). Searched for ensemble, canonical, NVT, NPT, fluctuat."
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "page": "timestep.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/timestep.rst",
+   "claims": [
+    {
+     "claim": "default timestep by units style",
+     "verdict": "confirmed",
+     "where": "timestep, Default table",
+     "quote": "default timestep size",
+     "note": "Table (rows summarized): lj 0.005 tau; real 1.0 fs; metal 0.001 ps; si 1.0e-8 s; cgs 1.0e-8 s; electron 0.001 fs; micro 2.0 us; nano 0.00045 ns. Same as units.rst for lj, real, metal. Quote is the table column header."
+    }
+   ]
+  },
+  {
+   "id": "L21",
+   "page": "Howto_barostat.rst and fix_nh.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/Howto_barostat.rst ; https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_nh.rst",
+   "claims": [
+    {
+     "claim": "barostat uses a temperature compute (pressure compute built with a compute temp)",
+     "verdict": "confirmed",
+     "where": "Howto_barostat; fix_nh, compute IDs paragraph",
+     "quote": "this compute is created with a simple",
+     "note": "Howto_barostat: barostat fixes use compute pressure, by default built with compute temp for the kinetic part; bias-removing temperature computes can be assigned via fix_modify. fix_nh: fix npt/nph create fix-ID_temp (compute temp, group all) and fix-ID_press (compute pressure using it); for nph the temperature compute is used only for the kinetic contribution to pressure."
+    },
+    {
+     "claim": "thermostat and barostat need separate computes / thermo output uses different ones",
+     "verdict": "confirmed",
+     "where": "Howto_barostat and Howto_thermostat, final paragraphs",
+     "quote": "It is NOT the pressure associated",
+     "note": "Default thermo pressure/temperature come from the thermo command, not from the fix's computes; to see the fix's values name its computes in thermo_style custom or redefine with thermo_modify."
+    },
+    {
+     "claim": "pressure damping",
+     "verdict": "confirmed",
+     "where": "fix_nh, barostat keywords",
+     "quote": "If *Pdamp* is too small, the pressure and volume can",
+     "note": "Pdamp acts like Tdamp (time units); too small gives wild fluctuations, too large slow equilibration; good choice about 1000 timesteps. Barostat inertia W = (N+1) kB T Pdamp^2 as written on the page."
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "page": "create_atoms.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/create_atoms.rst",
+   "checked_on": "2026-11-27",
+   "claims": [
+    {
+     "claim": "with the random style and the overlap keyword, an atom is only placed if it is at least the given distance from every other atom",
+     "verdict": "confirmed",
+     "where": "create_atoms, paragraph starting 'The overlap keyword only applies to the random style.'",
+     "quote": "It prevents newly created particles from being created closer than the specified *Doverlap* distance from any other particle.",
+     "note": "Matches."
+    },
+    {
+     "claim": "maxtry sets the number of attempts per atom; its default",
+     "verdict": "confirmed",
+     "where": "create_atoms, paragraph starting 'The maxtry keyword only applies to the random style.'; Default section",
+     "quote": "The default is 10 attempts per particle before the loop over the requested *N* particles advances to the next particle.",
+     "note": "The default is 10, not 1000. The Default section also says maxtry = 10."
+    },
+    {
+     "claim": "the command can end with fewer atoms than asked for, and says so only in a warning",
+     "verdict": "confirmed",
+     "where": "create_atoms, paragraph after 'For the random style, N particles are added to the system'",
+     "quote": "If this command fails to add all requested *N* particles, a warning will be output.",
+     "note": "The sentence is about the random style in general. The page's own example reports 1520 particles out of 2000 requested with overlap 1.0."
+    }
+   ]
+  },
+  {
+   "id": "L23",
+   "page": "variable.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/variable.rst",
+   "checked_on": "2026-11-27",
+   "claims": [
+    {
+     "claim": "a variable command for a name that already exists is ignored (index style included)",
+     "verdict": "confirmed",
+     "where": "variable, Note block after the atomfile-style discussion",
+     "quote": "When a variable command is encountered in the input script and the variable name has already been specified, the command is ignored.",
+     "note": "The rule is general; the page then lists two exceptions, and index is in neither list of redefinable styles. Only the first 40 000 of 96 000 characters of the page were read verbatim; every quote here is from that part."
+    },
+    {
+     "claim": "equal-style variables are redefined",
+     "verdict": "confirmed",
+     "where": "variable, same Note block, 'There are two exceptions to this rule.'",
+     "quote": "variables of style *string*, *getenv*, *internal*, *equal*, *vector*, *atom*, and *python* ARE redefined each time the command is encountered.",
+     "note": "Matches."
+    },
+    {
+     "claim": "a variable can be removed with the delete style",
+     "verdict": "confirmed",
+     "where": "variable, paragraph starting 'As explained above, an exhausted variable can be re-used'",
+     "quote": "The *delete* style also removes the variable",
+     "note": "Matches."
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "page": "group.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/group.rst",
+   "checked_on": "2026-11-27",
+   "claims": [
+    {
+     "claim": "a group holds the atoms assigned when the command is given",
+     "verdict": "confirmed",
+     "where": "group, first Note block",
+     "quote": "By default groups are static, meaning the atoms are permanently assigned to the group.",
+     "note": "The page does not speak of atoms that change type later; that a later `set type` does not change a static group follows from 'permanently assigned'."
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "page": "set.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/set.rst",
+   "checked_on": "2026-11-27",
+   "claims": [
+    {
+     "claim": "type/fraction does not change an exact number of atoms",
+     "verdict": "confirmed",
+     "where": "set, paragraph starting 'Keyword type/fraction sets the atom type for a fraction of the selected atoms.'",
+     "quote": "The actual number of atoms changed is not guaranteed to be exactly the specified fraction",
+     "note": "Matches."
+    },
+    {
+     "claim": "type/ratio and type/subset change an exact number",
+     "verdict": "confirmed",
+     "where": "set, paragraph starting 'Keywords type/ratio and type/subset also set the atom type'",
+     "quote": "The actual number of atoms changed will be exactly the requested number.",
+     "note": "Matches."
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "page": "fix_box_relax.rst and minimize.rst",
+   "url_opened": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_box_relax.rst ; https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/minimize.rst",
+   "checked_on": "2026-11-27",
+   "claims": [
+    {
+     "claim": "vmax limits how much the cell may change in one iteration of the minimiser",
+     "verdict": "confirmed",
+     "where": "fix_box_relax, Description, the vmax paragraph",
+     "quote": "The *vmax* keyword can be used to limit the fractional change in the volume of the simulation box",
+     "note": "The Syntax block says 'max allowed volume change in one iteration'. In a run of this version a cubic cell under `iso` changed its edge by 0.0001 of its length per iteration."
+    },
+    {
+     "claim": "the default of vmax is 0.0001",
+     "verdict": "confirmed",
+     "where": "fix_box_relax, Default section",
+     "quote": "The keyword defaults are dilate = all, vmax = 0.0001, nreset = 0.",
+     "note": "0.001 appears only in an example line."
+    },
+    {
+     "claim": "a minimisation stops when the number of iterations passes maxiter",
+     "verdict": "confirmed",
+     "where": "minimize, Description, list of stopping criteria",
+     "quote": "* the number of outer iterations or timesteps exceeds *maxiter*",
+     "note": "Matches."
+    },
+    {
+     "claim": "the summary printed after a minimisation names the criterion that stopped it",
+     "verdict": "confirmed",
+     "where": "minimize, Description, paragraph before the 'Minimization stats' example",
+     "quote": "Following minimization, a statistical summary is printed that lists which convergence criterion caused the minimizer to stop",
+     "note": "The example block has the line 'Stopping criterion = max iterations'. The page's first example command is 'minimize 1.0e-4 1.0e-6 100 1000'."
+    }
+   ]
+  }
+ ]
+}

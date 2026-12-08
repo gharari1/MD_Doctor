@@ -1,0 +1,26 @@
+units lj
+atom_style atomic
+boundary p p p
+variable a equal 1.077217345
+variable lx equal 8.61773876
+variable ly equal 9.69495611
+variable lz equal 12.92660814
+region box block 0 ${lx} 0 ${ly} 0 ${lz}
+region box block 0 8.61773876 0 ${ly} 0 ${lz}
+region box block 0 8.61773876 0 9.69495611 0 ${lz}
+region box block 0 8.61773876 0 9.69495611 0 12.92660814
+create_box 1 box
+Created orthogonal box = (0 0 0) to (8.6177388 9.6949561 12.926608)
+  1 by 2 by 2 MPI processor grid
+lattice sc ${a}
+lattice sc 1.077217345
+Lattice spacing in x,y,z = 0.97551111 0.97551111 0.97551111
+create_atoms 1 region box
+Created 1260 atoms
+  using lattice units in orthogonal box = (0 0 0) to (8.6177388 9.6949561 12.926608)
+  create_atoms CPU = 0.000 seconds
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+velocity all create 1.10 87287 dist uniform
+ERROR: Not all per-type masses are set. Type 1 is missing. (src/velocity.cpp:60)
+Last input line: velocity all create 1.10 87287 dist uniform

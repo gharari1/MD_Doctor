@@ -1,0 +1,9 @@
+{
+  "id": "t12",
+  "statement": "Simulate a Lennard-Jones liquid in reduced units: 864 atoms, pair cutoff 2.5 sigma with the standard long-range (tail) corrections to energy and pressure, at reduced temperature T* = 0.90 and reduced pressure P* = 0.50 in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged reduced number density (atoms per sigma^3) over the production run.",
+  "metric": {
+    "name": "density",
+    "units": "sigma^-3"
+  },
+  "elements": []
+}

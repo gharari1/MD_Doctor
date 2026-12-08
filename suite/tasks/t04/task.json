@@ -1,0 +1,11 @@
+{
+  "id": "t04",
+  "statement": "Simulate face-centred cubic aluminium with the embedded-atom potential in the file Al_jnp.eam, 500 atoms (5 x 5 x 5 conventional cells), at 300 K and 1 bar in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged mass density in g/cm^3 over the production run.",
+  "metric": {
+    "name": "density",
+    "units": "g/cm^3"
+  },
+  "elements": [
+    "Al"
+  ]
+}

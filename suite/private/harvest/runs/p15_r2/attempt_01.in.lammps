@@ -1,0 +1,35 @@
+units metal
+boundary p p p
+atom_style atomic
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+mass 1 63.546
+
+# Create a box with 500 atoms
+region box block 0 50 0 50 0 50
+create_box 1 box
+create_atoms 1 box random 12345
+
+# Set initial velocities
+timestep 0.001
+velocity all create 1600.0 874345 mom yes rot yes dist gaussian
+
+# Equilibration: NPT at 1600K, 0 pressure
+time 0
+fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0
+thermo 100
+thermo_style custom step temp press density
+thermo_modify lost compress yes
+run 10000
+unfix 1
+
+# Production run: Compute RDF
+thermo 1000
+compute rdf all rdf 200 0.02 10.0
+fix 2 all ave/time 1 1000 1000 c_rdf[*] file rdf_avg.txt mode vector
+thermo_style custom step temp press c_rdf[1]
+run 10000
+
+# Analyze RDF
+variable r_first peak rdf_avg.txt
+print "First peak location: ${r_first}"

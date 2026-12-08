@@ -1,0 +1,42 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 3.6157 3.6157 3.6157
+Created orthogonal box = (0 0 0) to (18.0785 18.0785 18.0785)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.0785 18.0785 18.0785)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6.95
+  ghost atom cutoff = 6.95
+  binsize = 3.475, bins = 6 6 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 1
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+         0   300           -1769.9991      0             -1750.6489      2694.3419      5908.6352    
+ERROR: Lost atoms: original 500 current 1
+For more information see https://docs.lammps.org/err0008 (src/thermo.cpp:526)
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-87761@1,1]
+   Exit code:    1
+--------------------------------------------------------------------------
+

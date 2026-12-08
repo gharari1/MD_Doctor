@@ -1,0 +1,48 @@
+Units styles. lj: reduced units (energy epsilon, distance sigma, time tau, temperature epsilon/kB). metal: eV, angstrom, ps, K, bar. real: kcal/mol, angstrom, fs, K, atm. The default timestep is 0.005 tau (lj), 0.001 ps (metal), 1.0 fs (real).
+
+lattice style scale
+  style: fcc (4 atoms per cell), bcc (2), sc (1), diamond (8).
+  scale: in lj units it is the reduced density rho*, and the lattice constant follows from it as (atoms per cell / rho*)^(1/3). In every other units style it is the lattice constant in distance units.
+region ID block xlo xhi ylo yhi zlo zhi
+  The bounds are in lattice units (multiples of the lattice constant) unless "units box" is given. A block from 0 to n in each direction holds n^3 unit cells.
+create_box Ntypes region-ID          create_atoms type box
+mass type value                      (eam, eam/alloy and eam/fs take each type's mass from the potential file)
+
+pair_style lj/cut cutoff             pair_coeff i j epsilon sigma [cutoff]
+pair_modify tail yes|no  shift yes|no  mix geometric|arithmetic
+pair_style eam                       pair_coeff i i file        (one single-element file per type, for example Cu_u3.eam)
+pair_style eam/alloy  (or eam/fs)    pair_coeff * * file El1 El2 ...   (one element name per atom type, in type order)
+
+neighbor skin bin                    neigh_modify every N delay M check yes|no
+timestep dt                          run N                      reset_timestep N          unfix ID
+velocity group-ID create T seed [dist gaussian] [mom yes] [rot yes] [loop geom]
+
+Time integration. Each atom must be moved by exactly one of these fixes at a time.
+fix ID group-ID nve
+fix ID group-ID nvt temp Tstart Tstop Tdamp
+fix ID group-ID npt temp Tstart Tstop Tdamp iso Pstart Pstop Pdamp
+fix ID group-ID nph iso Pstart Pstop Pdamp
+  In place of iso: aniso or tri (same three numbers), or x, y, z given separately, each with Pstart Pstop Pdamp. There is no "press" keyword.
+  Tdamp and Pdamp are times in the units of the timestep command, not numbers of steps. Usual values are about 100 times the timestep for Tdamp and about 1000 times the timestep for Pdamp: with "timestep 0.005" that is Tdamp 0.5 and Pdamp 5.0; with "timestep 0.002" it is Tdamp 0.2 and Pdamp 2.0.
+Thermostats and barostats that do not move atoms (use them together with fix nve):
+fix ID group-ID langevin Tstart Tstop damp seed
+fix ID group-ID temp/berendsen Tstart Tstop Tdamp
+fix ID group-ID temp/csvr Tstart Tstop Tdamp seed
+fix ID group-ID temp/rescale N Tstart Tstop window fraction
+fix ID group-ID press/berendsen iso Pstart Pstop Pdamp
+
+Thermodynamic output.
+thermo N                             thermo_style custom keyword ...          thermo_modify norm yes|no
+  Keywords and their column headings in the log: step (Step), temp (Temp), pe (PotEng), ke (KinEng), etotal (TotEng), epair (E_pair), press (Press), vol (Volume), density (Density), lx ly lz (Lx Ly Lz), atoms (Atoms).
+  pe, ke, etotal and epair are totals for the whole system unless normalisation is on, and then they are per atom. Normalisation is on by default in lj units and off by default in the others. The same holds when these keywords are used in a variable.
+  density is the mass density: g/cm^3 in metal and real units, reduced in lj units.
+variable name equal expression       Use it as v_name in a fix or compute, or as ${name} in a command.
+
+fix ID group-ID ave/time Nevery Nrepeat Nfreq value ... [file name] [mode scalar|vector] [ave one|running|window M] [start N]
+  Every Nfreq steps it writes the average of the Nrepeat samples taken every Nevery steps just before. Nfreq must be a multiple of Nevery, and Nevery * Nrepeat must not exceed Nfreq.
+  A value is c_ID or c_ID[i] (a compute), f_ID or f_ID[i] (a fix), or v_name (a variable); c_ID[*] means every column. A compute must be defined before the fix that uses it.
+  mode scalar writes one line per output: the timestep, then the values. mode vector writes a line "timestep number-of-rows" and then one line per row: the row number, then the values.
+compute ID group-ID msd [com yes]
+  A vector of four numbers: [1], [2], [3] are the squared displacements along x, y and z, and [4] is the total.
+compute ID group-ID rdf Nbins [cutoff Rc]
+  An array with one row per bin: column 1 is r, column 2 is g(r), column 3 is the running coordination number. Use it with fix ave/time ... mode vector. Rc must not exceed the pair cutoff plus the neighbor skin.

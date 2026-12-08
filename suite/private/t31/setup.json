@@ -1,0 +1,45 @@
+{
+  "base": "cu_fcc_fixedV_300K",
+  "property": "potential_energy_per_atom",
+  "system": "eam_metal",
+  "seed_tokens": [
+    "520417"
+  ],
+  "twin_seeds": [
+    520417,
+    256961,
+    951766,
+    567581,
+    169571,
+    431925,
+    970730,
+    471580,
+    889829,
+    737328,
+    761137,
+    505625,
+    964958,
+    880711,
+    528622,
+    507566
+  ],
+  "held_out_seeds": [
+    428669,
+    915165,
+    292314
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "Nose-Hoover thermostat at 300 K (fix nvt) instead of a constant-energy run, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "Langevin thermostat at 300 K with fix nve, twice the production length, other seeds"
+    }
+  ],
+  "tolerance_floor": "energy",
+  "temperature": 300.0
+}

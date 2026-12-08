@@ -1,0 +1,46 @@
+# Liquid copper-nickel alloy (75:25) at 1550 K and zero pressure: radial distribution function
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms, started hot on an expanded fcc lattice; a random quarter become nickel (type 2)
+lattice         fcc 3.72
+region          box block 0 5 0 5 0 5
+create_box      2 box
+create_atoms    1 box
+set             type 1 type/ratio 2 0.25 538170
+mass            1 63.546
+mass            2 58.693
+
+pair_style      eam/alloy
+pair_coeff      * * CuNi.eam.alloy Cu Ni
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 3400.0 546247 mom yes rot yes dist gaussian
+timestep        0.002
+
+thermo          6000
+thermo_style    custom step temp press density pe
+
+# melt at 3400.0 K and fixed volume
+fix             1 all nvt temp 3400.0 3400.0 0.2
+run             6000
+unfix           1
+
+# cool to 1550.0 K at zero pressure
+fix             1 all npt temp 3400.0 1550.0 0.2 iso 0.0 0.0 2.0
+run             6000
+unfix           1
+
+# equilibrate at 1550.0 K and zero pressure
+fix             1 all npt temp 1550.0 1550.0 0.2 iso 0.0 0.0 1.0
+run             24000
+
+# production: radial distribution function, 240 bins of width 0.025 Angstrom up to 6 Angstrom
+reset_timestep  0
+compute         rdf all rdf 240 cutoff 6.0
+fix             g all ave/time 50 600 30000 c_rdf[*] file rdf.dat mode vector
+run             30000

@@ -1,0 +1,117 @@
+{
+  "task_id": "t41",
+  "metric": "potential_energy_per_atom",
+  "units": "epsilon",
+  "reference": -4.890491875,
+  "seed_std": 0.001614207109285063,
+  "tolerance": 0.015,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise; each task's setup.json names which of the three applies",
+  "tolerance_set_by": "energy floor",
+  "tolerance_floor": 0.015,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "632418",
+    "632441"
+  ],
+  "seeds": [
+    632418,
+    338177,
+    229277,
+    633949,
+    435617,
+    582257,
+    664905,
+    920840,
+    745116,
+    608463,
+    684722,
+    930946,
+    510206,
+    268667,
+    154429,
+    969163
+  ],
+  "twin_values": [
+    -4.89018875,
+    -4.89373875,
+    -4.88939375,
+    -4.89012525,
+    -4.88975325,
+    -4.889297,
+    -4.89166075,
+    -4.88812475,
+    -4.89141275,
+    -4.8872,
+    -4.891306,
+    -4.89127225,
+    -4.8926285,
+    -4.890663,
+    -4.8900005,
+    -4.89110475
+  ],
+  "held_out_seeds": [
+    832218,
+    446059,
+    576164
+  ],
+  "held_out_twin_values": [
+    -4.8856797499999995,
+    -4.88795,
+    -4.89035725
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.3208083333333889,
+    0.16945833333335733,
+    0.00897500000001846
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    632418,
+    338177,
+    229277,
+    633949,
+    435617
+  ],
+  "given_values": [
+    -4.806305,
+    -4.80362625,
+    -4.84981175,
+    -4.81297425,
+    -4.8131345
+  ],
+  "given_deviations_in_tolerances": [
+    5.612458333333356,
+    5.7910416666667075,
+    2.712008333333375,
+    5.167841666666699,
+    5.157158333333338
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": -4.89005725,
+      "deviation_in_tolerances": 0.02897500000003106,
+      "seconds": 4.45,
+      "what": "a minimum distance of 0.7 sigma and more attempts per atom, thermostat damping 1.0"
+    },
+    {
+      "name": "alt2",
+      "value": -4.89107125,
+      "deviation_in_tolerances": 0.03862500000000324,
+      "seconds": 4.38,
+      "what": "1000 atoms on a simple cubic lattice of the same density, melted by a start at twice the temperature"
+    }
+  ],
+  "seconds": {
+    "twin_max": 4.56,
+    "given_max": 4.75
+  },
+  "given_warnings": [
+    "WARNING: Only inserted 972 particles out of 1000 (src/create_atoms.cpp:938)",
+    "WARNING: Only inserted 973 particles out of 1000 (src/create_atoms.cpp:938)",
+    "WARNING: Only inserted 974 particles out of 1000 (src/create_atoms.cpp:938)",
+    "WARNING: Only inserted 975 particles out of 1000 (src/create_atoms.cpp:938)",
+    "WARNING: Only inserted 986 particles out of 1000 (src/create_atoms.cpp:938)"
+  ]
+}

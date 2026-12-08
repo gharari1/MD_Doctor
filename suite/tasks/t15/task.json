@@ -1,0 +1,12 @@
+{
+  "id": "t15",
+  "statement": "Simulate a liquid alloy of 75 at.% copper and 25 at.% nickel with the embedded-atom potential in the file CuNi.eam.alloy, 500 atoms (375 Cu and 125 Ni, randomly mixed), at 1550 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, compute the radial distribution function g(r) of all atoms, whatever their species, with a bin width of 0.025 Angstrom, averaged over the production run, and report the height of its first (highest) peak, taken as the vertex of a parabola through the highest bin and its two neighbours.",
+  "metric": {
+    "name": "rdf_first_peak_height",
+    "units": "dimensionless"
+  },
+  "elements": [
+    "Cu",
+    "Ni"
+  ]
+}

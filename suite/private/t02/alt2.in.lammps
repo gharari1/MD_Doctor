@@ -1,0 +1,35 @@
+# Lennard-Jones fcc crystal at T* = 0.40 and zero pressure: lattice constant
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+# 864 atoms (6 x 6 x 6 cells)
+lattice         fcc 1.00
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 0.40 204111 mom yes rot yes dist gaussian
+timestep        0.005
+fix             1 all nph iso 0.0 0.0 2.0
+fix             2 all langevin 0.40 0.40 1.0 204127
+
+thermo          4000
+thermo_style    custom step temp press vol pe
+
+# equilibration
+run             16000
+
+# production: block averages of the cubic cell edge divided by the number of cells
+reset_timestep  0
+variable        a equal lx/6
+fix             avg all ave/time 20 100 2000 v_a file lattice.dat
+run             48000

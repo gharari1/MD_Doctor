@@ -1,0 +1,64 @@
+dimension 3
+boundary p p p
+atom_style atomic
+units metal
+
+# Create an FCC crystal lattice of Nickel
+# Target atom count: 500
+# FCC unit cell has 4 atoms. Volume per atom = a^3 / 4.
+# We need to determine the lattice constant 'a' such that we get 500 atoms.
+# If we define the lattice with 'scale' = a/2, then the unit cell side is 2*scale.
+# Number of atoms N = 4 * (nx * ny * nz)
+# Let's pick nx, ny, nz such that nx*ny*nz is close to 500/4 = 125.
+# 5 * 5 * 5 = 125. This gives exactly 500 atoms.
+# The lattice style 'fcc' in LAMMPS expects 'scale' which is half the lattice constant a/2.
+# Let's assume a starting lattice constant of 3.524 Angstroms (standard Ni). 
+# Then scale = 3.524 / 2 = 1.762.
+# The box dimensions will be: 
+# lx = 5 * 2 * scale * 3.524/3.524? No.
+# LAMMPS lattice fcc command:
+# lattice fcc scale <value>
+# The scale parameter defines the lattice constant 'a' such that a = 2 * scale? 
+# Actually, from LAMMPS docs: 'lattice fcc scale <value>' sets the lattice parameter a = 2 * scale? 
+# Let's check: 'lattice fcc 3.524' creates a lattice with spacing a=3.524? 
+# Documentation says: 'lattice fcc scale 2.0' creates an FCC lattice with lattice constant a = 2*2.0 = 4.0? Or is scale the a value directly?
+# 'lattice fcc scale <val>' The scale value is the lattice constant 'a' of the conventional cubic unit cell? 
+# No, typically for FCC, the nearest neighbor distance is a/sqrt(2). 
+# LAMMPS 'lattice fcc' definition: The primitive cell vectors are defined based on 'scale'. 
+# Specifically, the lattice constant 'a' is 2*scale.
+# So if we want a=3.524, scale=1.762.
+
+lattice fcc 3.524/2
+
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 0 box lattice
+
+# Verify atom count if needed, but 5*5*5 unit cells of FCC should be 5*5*5*4 = 500 atoms.
+
+pair_style eam
+pair_coeff 1 1 Ni_u3.eam
+mass 1 58.6934
+
+thermo 100
+thermo_style custom step temp press lx ly lz density
+log ./log.lammps
+
+# Equilibration
+velocity all create 600.0 542457 dist gaussian
+fix 1 all npt temp 600.0 600.0 100.0 iso 0.0 0.0 1000.0
+run 10000
+
+# Production run and averaging
+unfix 1
+# Average lx, ly, lz over the production run
+# We want to report the time-averaged lattice constant.
+# Since it's cubic, lx should be representative.
+fix 2 all ave/time 100 100 50000 lx ly lz mode vector file lattice_ave.txt
+
+# Run production
+run 50000
+
+# Output the result
+print "Average Lattice Constants (lx ly lz):"
+file lattice_ave.txt

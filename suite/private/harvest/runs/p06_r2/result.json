@@ -1,0 +1,23 @@
+{
+  "id": "p06",
+  "repeat": 2,
+  "status": "error",
+  "error": "JSONDecodeError: Expecting ',' delimiter: line 2 column 849 (char 850)",
+  "traceback": "/site-packages/ursa/agents/base.py\", line 720, in _invoke_engine\n    return invoke_method(normalized, **invoke_config, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/ursa/agents/base.py\", line 1631, in _invoke\n    result = graph.invoke(input, config=config, context=self.context)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/langgraph/pregel/main.py\", line 4025, in invoke\n    for chunk in self.stream(\n                 ^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/langgraph/pregel/main.py\", line 3084, in stream\n    for _ in runner.tick(\n             ^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/langgraph/pregel/_runner.py\", line 210, in tick\n    run_with_retry(\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/langgraph/pregel/_retry.py\", line 637, in run_with_retry\n    return task.proc.invoke(task.input, config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/langgraph/_internal/_runnable.py\", line 794, in invoke\n    input = context.run(step.invoke, input, config, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/langchain_core/runnables/base.py\", line 6007, in invoke\n    return self.bound.invoke(\n           ^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/langgraph/_internal/_runnable.py\", line 472, in invoke\n    ret = context.run(self.func, *args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/ursa/agents/lammps_agent.py\", line 555, in _author\n    script_dict = self._safe_json_loads(authored_json)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/site-packages/ursa/agents/lammps_agent.py\", line 233, in _safe_json_loads\n    return json.loads(s)\n           ^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniconda3/envs/mddr/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting ',' delimiter: line 2 column 849 (char 850)\nDuring task with name '_author' and id 'ae0a4bbd-1595-9f4a-557b-d935ea195937'\n",
+  "seconds": 71.3,
+  "model_config": {
+    "name": "qwen3.6-35b-selfhosted-nothinking",
+    "max_tokens": 16384,
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "model_requests": 1,
+  "input_tokens": 360,
+  "output_tokens": 16384,
+  "model_seconds": 71.3,
+  "requests_at_token_cap": 1,
+  "reasoning_tokens": 0
+}

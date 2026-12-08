@@ -1,0 +1,30 @@
+{
+  "_comment": "The course API's self-deployed model 'standard' (https://api.cs2680.com/v1, OpenAI-compatible chat completions), reached through its own forwarder on local port 30041 (env/course/forward.py), as harness/models/starter.json is through port 30040. The forwarder holds the course key, read from ~/.config/cs2680/env; the run's worker holds only that forwarder's client token (MDDR_STANDARD_TOKEN), which works on that loopback port for this one model. Bring it up with `bash env/course/start.sh standard`, then `source env/course/env.sh standard`. The run's sandbox reaches port 30041 only, and that forwarder refuses every other model, so a standard run cannot call starter or expert. model.server is the forwarder's description of itself and of the model as the course API's public model list gives it (GET /mddr/info), part of config_hash. The API reports token counts but no cost; its model list gives prices without a unit, recorded as cost.listed_pricing, so price_usd_per_mtok is null.",
+  "name": "course-standard",
+  "provider": "openai_compatible",
+  "base_url": "http://127.0.0.1:30041/v1",
+  "base_url_env": "MDDR_STANDARD_BASE_URL",
+  "model": "standard",
+  "api_key_env": "MDDR_STANDARD_TOKEN",
+  "health_url": true,
+  "server_info_url": true,
+  "forwarder_upstream": "https://api.cs2680.com/v1",
+  "_sampling": "The course gives no sampling advice for 'standard'. Its model list names max_tokens, reasoning_effort, stop, stream, temperature and top_p as supported (not seed), so it reasons before it answers. Temperature, top_p and reasoning_effort are left to the server's defaults (not sent). Seeds are therefore repeats, not reproducible draws.",
+  "temperature": null,
+  "_max_tokens": "32768 per completion, the forwarder's cap for this model (start.sh), since its reasoning counts against max_tokens. The model list gives a context and a maximum output of 262144 tokens.",
+  "max_tokens": 32768,
+  "timeout_s": 600,
+  "_retries": "max_retries 3: a timeout, a dropped connection or HTTP 408/409/429/5xx is sent again after 1, 2, 4 s (harness/replies.py). If it still fails, or the API refuses the key or budget (401/402/403), the run ends as worker_error with model_failure set, outside the arm, and no later request is sent (model_failure_ends_run).",
+  "max_retries": 3,
+  "model_failure_ends_run": true,
+  "_replies": "As for Qwen and starter: an empty or unreadable JSON reply is sent again up to 2 more times; upstream's JSON requests ask for schema-constrained output (the model list names structured_outputs as supported), and the reply text is repaired if needed.",
+  "replies": {
+    "retries": 2,
+    "json": "schema"
+  },
+  "supports_seed": false,
+  "tiktoken_model": "gpt-4o",
+  "context_window": 262144,
+  "price_usd_per_mtok": null,
+  "self_hosted": false
+}

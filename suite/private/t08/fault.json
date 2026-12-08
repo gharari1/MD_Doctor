@@ -1,0 +1,43 @@
+{
+  "task_id": "t08",
+  "control": false,
+  "family": "force_field",
+  "accepted_families": [
+    "force_field"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "F2",
+  "description": "The statement specifies a pair cutoff of 4.0 sigma. The script cuts the potential at 2.5 sigma, the common default. The attraction between 2.5 and 4.0 sigma is missing, and the potential energy per atom comes out about 0.32 epsilon too high.",
+  "fixing_edit": "in.lammps: `pair_style lj/cut 2.5` -> `pair_style lj/cut 4.0`.",
+  "provenance": [
+    {
+      "source": "wongekkabut2016",
+      "check_file": "provenance/checks/journals.json",
+      "claims": [
+        "W4"
+      ],
+      "note": "Truncating interactions at a cutoff causes artifacts."
+    },
+    {
+      "source": "schappals2017",
+      "check_file": "provenance/checks/journals.json",
+      "claims": [
+        "R2"
+      ],
+      "note": "Cutoffs and long-range corrections are in the round-robin study's list of possible reasons for results that differ between groups."
+    },
+    {
+      "source": "braun2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "B5"
+      ],
+      "note": "Partly: dispersion interactions cut at a finite distance change energy and pressure."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -11,7 +11,7 @@\n create_atoms    1 box\n mass            1 1.0\n \n-pair_style      lj/cut 2.5\n+pair_style      lj/cut 4.0\n pair_coeff      1 1 1.0 1.0\n \n neighbor        0.3 bin\n"
+}

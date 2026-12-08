@@ -1,0 +1,17 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Unknown variable style: initial (src/variable.cpp:671)
+Last input line: variable L initial equal 11.0 
+                            ^^^^^^^
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-81863@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

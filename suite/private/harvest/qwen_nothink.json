@@ -1,0 +1,25 @@
+{
+  "_comment": "Harvest only. The harness's qwen.json with the model's thinking switched off per request (env/README.md lists this as a verified option). Used for a larger, faster sample; labelled separately from the default-configuration pass.",
+  "name": "qwen3.6-35b-selfhosted-nothinking",
+  "provider": "openai_compatible",
+  "base_url": "http://127.0.0.1:30030/v1",
+  "base_url_env": "MDDR_QWEN_BASE_URL",
+  "model": "cs2680-model",
+  "api_key_env": "MDDR_QWEN_API_KEY",
+  "health_url": true,
+  "server_info_env": "MDDR_QWEN_SERVER_INFO",
+  "temperature": null,
+  "max_tokens": 16384,
+  "timeout_s": 600,
+  "max_retries": 2,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "supports_seed": true,
+  "tiktoken_model": "gpt-4o",
+  "context_window": 262144,
+  "price_usd_per_mtok": null,
+  "self_hosted": true
+}

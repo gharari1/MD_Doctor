@@ -1,0 +1,285 @@
+{
+ "tag": "standard",
+ "variant": "b0d2o1",
+ "arm": "RVD2",
+ "combined": true,
+ "pins_match": true,
+ "tree_ok": true,
+ "config_hashes": [
+  "37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e"
+ ],
+ "label": "D2 on RVG1: B0's rewrite, then D1 vG1's script-only checks before the first LAMMPS run, then D1 vG1 after each run (tools/rvD2, 1f39d7254; hook 5617f5f7f9b0; overlap 1 only: the statement request while the script is written, no early diagnostic run), category-guided and IN-SAMPLE (the arm's design postdates the test results), unreviewed arm, description only, never pooled with or differenced against other batches or across models; compared with the RVG1 batches of 2026-12-04 (a cross-batch comparison)",
+ "folders": [
+  "runs/test_standard_b0d2o1_s0_2026-12-05",
+  "runs/test_standard_b0d2o1_s1_2026-12-05",
+  "runs/test_standard_b0d2o1_s2_2026-12-05"
+ ],
+ "apifail_folders_not_counted": [],
+ "retry_replaces": {},
+ "pins": {
+  "runs/test_standard_b0d2o1_s0_2026-12-05": "mode=batch model=standard (sha256 833a04e829bd) H_CONFIG=37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e H_D2=5617f5f7f9b0d7d792c8f0080a0702e0b4b762645b41f192cc41bc3533ed5614 H_RVD2=59f6bfda8020252ad7ac66f7a71883624807c547c462c6e3d37cb71f688d9dff",
+  "runs/test_standard_b0d2o1_s1_2026-12-05": "mode=batch model=standard (sha256 833a04e829bd) H_CONFIG=37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e H_D2=5617f5f7f9b0d7d792c8f0080a0702e0b4b762645b41f192cc41bc3533ed5614 H_RVD2=59f6bfda8020252ad7ac66f7a71883624807c547c462c6e3d37cb71f688d9dff",
+  "runs/test_standard_b0d2o1_s2_2026-12-05": "mode=batch model=standard (sha256 833a04e829bd) H_CONFIG=37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e H_D2=5617f5f7f9b0d7d792c8f0080a0702e0b4b762645b41f192cc41bc3533ed5614 H_RVD2=59f6bfda8020252ad7ac66f7a71883624807c547c462c6e3d37cb71f688d9dff"
+ },
+ "tree": {
+  "runs/test_standard_b0d2o1_s1_2026-12-05": {
+   "vs": "67883873100bf5530dc6adedbf712a57dd857120",
+   "head0": "67883873100bf5530dc6adedbf712a57dd857120",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  },
+  "runs/test_standard_b0d2o1_s2_2026-12-05": {
+   "vs": "67883873100bf5530dc6adedbf712a57dd857120",
+   "head0": "67883873100bf5530dc6adedbf712a57dd857120",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  }
+ },
+ "counted": 84,
+ "expected": 84,
+ "broken_runs": 66,
+ "control_runs": 18,
+ "strict": 27,
+ "loose": 29,
+ "controls_declared_broken": 3,
+ "controls_outside_tolerance": 3,
+ "per_seed": {
+  "0": {
+   "strict": 7,
+   "loose": 8,
+   "nb": 22,
+   "declared": 0,
+   "outside": 1,
+   "nc": 6
+  },
+  "1": {
+   "strict": 10,
+   "loose": 11,
+   "nb": 22,
+   "declared": 2,
+   "outside": 1,
+   "nc": 6
+  },
+  "2": {
+   "strict": 10,
+   "loose": 10,
+   "nb": 22,
+   "declared": 1,
+   "outside": 1,
+   "nc": 6
+  }
+ },
+ "per_task": {
+  "t01": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 1,
+   "outside": 1,
+   "n": 3
+  },
+  "t02": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t03": {
+   "strict": 1,
+   "loose": 1,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t04": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t05": {
+   "strict": 2,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t06": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t08": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t09": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t10": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t11": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t13": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t14": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t15": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t18": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t20": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t21": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t22": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t24": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t26": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t27": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 1,
+   "outside": 2,
+   "n": 3
+  },
+  "t29": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t30": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 1,
+   "outside": 0,
+   "n": 3
+  },
+  "t32": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t35": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t37": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t39": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t41": {
+   "strict": 0,
+   "loose": 1,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t42": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  }
+ },
+ "lost_attempts_by_cause": {
+  "i": 1,
+  "ii": 0
+ },
+ "still_lost": [],
+ "attempts": 85,
+ "usd": 0.1677,
+ "forwarder_log_checks_pass": true,
+ "forwarder_log_checks": {
+  "test_standard_b0d2o1_s0_2026-12-05": "FAIL, accepted: the t22 pattern (accepted): t21's first author request timed out at 600 s and was answered at 16:54:05 after 979 s with 260921 completion tokens, exactly the log-minus-manifest gap",
+  "test_standard_b0d2o1_s1_2026-12-05": "pass",
+  "test_standard_b0d2o1_s2_2026-12-05": "pass"
+ }
+}

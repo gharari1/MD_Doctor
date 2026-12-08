@@ -1,0 +1,11 @@
+{
+  "id": "t23",
+  "statement": "Simulate face-centred cubic nickel with the embedded-atom potential in the file Ni_u3.eam, 864 atoms (6 x 6 x 6 conventional cells), at 600 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged cubic lattice constant in Angstrom over the production run.",
+  "metric": {
+    "name": "lattice_constant",
+    "units": "Angstrom"
+  },
+  "elements": [
+    "Ni"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "p16",
+  "repeat": 0,
+  "status": "lammps_failed",
+  "run_returncode": 1,
+  "fix_attempts": 3,
+  "lammps_runs": 4,
+  "seconds": 172.4,
+  "model_requests": 4,
+  "input_tokens": 4877,
+  "output_tokens": 33628,
+  "model_seconds": 165.3
+}

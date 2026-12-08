@@ -1,0 +1,45 @@
+{
+  "task_id": "t03",
+  "control": false,
+  "family": "units_parameters",
+  "accepted_families": [
+    "units_parameters",
+    "integration_stability"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "U4",
+  "description": "The script uses `units real`, where time is in femtoseconds, and sets `timestep 0.005`, a value that reads as 5 fs under `metal` units (0.005 ps). Here it is five thousandths of a femtosecond. All 44000 steps together cover 0.22 fs: the lattice never melts, the barostat never moves the box, and the 'liquid' density reported is that of the starting lattice, 2.78 g/cm^3, where the liquid has about 2.34. Nothing crashes and nothing warns.",
+  "fixing_edit": "in.lammps: `timestep 0.005` -> `timestep 5.0` (femtoseconds).",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L1",
+        "L20"
+      ],
+      "note": "Under `real` units time is in femtoseconds and the default timestep is 1.0; under `metal` it is picoseconds and 0.001."
+    },
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F11"
+      ],
+      "note": "Thread matsci.org/t/26542: the same confusion in the other direction (timestep 1 under metal units)."
+    },
+    {
+      "source": "harvest",
+      "check_file": "provenance/checks/harvest_claims.json",
+      "claims": [
+        "H6"
+      ],
+      "note": "Two of five harvested real-units scripts set a timestep of 0.002."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -18,7 +18,7 @@\n neighbor        2.0 bin\n \n velocity        all create 390.0 471923 dist gaussian\n-timestep        0.005\n+timestep        5.0\n \n thermo          4000\n thermo_style    custom step temp press density pe\n"
+}

@@ -1,0 +1,52 @@
+units metal
+atom_style atomic
+boundary p p p
+
+# Create an FCC silver lattice
+lattice fcc 4.092
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 1 random 500 12345 box
+
+# Set up the potential
+pair_style eam
+pair_coeff 1 1 Ag_u3.eam
+
+# Set up the simulation parameters
+timestep 0.002
+thermo 100
+thermo_style custom step temp press pe
+
+# Equilibrate at NPT
+# Fix npt syntax: fix ID group-ID npt temp temp tperiod press press pperiod
+# Note: The previous error was likely due to parsing issues with variables or older LAMMPS versions.
+# Using explicit numeric values and ensuring correct syntax.
+fix 1 all npt temp 500.0 500.0 0.1 0.0 0.0 1.0
+run 10000
+unfix 1
+
+# Calculate time-averaged potential energy per atom
+# v_pe is the total pair energy. We need per-atom energy.
+# In LAMMPS, 'pe' is total pair energy. There is no built-in 'pe' per atom variable in thermo_style.
+# However, we can compute it. But typically, for reporting average potential energy per atom,
+# we can just take the total energy from thermo and divide by number of atoms after the run.
+# Or, we can use 'compute pe' if available, but simpler is to just output 'pe' (total) in thermo
+# and calculate the average of total PE, then divide by N atoms.
+
+# Let's use fix ave/time on the total energy 'pe' first, then calculate per atom.
+fix 2 all ave/time 100 1000 1000 pe atom mode vec
+
+# Run production phase for averaging
+run 50000
+
+# The fix 2 stores averages. f_2_1 is the average of 'pe' (total pair energy) over the atoms in the averaging window.
+# We need to define a variable for the final value of the average.
+# However, fix ave/time outputs to the log or file. We can use equal-style variable to access it.
+# But f_2_1 is the average value. So pe_avg_total = f_2_1.
+# We need to ensure the variable is calculated after the run.
+variable pe_avg_total equal f_2_1
+variable pe_avg_per_atom equal ${pe_avg_total}/500
+
+print "Time-averaged potential energy per atom (eV): ${pe_avg_per_atom}"
+
+log ./log.lammps

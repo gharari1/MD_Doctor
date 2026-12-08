@@ -1,0 +1,5 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Pair_coeff command before simulation box is defined
+For more information see https://docs.lammps.org/err0033 (src/input.cpp:1749)
+Last input line: pair_coeff 1 1 Cu_u3.eam

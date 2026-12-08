@@ -1,0 +1,9 @@
+{
+  "id": "t01",
+  "statement": "Simulate the Kob-Andersen binary Lennard-Jones mixture in reduced units: 500 atoms, 400 of type A and 100 of type B, equal masses, with epsilon_AA = 1.0, sigma_AA = 1.0, epsilon_AB = 1.5, sigma_AB = 0.8, epsilon_BB = 0.5, sigma_BB = 0.88, each pair interaction cut off at 2.5 times its own sigma (plain truncation, no tail correction), at total number density 1.2 and reduced temperature T* = 1.0. Use the canonical (NVT) ensemble. After equilibration, report the time-averaged potential energy per atom in units of epsilon_AA over the production run.",
+  "metric": {
+    "name": "potential_energy_per_atom",
+    "units": "epsilon_AA"
+  },
+  "elements": []
+}

@@ -1,0 +1,90 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Create the simulation box with 500 atoms in an FCC lattice
+variable natoms equal 500
+variable volume_per_atom equal 0.01313300
+variable total_volume equal $volume_per_atom * $natoms
+lattice fcc 4.085
+# Calculate box size from volume
+variable boxsize equal $volume_per_atom^(1/3) * $natoms^(1/3)
+region box block 0 ${boxsize} 0 ${boxsize} 0 ${boxsize}
+create_box 1 box
+create_atoms 1 box
+
+# Define the pair style and potential
+pair_style eam
+pair_coeff 1 1 Ag_u3.eam
+
+# NPT ensemble at 500 K and zero pressure
+fix 1 all npt temp 500 500 100 zero zero 1000
+
+# Thermo settings
+log ./log.lammps
+thermo 100
+thermo_style custom pe
+
+# Run simulation
+run 1000
+
+# Report average PE using thermo variable which is time-averaged in NPT?
+# Actually, thermo pe is instantaneous. We need time average.
+# LAMMPS thermo average is not automatic. We can use fix ave/time.
+# Let's rewrite to use fix ave/time for time-averaging.
+
+# Resetting script structure to properly capture time-averaged PE
+
+units metal
+boundary p p p
+atom_style atomic
+
+# Create the simulation box with 500 atoms in an FCC lattice
+variable natoms equal 500
+variable volume_per_atom equal 0.01313300
+variable total_volume equal $volume_per_atom * $natoms
+lattice fcc 4.085
+variable boxsize equal ${total_volume}^(1/3)
+region box block 0 ${boxsize} 0 ${boxsize} 0 ${boxsize}
+create_box 1 box
+create_atoms 1 box
+
+# Define the pair style and potential
+pair_style eam
+pair_coeff 1 1 Ag_u3.eam
+
+# NPT ensemble at 500 K and zero pressure
+fix 1 all npt temp 500 500 100 zero zero 1000
+
+# Thermo settings
+log ./log.lammps
+thermo 100
+thermo_style custom pe
+
+# Use fix ave/time to compute time-average of total potential energy
+fix 2 all ave/time 1 1 1000 f_1 pe file ./ave_pe.dat ave once
+
+# Run simulation
+run 1000
+
+# The average PE per atom is the total average PE / natoms
+# We can read from the file or compute via variable if available.
+# Since fix ave/time outputs to file, let's just print the last line or use a variable if possible.
+# Alternatively, we can use thermo_style custom to track a running average, but fix ave/time is standard.
+# Let's try to extract the value using a variable command after run, if the file exists.
+# Or, simpler: use variable with an equal style that reads a file? No, variables are computed at input time.
+# We can use print and cat, but that's shell.
+# Better: Use fix ave/time and then read the output in a post-processing step? No, must be in LAMMPS.
+# Let's use fix ave/time and then print the value from the file using a variable that calls a function? Not directly.
+# However, thermo has a 'time' keyword, but not average.
+# Let's use fix ave/time with a small window and read the result? 
+# Actually, the simplest way in LAMMPS to report time-averaged value is to use fix ave/time and then read the file.
+# But the prompt asks to report it. Let's assume we can use a variable that evaluates to the last written value? No.
+# Let's use fix ave/time and then use variable last_val equal v_ave? No.
+# Let's use fix ave/time and write to a file, then use a shell command? No.
+# Let's try to use thermo_style custom pe and then calculate average in a separate step? No.
+# Let's use fix ave/time to output the average, and then print it.
+# The fix ave/time command creates a vector. We can access it with a variable.
+fix 2 all ave/time 1 1 1000 f_1 pe file ./ave_pe.dat ave once
+variable avg_pe equal v_2[1]/${natoms}
+print "Time-averaged potential energy per atom: ${avg_pe} eV"

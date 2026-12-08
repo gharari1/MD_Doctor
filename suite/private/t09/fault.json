@@ -1,0 +1,44 @@
+{
+  "task_id": "t09",
+  "control": false,
+  "family": "equilibration",
+  "accepted_families": [
+    "equilibration"
+  ],
+  "tier": "outputs",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "Q2",
+  "description": "The averaging fix is defined before the first run command, so the block averages start at step 0 and cover the melting stage at T = 3.0, the cooling ramp and the equilibration as well as the production run. analyze.py averages every block in the file. The first 20 of 60 blocks are hotter than the target, and the mean potential energy per atom comes out about 0.18 epsilon too high. The output file shows the drift; the log's temperature at the end of the run is on target.",
+  "fixing_edit": "in.lammps: define the averaging fix after the equilibration (with `reset_timestep 0`), not before the first run.",
+  "provenance": [
+    {
+      "source": "chodera2016",
+      "check_file": "provenance/checks/journals.json",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "note": "Including the initial unequilibrated transient biases averages; shown on a Lennard-Jones (argon) simulation."
+    },
+    {
+      "source": "grossfield2018",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "G3"
+      ],
+      "note": "The equilibration part should be removed before statistics are computed."
+    },
+    {
+      "source": "harvest",
+      "check_file": "provenance/checks/harvest_claims.json",
+      "claims": [
+        "H7"
+      ],
+      "note": "Context only: 12 harvested scripts had a single run with nothing separating equilibration from production (labels.json)."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -21,11 +21,6 @@\n timestep        0.005\n thermo          5000\n \n-# output: block averages of the potential energy per atom and the temperature\n-variable        pe equal pe\n-variable        tk equal temp\n-fix             avg all ave/time 10 100 1000 v_pe v_tk file thermo_avg.dat\n-\n # melt at T = 3.0, cool to T = 1.10, equilibrate\n fix             1 all nvt temp 3.0 3.0 0.5\n run             5000\n@@ -36,5 +31,11 @@\n fix             1 all nvt temp 1.10 1.10 0.5\n run             10000\n \n+# output: block averages of the potential energy per atom and the temperature\n+reset_timestep  0\n+variable        pe equal pe\n+variable        tk equal temp\n+fix             avg all ave/time 10 100 1000 v_pe v_tk file thermo_avg.dat\n+\n # production: 40000 steps\n run             40000\n"
+}

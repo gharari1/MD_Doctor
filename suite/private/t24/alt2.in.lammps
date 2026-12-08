@@ -1,0 +1,34 @@
+# fcc silver at 500 K and zero pressure: lattice constant
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms (5 x 5 x 5 cells)
+lattice         fcc 4.09
+region          box block 0 5 0 5 0 5
+create_box      1 box
+create_atoms    1 box
+mass            1 107.87
+
+pair_style      eam
+pair_coeff      1 1 Ag_u3.eam
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 500.0 12893 mom yes rot yes dist gaussian
+timestep        0.001
+fix             1 all npt temp 500.0 500.0 0.1 iso 0.0 0.0 1.0
+
+thermo          2000
+thermo_style    custom step temp press lx pe
+
+# equilibration
+run             30000
+
+# production: block averages of the cubic cell edge divided by the number of cells
+reset_timestep  0
+variable        a equal lx/5
+fix             avg all ave/time 5 200 1000 v_a file lattice.dat
+run             40000

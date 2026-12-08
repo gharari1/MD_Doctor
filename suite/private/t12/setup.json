@@ -1,0 +1,44 @@
+{
+  "base": "lj_liquid_npt_T0.90_P0.50",
+  "property": "density",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "648201"
+  ],
+  "twin_seeds": [
+    648201,
+    716833,
+    666033,
+    169465,
+    668732,
+    385861,
+    357206,
+    141762,
+    376102,
+    378771,
+    730475,
+    450332,
+    300263,
+    377710,
+    333971,
+    246856
+  ],
+  "held_out_seeds": [
+    191214,
+    529076,
+    266721
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "barostat damping 2.0 instead of 5.0, another velocity seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "timestep 0.004, thermostat damping 1.0, 1.5 times the run length, another seed"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

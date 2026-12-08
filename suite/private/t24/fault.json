@@ -1,0 +1,44 @@
+{
+  "task_id": "t24",
+  "control": false,
+  "family": "units_parameters",
+  "accepted_families": [
+    "units_parameters",
+    "ensemble_thermostat"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "U1",
+  "description": "The damping times of `fix npt` are 100.0 and 1000.0. Those are sensible numbers in femtoseconds, but under `metal` units they are picoseconds: a thermostat time of 100 ps and a barostat time of 1000 ps, against a run of 60 ps. Neither takes hold. The temperature settles near 250 K (half of the 500 K given to the velocities) and the box is still expanding when the run ends, so the average lattice constant is about 0.03 Angstrom too small. Nothing crashes and nothing warns.",
+  "fixing_edit": "in.lammps: `temp 500.0 500.0 100.0 iso 0.0 0.0 1000.0` -> `temp 500.0 500.0 0.1 iso 0.0 0.0 1.0` (picoseconds).",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L2"
+      ],
+      "note": "fix nvt/npt page: damping times are in time units; about 100 and 1000 timesteps are good choices, and that is not 100 or 1000 time units in most unit systems."
+    },
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F2"
+      ],
+      "note": "Threads matsci.org/t/16582, /t/11811 and /t/8945: Tdamp of 100 under metal units, and the poor temperature control that follows."
+    },
+    {
+      "source": "harvest",
+      "check_file": "provenance/checks/harvest_claims.json",
+      "claims": [
+        "H2"
+      ],
+      "note": "22 of 29 harvested metal-units scripts; silent in p11_r3."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -19,7 +19,7 @@\n \n velocity        all create 500.0 557093 mom yes rot yes dist gaussian\n timestep        0.002\n-fix             1 all npt temp 500.0 500.0 100.0 iso 0.0 0.0 1000.0\n+fix             1 all npt temp 500.0 500.0 0.1 iso 0.0 0.0 1.0\n \n thermo          2000\n thermo_style    custom step temp press lx pe\n"
+}

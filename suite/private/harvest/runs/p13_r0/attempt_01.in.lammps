@@ -1,0 +1,21 @@
+log ./log.lammps
+units metal
+atom_style atomic
+boundary p p p
+region box block 0 18.1 0 18.1 0 18.1
+create_box 1 box
+lattice fcc 3.615
+create_atoms 1 region box
+mass 1 63.546
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+timestep 1.0
+velocity all create 1600.0 87287 dist gaussian mom yes rot no
+fix 1 all npt temp 1600.0 1600.0 100.0 press 0.0 0.0 100.0
+thermo 100
+thermo_style custom step temp press density
+run 10000
+variable rho equal density
+fix 2 all ave/time 1000 1000 1000000000 v_rho file density_avg.txt
+run 20000
+print "Time-averaged density saved to density_avg.txt"

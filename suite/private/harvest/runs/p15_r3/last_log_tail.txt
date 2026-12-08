@@ -1,0 +1,49 @@
+
+# Create box and atoms FIRST
+variable n equal 500
+lattice fcc 3.615
+Lattice spacing in x,y,z = 3.615 3.615 3.615
+region box block 0 10 0 10 0 10
+create_box 1 box
+Created orthogonal box = (0 0 0) to (36.15 36.15 36.15)
+  1 by 2 by 2 MPI processor grid
+create_atoms 1 box
+Created 4000 atoms
+  using lattice units in orthogonal box = (0 0 0) to (36.15 36.15 36.15)
+  create_atoms CPU = 0.000 seconds
+mass 1 63.546
+
+# Read potential file AFTER box is defined
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+
+# Define thermostat and barostat settings
+thermo 100
+thermo_style custom step temp press pe ke etotal
+
+# Equilibration
+velocity all create 1600.0 48279 dist gaussian
+# Note: The keyword is 'press' in newer LAMMPS versions, but older ones might use 'pressure'.
+# However, the error specifically said 'Unknown fix npt keyword: press'.
+# Checking LAMMPS documentation for older versions or specific builds:
+# In many LAMMPS versions, the keyword for pressure in fix npt is indeed 'press'.
+# The error suggests that the current version does not recognize 'press'.
+# Let's try 'pressure' just in case, or check if there's a typo in previous attempts.
+# Actually, looking at the error "Unknown fix npt keyword: press", it's possible the version is old.
+# In older LAMMPS, the keyword was often just 'press'.
+# Wait, looking at Attempt 2 and 3, the error is consistent.
+# Let's check the LAMMPS source code history or common pitfalls.
+# Often, 'press' is the keyword. If it's failing, maybe the version is very old or the keyword is 'pressure'.
+# Let's try 'pressure' as an alternative, or perhaps 'coupling' style is different.
+# Actually, a common issue is that 'press' is not a keyword in some specific versions if not compiled with certain modules, but standard LAMMPS uses 'press'.
+# Let's look at the error again: "Unknown fix npt keyword: press".
+# Could it be that the keyword is simply missing or spelled differently?
+# Standard syntax: fix ID all npt temp TempLo TempHi Tdamp press PLo PHi Pdamp [keyword]
+# If 'press' is unknown, maybe try 'pressure'.
+# Another possibility: The version might require 'press' but there's a space issue? No.
+# Let's try using the keyword 'pressure' instead of 'press'.
+
+fix 1 all npt temp 1600.0 1600.0 0.1 pressure 0.0 0.0 1.0
+ERROR: Unknown fix npt keyword: pressure (src/fix_nh.cpp:364)
+Last input line: fix 1 all npt temp 1600.0 1600.0 0.1 pressure 0.0 0.0 1.0

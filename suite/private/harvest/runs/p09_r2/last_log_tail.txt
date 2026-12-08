@@ -1,0 +1,93 @@
+r?
+# Easier: Create a lattice, then scale the box to adjust density if needed, or just create a box with sufficient atoms and delete excess.
+# Let's create a lattice with a specific number of unit cells and then delete atoms if we have too many, or just create a box that is roughly correct.
+# Number of atoms in FCC = 4 * Nx * Ny * Nz
+# We want N ~ 500.
+# If Nx=5, Ny=5, Nz=5 -> 500 atoms exactly. Perfect.
+# Lattice spacing for FCC is 'a' (lattice constant).
+# But wait, the lattice command defines the lattice vectors.
+# For FCC, 'lattice fcc a' creates a lattice with lattice constant 'a'.
+# The box size will be Nx*a, Ny*a, Nz*a.
+# However, we need to let the NPT ensemble find the correct lattice constant at 0 pressure.
+# So we start with an approximate lattice constant (e.g., 3.61 A) and let the box fluctuate.
+
+lattice fcc 3.61
+Lattice spacing in x,y,z = 3.61 3.61 3.61
+region box block 0 5 0 5 0 5
+create_box 1 box
+Created orthogonal box = (0 0 0) to (18.05 18.05 18.05)
+  1 by 2 by 2 MPI processor grid
+create_atoms 1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.05 18.05 18.05)
+  create_atoms CPU = 0.000 seconds
+
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+
+# Define temperature and pressure ranges for NPT
+fix 1 all npt temp 300.0 300.0 0.1 z 0.0 0.0 1.0
+
+# Use a suitable timestep
+timestep 0.002
+
+# Minimize energy initially to remove overlaps from random placement if any (create_atoms places on lattice sites, so no overlap, but good practice)
+minimize 1.0e-6 1.0e-8 100 1000
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6.95
+  ghost atom cutoff = 6.95
+  binsize = 3.475, bins = 6 6 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 4.484 | 4.484 | 4.484 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+         0   0             -1769.9558      0             -1769.9558      5803.5448      5880.7351    
+         1   0             -1769.9558      0             -1769.9558      5803.5448      5880.7351    
+Loop time of 0.000319219 on 4 procs for 1 steps with 500 atoms
+
+99.5% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -1769.95584705748  -1769.95584705748  -1769.95584705748
+  Force two-norm initial, final = 1.4677687e-13 1.4558863e-13
+  Force max component initial, final = 8.7985175e-15 8.7707619e-15
+  Final line search alpha, max atom move = 1 8.7707619e-15
+  Iterations, force evaluations = 1 2
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.00024746 | 0.00024809 | 0.00024858 |   0.0 | 77.72
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 4.5417e-05 | 4.5646e-05 | 4.5916e-05 |   0.0 | 14.30
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.548e-05  |            |       |  7.98
+
+Nlocal:            125 ave         125 max         125 min
+Histogram: 4 0 0 0 0 0 0 0 0 0
+Nghost:           1099 ave        1099 max        1099 min
+Histogram: 4 0 0 0 0 0 0 0 0 0
+Neighs:           8375 ave        8375 max        8375 min
+Histogram: 4 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 33500
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Equilibrate
+thermo 100
+thermo_style custom step temp press lx ly lz
+thermo_log ./log.lammps
+ERROR: Unknown command: thermo_log ./log.lammps (src/input.cpp:315)
+Last input line: thermo_log ./log.lammps

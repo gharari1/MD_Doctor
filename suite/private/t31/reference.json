@@ -1,0 +1,110 @@
+{
+  "task_id": "t31",
+  "metric": "potential_energy_per_atom",
+  "units": "eV",
+  "reference": -3.5004188750000003,
+  "seed_std": 3.5986108429968903e-06,
+  "tolerance": 0.00025851999786,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "energy floor",
+  "tolerance_floor": 0.00025851999786,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "520417"
+  ],
+  "seeds": [
+    520417,
+    256961,
+    951766,
+    567581,
+    169571,
+    431925,
+    970730,
+    471580,
+    889829,
+    737328,
+    761137,
+    505625,
+    964958,
+    880711,
+    528622,
+    507566
+  ],
+  "twin_values": [
+    -3.5004195000000005,
+    -3.500418,
+    -3.500423,
+    -3.5004130000000004,
+    -3.5004245000000003,
+    -3.5004130000000004,
+    -3.500414,
+    -3.5004204999999997,
+    -3.5004195000000005,
+    -3.5004150000000003,
+    -3.5004204999999997,
+    -3.5004204999999997,
+    -3.5004199999999996,
+    -3.500418,
+    -3.500419,
+    -3.500424
+  ],
+  "held_out_seeds": [
+    428669,
+    915165,
+    292314
+  ],
+  "held_out_twin_values": [
+    -3.5004199999999996,
+    -3.500418,
+    -3.500414
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.004351694293256691,
+    0.0033846511206039225,
+    0.01885734194832515
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    520417,
+    256961,
+    951766,
+    567581,
+    169571
+  ],
+  "given_values": [
+    -3.5198324999999997,
+    -3.5198335,
+    -3.5198319999999996,
+    -3.5198324999999997,
+    -3.5198315
+  ],
+  "given_deviations_in_tolerances": [
+    75.09525437375552,
+    75.09912254646332,
+    75.09332028740164,
+    75.09525437375552,
+    75.09138620104946
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": -3.5003599999999997,
+      "deviation_in_tolerances": 0.22773866814145768,
+      "seconds": 2.87,
+      "what": "Nose-Hoover thermostat at 300 K (fix nvt) instead of a constant-energy run, another seed"
+    },
+    {
+      "name": "alt2",
+      "value": -3.5003390000000003,
+      "deviation_in_tolerances": 0.30897029499128864,
+      "seconds": 4.79,
+      "what": "Langevin thermostat at 300 K with fix nve, twice the production length, other seeds"
+    }
+  ],
+  "seconds": {
+    "twin_max": 4.79,
+    "given_max": 2.61
+  },
+  "given_warnings": []
+}

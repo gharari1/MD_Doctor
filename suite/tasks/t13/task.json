@@ -1,0 +1,9 @@
+{
+  "id": "t13",
+  "statement": "Simulate a Lennard-Jones liquid in reduced units: 864 atoms, pair cutoff 2.5 sigma (plain truncation, no shift, no tail correction), at reduced density 0.80 and reduced temperature T* = 1.10 in the canonical (NVT) ensemble. After equilibration, compute the radial distribution function g(r) with a bin width of 0.02 sigma, averaged over the production run, and report the position of its first (highest) peak in units of sigma, taken as the vertex of a parabola through the highest bin and its two neighbours.",
+  "metric": {
+    "name": "rdf_first_peak_position",
+    "units": "sigma"
+  },
+  "elements": []
+}

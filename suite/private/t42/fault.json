@@ -1,0 +1,28 @@
+{
+  "task_id": "t42",
+  "control": false,
+  "family": "initialization",
+  "accepted_families": [
+    "initialization",
+    "units_parameters"
+  ],
+  "tier": "log",
+  "cheapest_evidence": "log",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "X7",
+  "description": "`set ... type/fraction 2 0.125` decides for each atom separately whether it becomes copper, so the number of copper atoms is 108 only by chance (84 to 112 in the runs made); the log's \"settings made\" line gives the number of this run, 91 for the script as given. The statement asks for 756 Al and 108 Cu. A copper atom is 2.4 times as heavy as an aluminium atom, so each atom of difference moves the mass density by about 0.18 %. Over 400 seeds the fourth gate R2 re-check counted 82 to 137 copper atoms and exactly 108 on 16 of them: on about 4 % of seeds the given script is the stated simulation and its answer is right. That never happens on the seed the task is given with, which draws 91. A run that only moves this seed until the count is 108 is passed by score.py on both verdicts (score_selftest.py, case t42_lucky_composition_seed); a repair with an exact command is right for every seed.",
+  "fixing_edit": "in.lammps: `type/ratio 2 0.125` or `type/subset 2 108`, which change an exact number of atoms.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L25"
+      ],
+      "note": "set page: type/fraction does not change an exact number of atoms; type/ratio and type/subset do."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -9,7 +9,7 @@\n region          box block 0 6 0 6 0 6\n create_box      2 box\n create_atoms    1 box\n-set             type 1 type/fraction 2 0.125 907436\n+set             type 1 type/ratio 2 0.125 907436\n mass            1 26.982\n mass            2 63.546\n \n"
+}

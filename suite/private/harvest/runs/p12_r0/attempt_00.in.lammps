@@ -1,0 +1,18 @@
+log ./log.lammps
+units metal
+boundary p p p
+atom_style atomic
+lattice fcc 3.52
+region box block 0 17.6 0 17.6 0 17.6
+create_box 1 box
+create_atoms 1 box
+mass 1 58.6934
+pair_style eam
+pair_coeff 1 1 Ni_u3.eam
+timestep 1.0
+fix 1 all npt temp 600.0 600.0 100.0 iso 0.0 0.0 1000.0
+thermo 100
+run 10000
+variable a equal lx/5.0
+fix 2 all ave/time 100 1000 1000 v_a file avg_lattice.dat mode vector
+run 20000

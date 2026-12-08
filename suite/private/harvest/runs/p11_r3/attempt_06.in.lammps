@@ -1,0 +1,51 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Create FCC lattice for Aluminum
+# Target: 500 atoms.
+# FCC lattice constant ~4.05 Angstrom.
+# 4 atoms per unit cell.
+# 500 atoms / 4 = 125 unit cells.
+# If we use an NxNxN grid of unit cells:
+# N=5 -> 125 cells -> 500 atoms.
+# Box size = 5 * 4.05 = 20.25 Angstroms per side.
+lattice fcc 4.05
+region box block 0 5 0 5 0 5
+create_box 1 box
+create_atoms 1 box
+mass 1 26.9815386
+
+# Define potential
+pair_style eam/alloy
+pair_coeff * * Al_zhou.eam.alloy Al
+
+# Set timestep
+timestep 0.001
+
+# Set up NPT ensemble
+# Pressure: 1 bar = 0.0001 kbar
+fix 1 all npt temp 300.0 300.0 100.0 iso 0.0001 0.0001 1000.0
+
+# Equilibration
+thermo 100
+thermo_style custom step temp press density
+run 10000
+
+# Production run for averaging
+# Use variable equal density
+variable dens equal density
+# Use fix ave/time to compute average density
+# nevery: 100 steps, nrepeat: 1 step, nfreq: 100 steps
+# This computes an average over the last 100 steps, outputting every 100 steps.
+fix 2 all ave/time 100 1 100 v_dens file density_avg.txt
+
+run 50000
+
+# Print the last value from the average file
+print "Average Density (g/cm^3): "
+close file density_avg.txt
+variable lastline equal file "density_avg.txt" last
+print "${lastline}"
+
+log ./log.lammps

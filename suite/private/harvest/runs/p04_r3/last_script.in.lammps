@@ -1,0 +1,76 @@
+units reduced
+boundary p p p
+atom_style atomic
+
+# Read data file if provided, otherwise create atoms
+# Since no data file is provided, we define the system dynamically
+
+# Define box size based on density and number of atoms
+# rho = N / V => V = N / rho
+# V = 500 / 0.60 = 833.333...
+# Assume cubic box: L = V^(1/3)
+# L = (500/0.6)^(1/3) approx 9.41
+
+variable L equal (500/0.60)^(1/3)
+
+box create ${L} ${L} ${L} units reduced
+
+# Create atoms randomly within the box
+atom_create 500 sphere 0.0 1.0
+
+# Define potential
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+
+# Setup neighbors and integration
+neigh_modify delay 5 every 2 check yes
+thermo 100
+
+# Equilibration
+velocity all create 1.5 87287 loop norm yes
+fix 1 all nvt temp 1.5 1.5 0.5
+run 5000
+
+# Production run for MSD
+unfix 1
+fix 2 all nvt temp 1.5 1.5 0.5
+fix 3 all msd com yes
+thermo 50
+thermo_style custom step temp press density
+thermo_modify lost format "atom %d" norm yes
+run 10000
+
+# Compute diffusion coefficient from MSD
+# D = lim(t->inf) <R^2(t)> / (6t) for 3D
+# We can compute this using the fix msd output or calculate post-simulation
+# However, LAMMPS doesn't have a built-in command to print D directly from fix msd in the same line.
+# We will use compute msd and then estimate D from the slope.
+# Alternatively, we can use a variable to estimate D at the last step.
+
+# Let's use the fact that fix msd stores cumulative MSD.
+# We need to extract the MSD at the last step and divide by (6 * time).
+# But 'time' in reduced units is the simulation time.
+
+# To report D, we can use a post-processing step or a variable.
+# Here is a simple way to estimate D from the last recorded MSD.
+# Note: The fix msd command with 'com yes' computes MSD of center of mass if specified, but here we want self-diffusion.
+# Correction: For self-diffusion, we should NOT use 'com yes'. 'com yes' computes MSD of the center of mass of the group.
+# For self-diffusion, we need MSD of individual atoms. So use 'com no' (default) or just omit it.
+
+# Restarting the fix for self-diffusion (non-com)
+unfix 3
+fix 3 all msd com no
+thermo 100
+run 10000
+
+# Calculate D from the linear region of MSD vs time.
+# For simplicity in a script without external tools, we can approximate D at the end.
+# D = MSD / (6 * t)
+variable t equal step * 0.001 # Assuming dt=0.005, step 20000 is time 100? No, dt is default 0.005 in reduced? No, default dt is 0.005? Actually dt is not set, defaults to 0.005 in many cases, but let's be explicit or assume standard.
+# Let's check dt. It's not set. Default is 0.005? Actually, LAMMPS default dt is 0.005? No, it's often system dependent. Let's assume standard integration.
+# To be safe, let's just report the MSD and let the user calculate D, OR compute D via a variable if we know dt.
+# Since dt is not specified, I will assume dt=0.005 is the default for lj units? No, LAMMPS doesn't have a hard default dt, it requires an integrate command.
+# I missed the integrate command.
+
+# Fix: Add integrate command.
+# Re-structure the script to ensure integation is set.

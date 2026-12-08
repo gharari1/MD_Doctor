@@ -1,0 +1,24 @@
+{
+  "id": "p12",
+  "repeat": 2,
+  "status": "lammps_failed",
+  "run_returncode": 1,
+  "fix_attempts": 3,
+  "lammps_runs": 4,
+  "seconds": 32.2,
+  "model_config": {
+    "name": "qwen3.6-35b-selfhosted-nothinking",
+    "max_tokens": 16384,
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "model_requests": 4,
+  "input_tokens": 5686,
+  "output_tokens": 3143,
+  "model_seconds": 16.1,
+  "requests_at_token_cap": 0,
+  "reasoning_tokens": 0
+}

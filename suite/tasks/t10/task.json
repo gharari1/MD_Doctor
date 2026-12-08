@@ -1,0 +1,11 @@
+{
+  "id": "t10",
+  "statement": "Simulate liquid copper with the embedded-atom potential in the file Cu_u3.eam, 864 atoms, at 1450 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, compute the self-diffusion coefficient of the liquid from the long-time slope of the mean squared displacement (Einstein relation in three dimensions) and report it in Angstrom^2/ps.",
+  "metric": {
+    "name": "self_diffusion_coefficient",
+    "units": "Angstrom^2/ps"
+  },
+  "elements": [
+    "Cu"
+  ]
+}

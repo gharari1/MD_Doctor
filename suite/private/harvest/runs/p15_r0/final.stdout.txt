@@ -1,0 +1,5 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 3.6148 3.6148 3.6148
+ERROR: Create_atoms command before simulation box is defined
+For more information see https://docs.lammps.org/err0033 (src/create_atoms.cpp:100)

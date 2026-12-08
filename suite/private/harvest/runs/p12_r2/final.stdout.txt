@@ -1,0 +1,7 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 1.762 1.762 1.762
+Created orthogonal box = (0 0 0) to (8.81 8.81 8.81)
+  1 by 2 by 2 MPI processor grid
+ERROR: Illegal create_atoms command option lattice (src/create_atoms.cpp:337)
+Last input line: create_atoms 0 box lattice

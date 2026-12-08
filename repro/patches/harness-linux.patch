@@ -1,0 +1,62 @@
+--- a/harness/events.py
++++ b/harness/events.py
+@@ -7,6 +7,7 @@
+ 
+ import json
+ import os
++import sys
+ import time
+ from pathlib import Path
+ 
+@@ -67,6 +68,17 @@
+ SOL_LOCAL, LOCAL_PEERPID = 0, 0x002          # <sys/un.h>: the pid of the process that connected
+ 
+ 
++def peer_pid(conn) -> int:
++    """The pid of the process at the other end of a connected Unix socket, asked of the kernel. macOS: LOCAL_PEERPID.
++    Linux (repro/patches/harness-linux.patch, container builds only): SO_PEERCRED, struct ucred {pid, uid, gid}."""
++    import socket as _socket
++    import struct as _struct
++
++    if sys.platform.startswith("linux"):
++        return _struct.unpack("3i", conn.getsockopt(_socket.SOL_SOCKET, _socket.SO_PEERCRED, _struct.calcsize("3i")))[0]
++    return _struct.unpack("i", conn.getsockopt(SOL_LOCAL, LOCAL_PEERPID, 4))[0]
++
++
+ def open_result_channel() -> bool:
+     """In the worker: take the socket path run_task gave (and drop it from the environment its children get)."""
+     global _result_path
+@@ -150,7 +162,7 @@
+             # who connected, asked while the sender waits for the acknowledgement (the kernel answers only while
+             # the connection is open)
+             conn.settimeout(1.0)
+-            pid = struct.unpack("i", conn.getsockopt(SOL_LOCAL, LOCAL_PEERPID, 4))[0]
++            pid = peer_pid(conn)
+             if pid != self.worker_pid:
+                 self.rejected_connections += 1          # closed unread
+                 return
+--- a/harness/sandbox.py
++++ b/harness/sandbox.py
+@@ -595,6 +595,13 @@
+     import ctypes
+     import struct
+ 
++    if sys.platform.startswith("linux"):      # repro/patches/harness-linux.patch: /proc in place of libproc
++        try:
++            fields = Path(f"/proc/{int(pid)}/stat").read_text().rsplit(")", 1)[1].split()
++        except (OSError, IndexError):
++            return None
++        ticks = os.sysconf("SC_CLK_TCK")
++        return int(fields[1]), int(fields[19]) * 1_000_000 // ticks      # ppid (field 4), starttime (field 22)
+     global _libproc
+     if _libproc is None:
+         _libproc = ctypes.CDLL("/usr/lib/libSystem.B.dylib", use_errno=True)
+@@ -668,7 +675,7 @@
+     name = f"{secrets.token_hex(6)}.sock"
+     folder = Path(os.path.realpath(Path(box).parent)) / "_s"
+     if len(str(folder / name)) > 100:
+-        return Path(tempfile.mkdtemp(prefix="mddr-s-", dir="/private/tmp")) / name
++        return Path(tempfile.mkdtemp(prefix="mddr-s-", dir="/private/tmp" if os.path.isdir("/private/tmp") else None)) / name
+     folder.mkdir(exist_ok=True)
+     return folder / name
+ 

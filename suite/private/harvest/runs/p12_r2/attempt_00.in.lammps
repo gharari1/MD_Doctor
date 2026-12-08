@@ -1,0 +1,18 @@
+dimension 3
+boundary p p p
+atom_style atomic
+units metal
+read_data fcc_ni.data
+pair_style eam
+pair_coeff 1 1 Ni_u3.eam
+mass 1 58.6934
+thermo_style custom step temp press lx ly lz lx0 ly0 lz0 density
+thermo 100
+timestep 0.002
+velocity all create 600.0 542457 dist gaussian
+fix 1 all npt temp 600.0 600.0 100.0 iso 0.0 0.0 1000.0
+run 10000
+fix 2 all ave/time 100 100 10000 lx ly lz mode vector file lattice_ave.txt
+thermo_style custom step temp press lx ly lz
+thermo 1000
+run 50000

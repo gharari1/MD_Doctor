@@ -1,0 +1,17 @@
+{
+  "_comment": "PLACEHOLDER, NOT USABLE AS IT IS. Hosted Claude through the course API is the project's primary model path, but its base URL and model ids are only in the course's Canvas announcement. They are deliberately left blank here and must not be guessed. To use it: copy this file (for example to claude-haiku.json and claude-sonnet.json), fill in base_url and model, check `provider` (use 'anthropic' if the course endpoint speaks the Anthropic Messages API, 'openai_compatible' if it speaks the OpenAI chat-completions API; arm CC needs 'anthropic'), fill in the prices per million tokens from the announcement, and export the key in the variable named by api_key_env. The harness refuses to load a configuration whose base_url or model is still FILL_ME_IN.",
+  "name": "claude-hosted-PLACEHOLDER",
+  "provider": "anthropic",
+  "base_url": "FILL_ME_IN",
+  "model": "FILL_ME_IN",
+  "api_key_env": "CS2680_API_KEY",
+  "temperature": null,
+  "max_tokens": 16384,
+  "timeout_s": 600,
+  "max_retries": 2,
+  "supports_seed": false,
+  "tiktoken_model": "gpt-4o",
+  "context_window": null,
+  "price_usd_per_mtok": {"input": null, "output": null, "cache_read": null, "cache_write": null},
+  "self_hosted": false
+}

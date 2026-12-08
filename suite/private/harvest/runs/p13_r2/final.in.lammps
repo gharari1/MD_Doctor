@@ -1,0 +1,16 @@
+units metal
+atom_style atomic
+boundary p p p
+log ./log.lammps
+region box block -20 20 -20 20 -20 20
+create_box 1 box
+create_atoms 1 random 500 box
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+velocity all create 1600.0 482793 dist gaussian
+fix 1 all npt temp 1600.0 1600.0 100.0 p 0.0 0.0 1000.0
+run 5000
+unfix 1
+fix 2 all ave/time 100 1 5000 v_density file output yes
+variable density equal v_ave[1]
+print "Time-averaged mass density: ${density} g/cm^3"

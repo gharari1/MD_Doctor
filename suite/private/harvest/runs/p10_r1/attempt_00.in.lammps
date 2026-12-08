@@ -1,0 +1,25 @@
+log ./log.lammps
+units metal
+atom_style atomic
+dimension 3
+boundary p p p
+atom_modify map array
+lattice fcc 3.6157
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 1 box
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+velocity all create 300.0 12345 dist uniform
+timestep 1.0
+thermo 100
+fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+run 10000
+unfix 1
+fix 2 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+compute pe_all all pe
+fix 3 all ave/time 100 100 10000 pe_all
+variable v_avg equal c_3[1]/num
+thermo 100
+run 10000
+print "Time-averaged potential energy per atom: ${v_avg} eV"

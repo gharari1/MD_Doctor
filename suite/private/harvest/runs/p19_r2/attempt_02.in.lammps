@@ -1,0 +1,37 @@
+units metal
+atom_style atomic
+boundary p p p
+
+# Create a simulation box with 500 atoms for FCC Copper
+# Lattice constant of FCC Cu is approx 3.61 Angstroms
+# We will create a box that can accommodate 500 atoms and let NPT adjust it
+# Number of unit cells: let's say nx=5, ny=5, nz=5 -> 5*5*5*4 = 500 atoms
+variable nx equal 5
+variable ny equal 5
+variable nz equal 5
+variable a0 equal 3.615
+
+region box block 0 ${nx}*${a0} 0 ${ny}*${a0} 0 ${nz}*${a0}
+create_box 1 box
+create_atoms 1 random 500 12345 box
+mass 1 63.546
+
+# Pair style and coefficients
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+# Thermostats and barostats
+thermo 100
+thermo_style custom step temp press lx ly lz
+fix 1 all npt temp 300.0 300.0 100.0 iso 10.0 10.0 1000.0
+
+# Run simulation
+run 10000
+
+# Compute time-averaged lattice constant
+fix 2 all ave/time 100 1 10000 v_lx c_lx c_ly c_lz file lattice_constant.dat mode vector
+variable a equal c_lx
+print "Time-averaged lattice constant (A): ${a}"
+
+# Logging
+log ./log.lammps

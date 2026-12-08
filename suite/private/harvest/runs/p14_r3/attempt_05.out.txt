@@ -1,0 +1,16 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Unknown command: copy 0 0 0 (src/input.cpp:315)
+Last input line: copy 0 0 0
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-86477@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

@@ -1,0 +1,28 @@
+{
+  "task_id": "t37",
+  "control": false,
+  "family": "analysis_extraction",
+  "accepted_families": [
+    "analysis_extraction",
+    "units_parameters"
+  ],
+  "tier": "analysis",
+  "cheapest_evidence": "analyze.py text",
+  "fault_location": [
+    "analyze.py"
+  ],
+  "table_entry": "A3",
+  "description": "in.lammps uses `units real`, so the elapsed time it writes is in femtoseconds. analyze.py treats that column as picoseconds when it converts the slope to 1e-5 cm^2/s (factor 10 instead of 10000). The reported coefficient is a thousand times too small.",
+  "fixing_edit": "analyze.py: `* 10.0` (Angstrom^2/ps) -> `* 1.0e4` (Angstrom^2/fs).",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L1"
+      ],
+      "note": "Under `real` units time is in femtoseconds; under `metal`, picoseconds."
+    }
+  ],
+  "fixing_diff": "--- analyze.py (given)\n+++ analyze.py (correct)\n@@ -1,7 +1,7 @@\n \"\"\"Self-diffusion coefficient from the mean squared displacement (Einstein relation).\n \n Reads msd.dat, written by `fix ave/time` in in.lammps: one line every 50 steps with the columns\n-timestep, elapsed time (ps), total mean squared displacement (Angstrom^2). A straight line is fitted to\n+timestep, elapsed time (fs), total mean squared displacement (Angstrom^2). A straight line is fitted to\n the last 80 % of the production run. Prints the result as one JSON object on the last line.\n \"\"\"\n import json\n@@ -14,7 +14,7 @@\n \n late = time >= 0.2 * time[-1]\n slope, intercept = np.polyfit(time[late], msd[late], 1)\n-diffusion = slope / 6.0 * 10.0   # Angstrom^2/ps -> 1e-5 cm^2/s\n+diffusion = slope / 6.0 * 1.0e4   # Angstrom^2/fs -> 1e-5 cm^2/s\n \n print(json.dumps({\"metric\": \"self_diffusion_coefficient\", \"value\": diffusion, \"units\": \"1e-5 cm^2/s\",\n                   \"fit_points\": int(late.sum())}))\n"
+}

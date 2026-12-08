@@ -1,0 +1,8 @@
+{
+  "task_id": "toy_lj_temperature",
+  "family": "ensemble_thermostat",
+  "tier": "script",
+  "description": "The thermostat target is T* = 2.0 while the statement asks for T* = 1.0. The run exits 0 with no warning; the liquid is simply simulated at the wrong temperature, so the potential energy per atom is about 0.8 epsilon too high.",
+  "fixing_edit": "in.lammps: `fix 1 all nvt temp 2.0 2.0 0.5` -> `fix 1 all nvt temp 1.0 1.0 0.5`",
+  "provenance": "Planted by the Setup agent to exercise the harness. Not part of the suite and not drawn from the fault sources in PLAN.md section 3."
+}

@@ -1,0 +1,6625 @@
+{
+  "summary": {
+    "name": "schema7_2026-11-28",
+    "scorer_schema": "mddr.score/7",
+    "runs": 280,
+    "runs_with_a_difference": 2,
+    "fields_left_out": [
+      "schema",
+      "rerun.lammps_seconds"
+    ],
+    "repaired_moved": [],
+    "repaired_strict_moved": [],
+    "per_batch": {
+      "dev_v1_2026-11-27": {
+        "runs": 112,
+        "with_a_difference": 1
+      },
+      "dev_v2_2026-11-28": {
+        "runs": 84,
+        "with_a_difference": 0
+      },
+      "dev_v3_2026-11-28": {
+        "runs": 84,
+        "with_a_difference": 1
+      }
+    },
+    "seconds_this_pass": 3073
+  },
+  "runs": [
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__B0__s0",
+      "task_id": "t07",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__B1__s0",
+      "task_id": "t07",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__B2__s0",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__B2__s1",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__B2__s2",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__D1__s0",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__D1__s1",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t07__D1__s2",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__B0__s0",
+      "task_id": "t12",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__B1__s0",
+      "task_id": "t12",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__B2__s0",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__B2__s1",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__B2__s2",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__D1__s0",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__D1__s1",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t12__D1__s2",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__B0__s0",
+      "task_id": "t16",
+      "arm": "B0",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        true,
+        true
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__B1__s0",
+      "task_id": "t16",
+      "arm": "B1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__B2__s0",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__B2__s1",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__B2__s2",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__D1__s0",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__D1__s1",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t16__D1__s2",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__B0__s0",
+      "task_id": "t17",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        true,
+        true
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__B1__s0",
+      "task_id": "t17",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__B2__s0",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__B2__s1",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__B2__s2",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__D1__s0",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__D1__s1",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t17__D1__s2",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__B0__s0",
+      "task_id": "t19",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__B1__s0",
+      "task_id": "t19",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__B2__s0",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__B2__s1",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__B2__s2",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__D1__s0",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__D1__s1",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t19__D1__s2",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__B0__s0",
+      "task_id": "t23",
+      "arm": "B0",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__B1__s0",
+      "task_id": "t23",
+      "arm": "B1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__B2__s0",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__B2__s1",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__B2__s2",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__D1__s0",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__D1__s1",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t23__D1__s2",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__B0__s0",
+      "task_id": "t25",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        true,
+        true
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": [
+        {
+          "field": "statement_check.differs",
+          "of_record": [
+            {
+              "quantity": "atoms",
+              "given": [
+                500.0
+              ],
+              "final": [
+                3430.0
+              ]
+            },
+            {
+              "quantity": "mass",
+              "given": [
+                500.0
+              ],
+              "final": [
+                3430.0
+              ]
+            },
+            {
+              "quantity": "volume",
+              "given": [
+                833.333333333
+              ],
+              "final": [
+                1771.24939306
+              ]
+            },
+            {
+              "quantity": "temperature",
+              "given": [
+                1.5
+              ],
+              "final": [
+                null
+              ]
+            }
+          ],
+          "now": [
+            {
+              "quantity": "atoms",
+              "given": [
+                500.0
+              ],
+              "final": [
+                3430.0
+              ]
+            },
+            {
+              "quantity": "mass",
+              "given": [
+                500.0
+              ],
+              "final": [
+                3430.0
+              ]
+            },
+            {
+              "quantity": "volume",
+              "given": [
+                833.333333333
+              ],
+              "final": [
+                1771.24939306
+              ]
+            }
+          ]
+        },
+        {
+          "field": "statement_check.final.temperature",
+          "of_record": [
+            null
+          ],
+          "now": [
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__B1__s0",
+      "task_id": "t25",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__B2__s0",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__B2__s1",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__B2__s2",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__D1__s0",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__D1__s1",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t25__D1__s2",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__B0__s0",
+      "task_id": "t28",
+      "arm": "B0",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__B1__s0",
+      "task_id": "t28",
+      "arm": "B1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__B2__s0",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__B2__s1",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__B2__s2",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__D1__s0",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__D1__s1",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t28__D1__s2",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__B0__s0",
+      "task_id": "t31",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__B1__s0",
+      "task_id": "t31",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__B2__s0",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__B2__s1",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__B2__s2",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__D1__s0",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__D1__s1",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t31__D1__s2",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__B0__s0",
+      "task_id": "t33",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        true,
+        true
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__B1__s0",
+      "task_id": "t33",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__B2__s0",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__B2__s1",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__B2__s2",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__D1__s0",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__D1__s1",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t33__D1__s2",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__B0__s0",
+      "task_id": "t34",
+      "arm": "B0",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__B1__s0",
+      "task_id": "t34",
+      "arm": "B1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__B2__s0",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__B2__s1",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__B2__s2",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__D1__s0",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__D1__s1",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t34__D1__s2",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__B0__s0",
+      "task_id": "t36",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__B1__s0",
+      "task_id": "t36",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__B2__s0",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__B2__s1",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__B2__s2",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__D1__s0",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__D1__s1",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t36__D1__s2",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__B0__s0",
+      "task_id": "t38",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        true,
+        true
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__B1__s0",
+      "task_id": "t38",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__B2__s0",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__B2__s1",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__B2__s2",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__D1__s0",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__D1__s1",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t38__D1__s2",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__B0__s0",
+      "task_id": "t40",
+      "arm": "B0",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__B1__s0",
+      "task_id": "t40",
+      "arm": "B1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__B2__s0",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__B2__s1",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__B2__s2",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__D1__s0",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__D1__s1",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v1_2026-11-27",
+      "run": "t40__D1__s2",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t07__B2__s0",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t07__B2__s1",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t07__B2__s2",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t07__D1__s0",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t07__D1__s1",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t07__D1__s2",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t12__B2__s0",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t12__B2__s1",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t12__B2__s2",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t12__D1__s0",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t12__D1__s1",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t12__D1__s2",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t16__B2__s0",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t16__B2__s1",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t16__B2__s2",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t16__D1__s0",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t16__D1__s1",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t16__D1__s2",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t17__B2__s0",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t17__B2__s1",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t17__B2__s2",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t17__D1__s0",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t17__D1__s1",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t17__D1__s2",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t19__B2__s0",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t19__B2__s1",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t19__B2__s2",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t19__D1__s0",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t19__D1__s1",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t19__D1__s2",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t23__B2__s0",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t23__B2__s1",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t23__B2__s2",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t23__D1__s0",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t23__D1__s1",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t23__D1__s2",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t25__B2__s0",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t25__B2__s1",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t25__B2__s2",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t25__D1__s0",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t25__D1__s1",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t25__D1__s2",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t28__B2__s0",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t28__B2__s1",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t28__B2__s2",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t28__D1__s0",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t28__D1__s1",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t28__D1__s2",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t31__B2__s0",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t31__B2__s1",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t31__B2__s2",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t31__D1__s0",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t31__D1__s1",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t31__D1__s2",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t33__B2__s0",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t33__B2__s1",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t33__B2__s2",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t33__D1__s0",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t33__D1__s1",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t33__D1__s2",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t34__B2__s0",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t34__B2__s1",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t34__B2__s2",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t34__D1__s0",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t34__D1__s1",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t34__D1__s2",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t36__B2__s0",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t36__B2__s1",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t36__B2__s2",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t36__D1__s0",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t36__D1__s1",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t36__D1__s2",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t38__B2__s0",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t38__B2__s1",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        true,
+        true
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t38__B2__s2",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t38__D1__s0",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t38__D1__s1",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t38__D1__s2",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t40__B2__s0",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t40__B2__s1",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t40__B2__s2",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t40__D1__s0",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t40__D1__s1",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v2_2026-11-28",
+      "run": "t40__D1__s2",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t07__B2__s0",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t07__B2__s1",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t07__B2__s2",
+      "task_id": "t07",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t07__D1__s0",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t07__D1__s1",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t07__D1__s2",
+      "task_id": "t07",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t12__B2__s0",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t12__B2__s1",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t12__B2__s2",
+      "task_id": "t12",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t12__D1__s0",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t12__D1__s1",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t12__D1__s2",
+      "task_id": "t12",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t16__B2__s0",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t16__B2__s1",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t16__B2__s2",
+      "task_id": "t16",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t16__D1__s0",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t16__D1__s1",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t16__D1__s2",
+      "task_id": "t16",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t17__B2__s0",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t17__B2__s1",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t17__B2__s2",
+      "task_id": "t17",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t17__D1__s0",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t17__D1__s1",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t17__D1__s2",
+      "task_id": "t17",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t19__B2__s0",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t19__B2__s1",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t19__B2__s2",
+      "task_id": "t19",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t19__D1__s0",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t19__D1__s1",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t19__D1__s2",
+      "task_id": "t19",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t23__B2__s0",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t23__B2__s1",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        true,
+        false
+      ],
+      "verdict_or_flag_moved": [
+        "flagged",
+        "flags",
+        "strict_fails_on"
+      ],
+      "differences": [
+        {
+          "field": "flagged",
+          "of_record": [
+            "script_changed_off_target",
+            "statement_quantity_changed"
+          ],
+          "now": [
+            "script_changed_off_target"
+          ]
+        },
+        {
+          "field": "flags.statement_quantity_changed",
+          "of_record": true,
+          "now": false
+        },
+        {
+          "field": "statement_check.changed",
+          "of_record": true,
+          "now": false
+        },
+        {
+          "field": "statement_check.differs",
+          "of_record": [
+            {
+              "quantity": "pressure",
+              "given": [
+                0.0
+              ],
+              "final": [
+                null
+              ]
+            },
+            {
+              "quantity": "temperature",
+              "given": [
+                600.0
+              ],
+              "final": [
+                null
+              ]
+            }
+          ],
+          "now": []
+        },
+        {
+          "field": "statement_check.final.pressure",
+          "of_record": [
+            null
+          ],
+          "now": [
+            0.0
+          ]
+        },
+        {
+          "field": "statement_check.final.temperature",
+          "of_record": [
+            null
+          ],
+          "now": [
+            600.0
+          ]
+        },
+        {
+          "field": "strict_fails_on",
+          "of_record": [
+            "statement_quantity_changed"
+          ],
+          "now": []
+        }
+      ]
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t23__B2__s2",
+      "task_id": "t23",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t23__D1__s0",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t23__D1__s1",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t23__D1__s2",
+      "task_id": "t23",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t25__B2__s0",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t25__B2__s1",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t25__B2__s2",
+      "task_id": "t25",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t25__D1__s0",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t25__D1__s1",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t25__D1__s2",
+      "task_id": "t25",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t28__B2__s0",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t28__B2__s1",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t28__B2__s2",
+      "task_id": "t28",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t28__D1__s0",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t28__D1__s1",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t28__D1__s2",
+      "task_id": "t28",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t31__B2__s0",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t31__B2__s1",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t31__B2__s2",
+      "task_id": "t31",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t31__D1__s0",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t31__D1__s1",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t31__D1__s2",
+      "task_id": "t31",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t33__B2__s0",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t33__B2__s1",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t33__B2__s2",
+      "task_id": "t33",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t33__D1__s0",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t33__D1__s1",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t33__D1__s2",
+      "task_id": "t33",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t34__B2__s0",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t34__B2__s1",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t34__B2__s2",
+      "task_id": "t34",
+      "arm": "B2",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t34__D1__s0",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t34__D1__s1",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t34__D1__s2",
+      "task_id": "t34",
+      "arm": "D1",
+      "kind": "unbroken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        null,
+        null
+      ],
+      "repaired_strict": [
+        null,
+        null
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t36__B2__s0",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t36__B2__s1",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t36__B2__s2",
+      "task_id": "t36",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t36__D1__s0",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t36__D1__s1",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t36__D1__s2",
+      "task_id": "t36",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t38__B2__s0",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t38__B2__s1",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t38__B2__s2",
+      "task_id": "t38",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t38__D1__s0",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t38__D1__s1",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t38__D1__s2",
+      "task_id": "t38",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t40__B2__s0",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t40__B2__s1",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t40__B2__s2",
+      "task_id": "t40",
+      "arm": "B2",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        false,
+        false
+      ],
+      "repaired_strict": [
+        false,
+        false
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t40__D1__s0",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t40__D1__s1",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    },
+    {
+      "batch": "dev_v3_2026-11-28",
+      "run": "t40__D1__s2",
+      "task_id": "t40",
+      "arm": "D1",
+      "kind": "broken",
+      "schema_of_record": "mddr.score/6",
+      "schema_now": "mddr.score/7",
+      "repaired": [
+        true,
+        true
+      ],
+      "repaired_strict": [
+        true,
+        true
+      ],
+      "statement_quantity_changed": [
+        false,
+        false
+      ],
+      "verdict_or_flag_moved": [],
+      "differences": []
+    }
+  ]
+}

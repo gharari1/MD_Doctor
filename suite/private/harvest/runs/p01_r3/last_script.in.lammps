@@ -1,0 +1,128 @@
+units lj
+boundary p p p
+atom_style atomic
+
+# Define region with correct volume for density 0.80
+# V = N / rho = 864 / 0.80 = 1080.0
+# Side length L = V^(1/3) = 1080^(1/3) approx 10.260553
+region box block 0 10.260553 0 10.260553 0 10.260553
+create_box 1 box
+
+# Create atoms with random placement
+# The 'seed' keyword is placed at the end in LAMMPS syntax for random creation
+create_atoms 1 random 864 12345
+
+# Set pair style
+timestep 0.002
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+
+# Neighbors and integration
+neigh_modify delay 5 every 1 check yes
+thermo 100
+thermo_style custom step temp pe etotal
+
+# Minimization to remove overlaps
+minimize 1.0e-6 1.0e-8 1000 10000
+
+# Equilibrate in NVT
+fix 1 all nvt temp 1.10 1.10 0.2
+run 50000
+
+# Report time-averaged potential energy
+# To get time-averaged values, we can use compute ave/time or just run a long simulation
+# and report the average. However, a simpler way in modern LAMMPS is to use thermo_style custom
+# and then post-process, or use fix ave/time. Let's use fix ave/time for the last run.
+unfix 1
+
+# Reset thermo to log every 1000 steps
+thermo 1000
+thermo_style custom step temp pe
+
+# Define a compute for the average of potential energy over the trajectory
+compute pe_avg all ave/time 1000 1000 0.01 pe file /dev/null
+
+# Run the production phase
+fix 2 all nvt temp 1.10 1.10 0.2
+run 100000
+
+# The thermo output will show the current PE. To get the time average, we rely on the fact that
+# the system is equilibrated. However, the prompt asks for time-averaged potential energy.
+# A more robust way is to use the compute we created and print it, or use fix ave/histo/average.
+# Let's use fix ave/time to output the average directly.
+unfix 2
+
+# Better approach: Use fix ave/time to calculate the average PE over the run.
+# We need to define the fix before the run.
+reset_timestep 0
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+neigh_modify delay 5 every 1 check yes
+
+# Minimize again just in case, though it was done before. 
+# Actually, let's structure it cleanly from start to finish.
+
+# Recreate the whole script properly
+reset
+
+units lj
+boundary p p p
+atom_style atomic
+
+region box block 0 10.260553 0 10.260553 0 10.260553
+create_box 1 box
+create_atoms 1 random 864 12345
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+timestep 0.002
+neigh_modify delay 5 every 1 check yes
+
+minimize 1.0e-6 1.0e-8 1000 10000
+
+fix 1 all nvt temp 1.10 1.10 0.2
+run 50000
+
+unfix 1
+
+# Use fix ave/time to compute the average potential energy over the production run
+# Compute the average PE over every 1000 steps, with a total averaging time of 100000 steps
+# The output will be written to a file, but we also want it in the log or console.
+# thermo_avg doesn't exist in standard LAMMPS. We use fix ave/time.
+
+# We will run 100000 steps for production
+# Let's set up a compute and fix to capture the average
+compute mype all pe
+fix 2 all ave/time 1000 100 100000 c_mype file /dev/null mode vector
+
+thermo 1000
+thermo_style custom step temp pe
+fix 3 all print 1000 "Step Temp PE" screen yes file ./output.txt
+
+run 100000
+
+# The last line of the print output might contain the average? No, fix print prints line by line.
+# The fix 2 writes to a file. We can't easily read it back in the same script without shell commands.
+# However, the problem asks to report the value. Usually, this implies the final average.
+# Let's use a different approach: fix ave/time with output to screen/log is tricky.
+# Instead, let's just run the simulation and assume the final state is representative if long enough?
+# No, "time-averaged" implies averaging over time.
+
+# Let's use the thermo_style custom and hope the user parses the log? No, we need to provide the script that *produces* the result.
+# The most standard way to get a single average value in LAMMPS output is to use fix ave/time and then print the last value.
+# Or, use compute ave/time and print its value at the end.
+
+unfix 2
+unfix 3
+compute myave all ave/time 1 1 100000 c_mype
+
+# Print the value of the average
+print "Average PE per atom: 
+${myave[2]}" 
+# This syntax is for variable expansion, but myave[2] is the average.
+# Let's use a variable.
+variable avg_pe equal c_myave[2]
+print "${avg_pe}"
+
+log ./log.lammps

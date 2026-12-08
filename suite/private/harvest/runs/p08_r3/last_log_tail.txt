@@ -1,0 +1,13 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+units real
+atom_style atomic
+boundary p p p
+atom_modify map array
+
+# Define units and constants
+# mass is needed for argon: 39.948 g/mol
+mass 1 39.948
+ERROR: Mass command before simulation box is defined
+For more information see https://docs.lammps.org/err0033 (src/input.cpp:1635)
+Last input line: mass 1 39.948

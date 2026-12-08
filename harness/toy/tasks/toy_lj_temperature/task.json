@@ -1,0 +1,6 @@
+{
+  "id": "toy_lj_temperature",
+  "statement": "Simulate a Lennard-Jones liquid in reduced units (pair cutoff 2.5 sigma, no tail correction) of 500 atoms at reduced density 0.8 and reduced temperature T* = 1.0 in the canonical (NVT) ensemble. After equilibration, report the mean potential energy per atom over the production run.",
+  "metric": {"name": "potential_energy_per_atom", "units": "epsilon"},
+  "elements": []
+}

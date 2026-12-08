@@ -1,0 +1,37 @@
+units lj
+atom_style atomic
+boundary p p p
+
+# Define system size
+# Density = 0.80, N = 864
+# Volume = N / Density = 864 / 0.80 = 1080.0
+# Box dimension L = Volume^(1/3) = 1080^(1/3) approx 10.2609
+variable L equal 1080^(1.0/3.0)
+
+lattice fcc 0.848525
+region box block 0 ${L} 0 ${L} 0 ${L}
+create_box 1 box
+create_atoms 1 box
+set type 1 mass 1.0
+
+# Potential parameters
+timestep 0.005
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+
+# Equilibration
+thermo 100
+thermo_style custom step temp pe ke density press
+velocity all create 1.1 4527916 dist gaussian mom yes rot yes
+run 10000
+
+# Production and Reporting
+log ./log.lammps
+thermo 1000
+thermo_style custom step temp pe ke density press
+run 50000
+
+# Compute and report average potential energy
+compute pe_all all pe
+variable avg_pe equal pe/atoms
+print "Time-averaged potential energy per atom: ${avg_pe}"

@@ -1,0 +1,11 @@
+{
+  "id": "t37",
+  "statement": "Simulate liquid argon with a Lennard-Jones potential (epsilon = 0.238 kcal/mol, sigma = 3.405 Angstrom, pair cutoff 10 Angstrom with the standard long-range tail corrections), 864 atoms at a mass density of 1.35 g/cm^3 (cubic box of edge 34.887 Angstrom) and a temperature of 95 K. After equilibration, compute the self-diffusion coefficient of the liquid from the long-time slope of the mean squared displacement (Einstein relation in three dimensions) and report it in units of 1e-5 cm^2/s.",
+  "metric": {
+    "name": "self_diffusion_coefficient",
+    "units": "1e-5 cm^2/s"
+  },
+  "elements": [
+    "Ar"
+  ]
+}

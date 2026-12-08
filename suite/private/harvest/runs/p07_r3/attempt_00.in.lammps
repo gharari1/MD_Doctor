@@ -1,0 +1,41 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Create empty box and define atoms
+region box block -10 10 -10 10 -10 10 units box
+create_box 1 box
+create_atoms 1 box
+mass 1 39.948
+
+# Lennard-Jones Potential
+pair_style lj/cut 10.0
+pair_coeff 1 1 0.238 3.405 10.0
+
+# Neighbor list
+neigh_modify delay 5 every 2 one yes
+
+# Equilibration in NPT ensemble
+fix 1 all npt temp 85.0 85.0 1.0 iso press 1.0 1.0 1.0
+
+# Output settings
+thermo 100
+thermo_style custom step temp press density etotal pe
+thermo_modify format fixed %10.4f %10.4f %10.4f %10.4f %10.4f %10.4f
+
+# Run equilibration
+run 10000
+
+# Unfix NPT for production run (optional, but typically NPT is kept or switched to NVE/NVT for averages)
+# Here we keep NPT to ensure density settles, or switch to NVT. 
+# The prompt asks for time-averaged mass density in NPT. We continue NPT or switch to NVT/NPT for production.
+# Let's restart NPT for a longer run to get good averages.
+unfix 1
+fix 1 all npt temp 85.0 85.0 1.0 iso press 1.0 1.0 1.0
+
+# Production run
+run 50000
+
+# Calculate density
+variable rho equal density/mass
+print "Time-averaged density: ${rho} g/cm3"

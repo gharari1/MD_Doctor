@@ -1,0 +1,28 @@
+units lj
+boundary p p p
+atom_style atomic
+
+# Create the system
+cell split 9 9 9
+create_box 1 cell
+create_atoms 1 random 12345 cell
+mass 1 1.0
+
+# Set up interactions
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+
+# Equilibration
+velocity all create 1.1 12345 dist uniform
+minimize 1.0e-6 1.0e-8 1000 10000
+thermo 100
+thermo_style custom step temp press density
+fix 1 all nvt temp 1.1 1.1 0.1
+run 5000
+
+# Production run
+compute 1 all rdf 0.02
+fix 2 all ave/time 100 1 10 c_1 mode vector file rdf.dat average yes
+run 5000
+
+log ./log.lammps

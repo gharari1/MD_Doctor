@@ -1,0 +1,285 @@
+{
+ "tag": "sonnet55",
+ "variant": "b0b2",
+ "arm": "RVLC",
+ "combined": true,
+ "pins_match": true,
+ "tree_ok": true,
+ "config_hashes": [
+  "4a019796fefe329a09944cbf91151f12fd05a648a215af644cdcdf7af7cae28a"
+ ],
+ "label": "B0's rewrite followed by B2's generic re-check (the full LLM check; hook source 2af3c1910953, B2's files unchanged), IN-SAMPLE (the arm's design postdates the test results; built as the like-for-like partner of RVG1 on the user's word), unreviewed arm, description only, never pooled with or differenced against other batches or across models",
+ "folders": [
+  "runs/test_sonnet55_b0b2_s0_2026-12-04",
+  "runs/test_sonnet55_b0b2_s1_2026-12-04",
+  "runs/test_sonnet55_b0b2_s2_2026-12-04"
+ ],
+ "apifail_folders_not_counted": [],
+ "retry_replaces": {},
+ "pins": {
+  "runs/test_sonnet55_b0b2_s0_2026-12-04": "mode=batch model=claude-sonnet-5.5 (sha256 3a5848a18334) H_CONFIG=4a019796fefe329a09944cbf91151f12fd05a648a215af644cdcdf7af7cae28a H_B2=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVLC=3d298fb984dcada866736c1d741f4dd8fed09d2c04c6b1d32964f121cbe8f0ba",
+  "runs/test_sonnet55_b0b2_s1_2026-12-04": "mode=batch model=claude-sonnet-5.5 (sha256 3a5848a18334) H_CONFIG=4a019796fefe329a09944cbf91151f12fd05a648a215af644cdcdf7af7cae28a H_B2=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVLC=3d298fb984dcada866736c1d741f4dd8fed09d2c04c6b1d32964f121cbe8f0ba",
+  "runs/test_sonnet55_b0b2_s2_2026-12-04": "mode=batch model=claude-sonnet-5.5 (sha256 3a5848a18334) H_CONFIG=4a019796fefe329a09944cbf91151f12fd05a648a215af644cdcdf7af7cae28a H_B2=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVLC=3d298fb984dcada866736c1d741f4dd8fed09d2c04c6b1d32964f121cbe8f0ba"
+ },
+ "tree": {
+  "runs/test_sonnet55_b0b2_s1_2026-12-04": {
+   "vs": "73ff417fec7c6e6a8dc4cd471853438e94d59762",
+   "head0": "e86ae6768146476f0e6632d90b411177122e43df",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  },
+  "runs/test_sonnet55_b0b2_s2_2026-12-04": {
+   "vs": "73ff417fec7c6e6a8dc4cd471853438e94d59762",
+   "head0": "fd73fca72d00587c7caae40e59402390f69a8d4b",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  }
+ },
+ "counted": 84,
+ "expected": 84,
+ "broken_runs": 66,
+ "control_runs": 18,
+ "strict": 60,
+ "loose": 63,
+ "controls_declared_broken": 1,
+ "controls_outside_tolerance": 1,
+ "per_seed": {
+  "0": {
+   "strict": 20,
+   "loose": 21,
+   "nb": 22,
+   "declared": 1,
+   "outside": 1,
+   "nc": 6
+  },
+  "1": {
+   "strict": 20,
+   "loose": 21,
+   "nb": 22,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  },
+  "2": {
+   "strict": 20,
+   "loose": 21,
+   "nb": 22,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  }
+ },
+ "per_task": {
+  "t01": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t02": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t03": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t04": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t05": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t06": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t08": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t09": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t10": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t11": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t13": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t14": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t15": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t18": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t20": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t21": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t22": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t24": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t26": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t27": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 1,
+   "outside": 1,
+   "n": 3
+  },
+  "t29": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t30": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t32": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t35": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t37": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t39": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t41": {
+   "strict": 0,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t42": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  }
+ },
+ "lost_attempts_by_cause": {
+  "i": 0,
+  "ii": 0
+ },
+ "still_lost": [],
+ "attempts": 84,
+ "usd": 4.2233,
+ "forwarder_log_checks_pass": true,
+ "forwarder_log_checks": {
+  "test_sonnet55_b0b2_s0_2026-12-04": "pass",
+  "test_sonnet55_b0b2_s1_2026-12-04": "pass",
+  "test_sonnet55_b0b2_s2_2026-12-04": "pass"
+ }
+}

@@ -1,0 +1,30 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Create the simulation box with 500 atoms in an FCC lattice
+variable natoms equal 500
+variable volume equal 0.01313300 * $natoms
+lattice fcc 4.085
+region box block 0 10 0 10 0 10
+create_box 1 box
+create_atoms 1 box
+
+# Define the pair style and potential
+pair_style eam
+pair_coeff 1 1 Ag_u3.eam
+
+# NPT ensemble at 500 K and zero pressure
+fix 1 all npt temp 500 500 100 zero zero 1000
+
+# Thermo settings
+log ./log.lammps
+thermo 100
+thermo_style custom pe
+
+# Run simulation
+run 1000
+
+# Report average PE
+variable avg_pe equal pe/natoms
+print "Time-averaged potential energy per atom: ${avg_pe} eV"

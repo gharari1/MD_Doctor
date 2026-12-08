@@ -1,0 +1,9 @@
+{
+  "id": "t19",
+  "statement": "Simulate a Lennard-Jones fluid in reduced units: 500 atoms, pair cutoff 2.5 sigma (plain truncation, no tail correction), at reduced density 0.60 and reduced temperature T* = 1.50. After equilibration, compute the self-diffusion coefficient from the long-time slope of the mean squared displacement (Einstein relation in three dimensions) and report it in units of sigma^2/tau.",
+  "metric": {
+    "name": "self_diffusion_coefficient",
+    "units": "sigma^2/tau"
+  },
+  "elements": []
+}

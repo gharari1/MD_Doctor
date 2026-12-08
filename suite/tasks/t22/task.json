@@ -1,0 +1,9 @@
+{
+  "id": "t22",
+  "statement": "Simulate a Lennard-Jones liquid in reduced units: 864 atoms, pair cutoff 2.5 sigma (plain truncation, no shift, no tail correction), at reduced density 0.80 and reduced temperature T* = 1.10 in the canonical (NVT) ensemble. After equilibration, compute the radial distribution function g(r) with a bin width of 0.02 sigma, averaged over the production run, and report the average number of neighbours within a distance of 1.5 sigma of an atom (the running coordination number at r = 1.5 sigma, summed over the 75 bins that lie below 1.5 sigma, whose centres run from 0.01 to 1.49 sigma).",
+  "metric": {
+    "name": "coordination_number",
+    "units": "dimensionless"
+  },
+  "elements": []
+}

@@ -1,0 +1,78 @@
+{
+  "checked_on": "2026-11-26",
+  "sources": [
+    {
+      "id": "wongekkabut2016",
+      "citation": "Wong-ekkabut, J.; Karttunen, M. The good, the bad and the user in soft matter simulations. Biochim. Biophys. Acta (BBA) - Biomembranes 1858 (2016) 2529-2538 (issue date Oct 2016).",
+      "doi": "10.1016/j.bbamem.2016.02.004",
+      "url_opened": "https://arxiv.org/pdf/1602.00466 (arXiv:1602.00466 author preprint, full text, read via downloaded PDF); publisher page sciencedirect.com returned HTTP 403. Bibliographic data checked via api.crossref.org/works/10.1016/j.bbamem.2016.02.004",
+      "access": "full text",
+      "citation_check": "Authors, title, journal, volume, pages and year match what was given. DOI was not given; it is 10.1016/j.bbamem.2016.02.004. The text read is the arXiv preprint, not the typeset journal version.",
+      "claims": [
+        {"id": "W1", "claim": "Many artifacts come from the user's parameter/method choices, in simulations that run without error.", "verdict": "confirmed", "where": "Sec. 9 Epilogue: User - the most significant error source", "quote": "It is always the user's fault.", "note": "The Epilogue says improper use of otherwise validated tricks (e.g. neighbour list updates) will not crash a simulation but yields unphysical results, and the user must validate all parameter and protocol choices."},
+        {"id": "W2", "claim": "Thermostat artifacts: Berendsen / velocity rescaling, flying ice cube, wrong ensembles.", "verdict": "confirmed", "where": "Sec. 7 Thermostats; 7.1 The flying ice cube effect", "quote": "Berendsen weak coupling thermostat does not correctly reproduce the canonical ensemble", "note": "Sec. 7.1 describes the flying ice cube (energy drains from high- to low-frequency modes, a violation of equipartition), associated with Berendsen weak coupling, and recommends velocity-rescale instead. Sec. 7 also cites Shirts that Berendsen fails the ensemble test and notes Berendsen distorts REMD sampling. The paper says the effect also occurs with Nose-Hoover in some cases; the text is a review with a velocity-rescale recommendation, not a claim that velocity rescaling is itself faulty."},
+        {"id": "W3", "claim": "Too-large time step and/or too-infrequent neighbour list updates cause energy drift or wrong results.", "verdict": "partly", "where": "Sec. 3 Case study 2 (NLUF discussion); Sec. 9 Epilogue; Sec. 7", "quote": "some interactions could be missing from the calculation if the lists", "note": "Infrequent neighbour list updates (default every 10 steps in GROMACS) giving unphysical results is clearly stated. For the time step, the paper only notes that with normal time steps standard Verlet is excellent (Toxvaerd) and that thermostat-related energy drift can come from accumulated numerical errors; I found no statement that a too-large time step itself causes drift."},
+        {"id": "W4", "claim": "Truncation (cutoff) of interactions causes artifacts.", "verdict": "confirmed", "where": "Sec. 2.2 Effect of Lennard-Jones cutoff; Sec. 4 Long-range electrostatics", "quote": "electrostatic interactions by cutoffs introduced spurious effects", "note": "The LJ cutoff case study shows a simple (unshifted) cutoff yields spurious water flux in the nanotube; Sec. 4 says electrostatic cutoffs gave spurious effects and even a lipid phase change, and that simple cutoff should never be used."}
+      ]
+    },
+    {
+      "id": "chodera2016",
+      "citation": "Chodera, J. D. A simple method for automated equilibration detection in molecular simulations. J. Chem. Theory Comput. 12 (2016) 1799-1805 (published 23 Mar 2016).",
+      "doi": "10.1021/acs.jctc.5b00784",
+      "url_opened": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945107/ (author manuscript, full text); api.crossref.org/works/10.1021/acs.jctc.5b00784 for bibliographic data",
+      "access": "full text",
+      "citation_check": "All details match. The published title is in sentence case ('A simple method for ...'). The preprint is bioRxiv 10.1101/021659 (not read directly).",
+      "claims": [
+        {"id": "C1", "claim": "The initial unequilibrated transient biases averages and must be discarded.", "verdict": "confirmed", "where": "Introduction; Fig. 1 discussion", "quote": "starting point dependent bias", "note": "Averages computed over a run that includes the initial relaxation are significantly biased unless the run is very long, so the paper discards an initial equilibration segment, chosen to maximize the effective number of uncorrelated samples."},
+        {"id": "C2", "claim": "Illustrated with a Lennard-Jones / liquid argon simulation; which observable shows the bias.", "verdict": "confirmed", "where": "Introduction, Fig. 1; Simulation Details", "quote": "computation of the average density of liquid argon", "note": "The observable is the reduced density: 500 replicates of liquid argon (LennardJonesFluid in openmmtools) started from rho*=0.960 relax toward equilibrium density; the running average of density is biased, taking about 2000 tau to wash out."},
+        {"id": "C3", "claim": "Correlated samples handled via statistical inefficiency g, effective sample size N/g.", "verdict": "confirmed", "where": "Theory / Fig. 2 caption", "quote": "N eff = ( T − t 0 + 1)/ g", "note": "The effective number of uncorrelated samples is the number of samples in the production span divided by g; the equilibration time t0 is chosen to maximize N_eff."}
+      ]
+    },
+    {
+      "id": "shirts2013",
+      "citation": "Shirts, M. R. Simple quantitative tests to validate sampling from thermodynamic ensembles. J. Chem. Theory Comput. 9 (2013) 909-926.",
+      "doi": "10.1021/ct300688p",
+      "url_opened": "https://arxiv.org/abs/1208.0910 and https://arxiv.org/pdf/1208.0910 (v1, full text, read via downloaded PDF); api.crossref.org/works/10.1021/ct300688p for bibliographic data",
+      "access": "full text",
+      "citation_check": "All details match. The text read is arXiv v1 (4 Aug 2012, the only version), which may differ in wording from the published version. Published title is 'Simple Quantitative Tests ...'.",
+      "claims": [
+        {"id": "S1", "claim": "Berendsen thermostat gives a too-narrow, non-canonical kinetic/total energy distribution even though averages look right.", "verdict": "confirmed", "where": "Thermostat validation section (Table 4 / Fig. 4); Conclusions", "quote": "overly narrow kinetic energy distribution", "note": "The paper calls Berendsen's distribution incorrect and overly narrow, and its tests flag it (kinetic, total energy fail by many sigma) while the other thermostats pass. The sentence about narrow distributions being a known property is cited from earlier work; the narrow-versus-average point for averages is made explicitly for the barostat tests."},
+        {"id": "S2", "claim": "Berendsen barostat gives a wrong volume distribution.", "verdict": "confirmed", "where": "Barostat validation (Table 7 caption); Conclusions", "quote": "The Berendsen barostat fails badly in all three tests.", "note": "The three tests are enthalpy, volume, and joint energy-volume distributions. The paper says deviations are due to unphysically narrow distributions even though average T and P were within noise, and that Berendsen pressure control is wrong where volume fluctuations matter."}
+      ]
+    },
+    {
+      "id": "schappals2017",
+      "citation": "Schappals, M.; Mecklenfeld, A.; Kroeger, L.; Botan, V.; Koester, A.; Stephan, S.; Garcia, E. J.; Rutkai, G.; Raabe, G.; Klein, P.; Leonhard, K.; Glass, C. W.; Lenhard, J.; Vrabec, J.; Hasse, H. Round robin study: molecular simulation of thermodynamic properties from models with internal degrees of freedom. J. Chem. Theory Comput. 13 (2017) 4270-4280.",
+      "doi": "10.1021/acs.jctc.7b00489",
+      "url_opened": "https://mb.uni-paderborn.de/fileadmin-mb/tdy/Publikationen/Veroeffentlichungen/2017_RoundRobin_IFG.pdf (author copy, full text, read via downloaded PDF); api.crossref.org/works/10.1021/acs.jctc.7b00489 for bibliographic data",
+      "access": "full text",
+      "citation_check": "Volume, pages, year and title match. The author list is longer than 'et al.' implies (15 authors, last author Hasse). The Paderborn PDF is the author copy, not necessarily the typeset version.",
+      "claims": [
+        {"id": "R1", "claim": "Different groups/codes on the same force fields got results (e.g. densities) differing by more than statistical uncertainty.", "verdict": "confirmed", "where": "Abstract; Results (density), Conclusions", "quote": "often outside of the statistical errors of the individual simulation data", "note": "Five groups with eight codes simulated ethane, propane, n-butane, iso-butane; density deviations between groups (delta about 1 to 10 percent, depending on fluid) far exceed the 0.05 to 0.5 percent statistical uncertainties. Most deviations are called acceptable in practice, a few unacceptable."},
+        {"id": "R2", "claim": "Deviations attributed at least partly to user/input errors and to differences in handling details (cutoffs, long-range corrections).", "verdict": "confirmed", "where": "Sec. 2.6 User error; Sec. 3 Procedure; Conclusions", "quote": "traced back to different types of input errors or faulty communication", "note": "Large first-iteration differences were mostly input errors or miscommunication, and the paper agrees with Wong-ekkabut and Karttunen that user error is the main error source. Cutoffs and long-range corrections appear in the paper's list of potential reasons for systematic errors, but I did not find a specific deviation traced to them."}
+      ]
+    },
+    {
+      "id": "basconi2013",
+      "citation": "Basconi, J. E.; Shirts, M. R. Effects of temperature control algorithms on transport properties and kinetics in molecular dynamics simulations. J. Chem. Theory Comput. 9 (2013) 2887-2899.",
+      "doi": "10.1021/ct400109a",
+      "url_opened": "Abstract text via https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1021/ct400109a ; api.crossref.org/works/10.1021/ct400109a for bibliographic data. Publisher PDF (pubs.acs.org) could not be fetched; no open full text found.",
+      "access": "abstract only",
+      "citation_check": "All details match (authors, title, journal, volume 9, pages 2887-2899, 2013).",
+      "claims": [
+        {"id": "T1", "claim": "Velocity-randomizing thermostats (Langevin, Andersen), strongly coupled, reduce diffusion/slow dynamics; velocity-rescaling-type thermostats leave transport essentially unchanged.", "verdict": "confirmed", "where": "Abstract", "quote": "significantly dampened by thermostat algorithms which randomize particle velocities", "note": "Abstract only. It says velocity-scaling thermostats (Berendsen, stochastic velocity rescaling, Nose-Hoover) give transport properties statistically indistinguishable from NVE, but only when applied globally; coupled to local kinetic energies (e.g. massive Nose-Hoover) they can dampen as much as randomizing ones. Berendsen applied globally gives correct dynamics despite the wrong kinetic energy distribution."}
+      ]
+    },
+    {
+      "id": "yeh2004",
+      "citation": "Yeh, I.-C.; Hummer, G. System-size dependence of diffusion coefficients and viscosities from molecular dynamics simulations with periodic boundary conditions. J. Phys. Chem. B 108 (2004) 15873-15879.",
+      "doi": "10.1021/jp0477147",
+      "url_opened": "https://demeler.uleth.ca/biophysics/archive/Savelyev/4-Diffusion_Yeh_Hummer.pdf (third-party copy of the paper, full text, read via downloaded PDF); api.crossref.org/works/10.1021/jp0477147 for bibliographic data",
+      "access": "full text",
+      "citation_check": "All details match. The PDF is a third-party copy of the journal article (page header shows J. Phys. Chem. B 2004, 108, 15873-15879).",
+      "claims": [
+        {"id": "Y1", "claim": "Self-diffusion coefficient from a periodic simulation depends on box size, with a correction proportional to 1/L.", "verdict": "confirmed", "where": "Abstract; Results", "quote": "D0 = D_PBC + 2.837297 kBT/(6 pi eta L)", "note": "The abstract states diffusion coefficients increase strongly with system size and gives the correction (proportional to 1/L, scaling as N^-1/3) for a cubic box of length L; it depends on the shear viscosity. The paper also finds viscosity shows no significant size dependence. The quote is a paraphrase of the formula as extracted, not prose."}
+      ]
+    }
+  ]
+}

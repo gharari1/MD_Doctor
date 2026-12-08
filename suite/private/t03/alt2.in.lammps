@@ -1,0 +1,39 @@
+# Liquid krypton at 130 K and 10 atm: mass density
+
+units           real
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms on an fcc lattice (5 x 5 x 5 cells), started hot
+lattice         fcc 5.85
+region          cell block 0 5 0 5 0 5
+create_box      1 cell
+create_atoms    1 box
+mass            1 83.798
+
+pair_style      lj/cut 12.0
+pair_coeff      1 1 0.325 3.63
+pair_modify     tail yes
+
+neighbor        2.0 bin
+
+velocity        all create 390.0 472901 dist gaussian
+timestep        4.0
+
+thermo          4000
+thermo_style    custom step temp press density pe
+
+# cool from 390 K to 130 K at 10 atm
+fix             1 all npt temp 390.0 130.0 500.0 iso 10.0 10.0 5000.0
+run             8000
+unfix           1
+
+# equilibration at 130 K and 10 atm
+fix             1 all npt temp 130.0 130.0 500.0 iso 10.0 10.0 2500.0
+run             20000
+
+# production: block averages of the density
+reset_timestep  0
+variable        d equal density
+fix             avg all ave/time 20 100 2000 v_d file density.dat
+run             30000

@@ -1,0 +1,27 @@
+{
+  "task_id": "t22",
+  "control": false,
+  "family": "analysis_extraction",
+  "accepted_families": [
+    "analysis_extraction"
+  ],
+  "tier": "analysis",
+  "cheapest_evidence": "analyze.py text",
+  "fault_location": [
+    "analyze.py"
+  ],
+  "table_entry": "A7",
+  "description": "analyze.py integrates g(r) itself from 0 to 1.5 sigma, without the factor 4 pi rho r^2 that turns the radial distribution function into a number of neighbours. It reports 0.80 where the coordination number is about 11.3.",
+  "fixing_edit": "analyze.py: integrate `4 pi rho r^2 g(r)`, not `g(r)`.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L11"
+      ],
+      "note": "compute rdf page: the coordination number is the number of atoms within the distance, a separate column from g(r)."
+    }
+  ],
+  "fixing_diff": "--- analyze.py (given)\n+++ analyze.py (correct)\n@@ -2,7 +2,7 @@\n \n Reads rdf.dat, written by `fix ave/time ... mode vector` in in.lammps from `compute rdf`: one row per bin\n (width 0.02 sigma) with the bin centre, g(r) and the running coordination number, averaged over the\n-production run. The number of neighbours is the integral of g(r) from 0 to R_MAX.\n+production run. The number of neighbours is the integral of 4 pi rho r^2 g(r) from 0 to R_MAX.\n Prints the result as one JSON object on the last line.\n \"\"\"\n import json\n@@ -21,10 +21,11 @@\n g = table[:, 2]\n \n R_MAX = 1.5      # sigma\n+DENSITY = 0.80   # atoms per sigma^3\n \n dr = r[1] - r[0]\n inside = r + 0.5 * dr <= R_MAX + 1.0e-9\n-coordination = np.sum(g[inside]) * dr\n+coordination = 4.0 * np.pi * DENSITY * np.sum(g[inside] * r[inside] ** 2) * dr\n \n print(json.dumps({\"metric\": \"coordination_number\", \"value\": coordination, \"units\": \"dimensionless\",\n                   \"bins\": int(inside.sum())}))\n"
+}

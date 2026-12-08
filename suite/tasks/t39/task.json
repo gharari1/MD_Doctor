@@ -1,0 +1,12 @@
+{
+  "id": "t39",
+  "statement": "Simulate a random face-centred cubic solid solution of 75 at.% copper and 25 at.% nickel with the embedded-atom potential in the file CuNi.eam.alloy, 500 atoms (375 Cu and 125 Ni on 5 x 5 x 5 conventional cells), at 300 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged potential energy per atom in eV over the production run.",
+  "metric": {
+    "name": "potential_energy_per_atom",
+    "units": "eV"
+  },
+  "elements": [
+    "Cu",
+    "Ni"
+  ]
+}

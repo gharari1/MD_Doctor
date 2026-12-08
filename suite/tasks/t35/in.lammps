@@ -1,0 +1,32 @@
+# fcc silver at 500 K and zero pressure: potential energy per atom
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms (5 x 5 x 5 cells)
+lattice         fcc 4.09
+region          box block 0 5 0 5 0 5
+create_box      1 box
+create_atoms    1 box
+mass            1 107.87
+
+pair_style      eam
+pair_coeff      1 1 Ag_u3.eam
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 1000.0 229613 mom yes rot yes dist gaussian
+timestep        0.002
+fix             1 all npt temp 500.0 500.0 0.2 iso 0.0 0.0 2.0
+
+thermo          100
+thermo_modify   norm yes
+thermo_style    custom step temp pe press lx
+
+# equilibration
+run             10000
+
+# production: thermodynamic output every 100 steps
+run             20000

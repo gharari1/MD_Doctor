@@ -1,0 +1,43 @@
+units real
+atom_style atomic
+dimension 3
+boundary p p p
+newton on
+
+log ./log.lammps
+
+variable n equal 864
+variable rho equal 1.35
+variable m equal 39.948
+variable na equal 6.02214076e23
+
+variable a equal (4.0*${m}/(${rho}*${na}) * 1e24)^(1.0/3.0)
+variable L equal 6.0*${a}
+
+region box block 0 ${L} 0 ${L} 0 ${L} units box
+create_box 1 box
+
+lattice fcc ${a}
+create_atoms 1 box
+
+pair_style lj/cut 10.0 tail yes
+pair_coeff 1 1 0.238 3.405
+mass 1 39.948
+
+velocity all create 95.0 12345 dist gaussian
+
+fix 1 all nvt temp 95.0 95.0 100.0
+timestep 0.002
+
+run 20000
+
+unfix 1
+
+compute msd all msd atom
+compute diff all diffusion com msd
+
+fix 2 all print 5000 \"${step} ${c_diff[1]*10}\" file diffusion.dat screen no
+
+run 500000
+
+unfix 2

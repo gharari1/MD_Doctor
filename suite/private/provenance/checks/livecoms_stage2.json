@@ -1,0 +1,37 @@
+{
+  "checked_on": "2026-11-27",
+  "sources": [
+    {
+      "id": "braun2019",
+      "citation": "Braun, Gilmer, Mayes, Mobley, Monroe, Prasad, Zuckerman. Best Practices for Foundations in Molecular Simulations [Article v1.0]. Living Journal of Computational Molecular Science 1(1):5957 (2019).",
+      "doi": "10.33011/livecoms.1.1.5957",
+      "url_opened": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6884151/",
+      "claims": [
+        {
+          "id": "B8",
+          "claim": "The ensemble of a simulation should be chosen to match the conditions being modelled (e.g. constant pressure for a system at a given pressure); the choice of ensemble matters for what the result means.",
+          "verdict": "partly",
+          "where": "4.5.1 Motivation (Barostats); 4.4.1 Thermostats",
+          "quote": "Such conditions correspond to what is called the isothermal-isobaric ensemble",
+          "note": "The paper motivates NPT and canonical sampling by saying lab measurements are at roughly constant temperature and pressure, and that a non-atmospheric pressure needs a device (piston etc.) to control it. It does not state as a general rule that the ensemble should be chosen to match the modelled conditions."
+        },
+        {
+          "id": "B9",
+          "claim": "A constant-volume (NVT/NVE) run should be at the correct volume/density, typically obtained by first equilibrating at constant pressure (NPT); an arbitrary or unrelaxed volume gives the wrong pressure or state.",
+          "verdict": "partly",
+          "where": "4.3.4 Equilibration (also Figure 5 caption)",
+          "quote": "equilibration should be done in the NPT ensemble",
+          "note": "For NVT at a particular density the paper says to equilibrate in NPT, then optionally rescale the box to the desired average volume (more equilibration may then be needed). The Figure 5 text says the volume may instead be selected a priori. It does not say that an unrelaxed volume gives the wrong pressure."
+        },
+        {
+          "id": "B10",
+          "claim": "What goes wrong if the box volume/density is not equilibrated before production.",
+          "verdict": "partly",
+          "where": "4.3.5 Production",
+          "quote": "production data should never be collected immediately after a change in conditions",
+          "note": "The paper says production must be preceded by equilibration suited to the target ensemble, and should not be collected right after a change such as rescaling the box. It defines NPT volume equilibration as box dimensions fluctuating around constant values with minimal drift. It names no specific consequence (such as a wrong pressure) of skipping volume equilibration."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "task_id": "t30",
+  "metric": "potential_energy_per_atom",
+  "units": "eV",
+  "reference": -3.70553128125,
+  "seed_std": 0.0003032287348273932,
+  "tolerance": 0.001516143674136966,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 0.00025851999786,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "120763",
+    "120786"
+  ],
+  "seeds": [
+    120763,
+    392118,
+    301064,
+    937951,
+    410334,
+    782656,
+    627663,
+    640596,
+    404640,
+    645879,
+    575261,
+    445121,
+    918430,
+    649154,
+    266573,
+    514196
+  ],
+  "twin_values": [
+    -3.7054294999999997,
+    -3.705649,
+    -3.7055689999999997,
+    -3.7050395000000003,
+    -3.70574,
+    -3.70554,
+    -3.7058644999999997,
+    -3.705711,
+    -3.7055615000000004,
+    -3.7061750000000004,
+    -3.70505,
+    -3.705655,
+    -3.7050989999999997,
+    -3.7052750000000003,
+    -3.7056294999999997,
+    -3.705513
+  ],
+  "held_out_seeds": [
+    937217,
+    223743,
+    760601
+  ],
+  "held_out_twin_values": [
+    -3.7046514999999998,
+    -3.7055079999999996,
+    -3.70493
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.5802756460405362,
+    0.01535556979026855,
+    0.3965859306454415
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    120763,
+    937217,
+    223743,
+    760601
+  ],
+  "given_values": [
+    -3.7054294999999997,
+    -3.7046514999999998,
+    -3.7055079999999996,
+    -3.70493
+  ],
+  "given_deviations_in_tolerances": [
+    0.06713166551190579,
+    0.5802756460405362,
+    0.01535556979026855,
+    0.3965859306454415
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": -3.7059365,
+      "deviation_in_tolerances": 0.26726936035977267,
+      "seconds": 4.45,
+      "what": "velocities created at the target temperature, damping 0.1 and 1.0 ps, longer runs, another arrangement and seed"
+    },
+    {
+      "name": "alt2",
+      "value": -3.7052387500000004,
+      "deviation_in_tolerances": 0.19294428027477234,
+      "seconds": 8.86,
+      "what": "another random arrangement of the nickel atoms and another velocity seed, timestep 1 fs with longer runs"
+    }
+  ],
+  "seconds": {
+    "twin_max": 8.86,
+    "given_max": 3.27
+  },
+  "given_warnings": []
+}

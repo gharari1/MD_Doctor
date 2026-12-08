@@ -1,0 +1,22 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (-10 -10 -10) to (10 10 10)
+  1 by 2 by 2 MPI processor grid
+Lattice spacing in x,y,z = 3.405 3.405 3.405
+Created 665 atoms
+  using lattice units in orthogonal box = (-10 -10 -10) to (10 10 10)
+  create_atoms CPU = 0.000 seconds
+ERROR: Expected integer parameter instead of 'yes' in input script or data file (src/neighbor.cpp:2718)
+Last input line: neigh_modify delay 5 every 2 one yes
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-84745@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

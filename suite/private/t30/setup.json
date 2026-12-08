@@ -1,0 +1,47 @@
+{
+  "key": "C_CUNI",
+  "base": "cuni_fcc_npt_300K",
+  "property": "potential_energy_per_atom",
+  "system": "eam_alloy",
+  "seed_tokens": [
+    "120763",
+    "120786"
+  ],
+  "twin_seeds": [
+    120763,
+    392118,
+    301064,
+    937951,
+    410334,
+    782656,
+    627663,
+    640596,
+    404640,
+    645879,
+    575261,
+    445121,
+    918430,
+    649154,
+    266573,
+    514196
+  ],
+  "held_out_seeds": [
+    937217,
+    223743,
+    760601
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "velocities created at the target temperature, damping 0.1 and 1.0 ps, longer runs, another arrangement and seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "another random arrangement of the nickel atoms and another velocity seed, timestep 1 fs with longer runs"
+    }
+  ],
+  "tolerance_floor": "energy",
+  "temperature": 300.0
+}

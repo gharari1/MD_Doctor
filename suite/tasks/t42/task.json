@@ -1,0 +1,12 @@
+{
+  "id": "t42",
+  "statement": "Simulate a random face-centred cubic solid solution of aluminium with 12.5 at.% copper with the embedded-atom potential in the file AlCu.eam.alloy, 864 atoms (756 Al and 108 Cu on 6 x 6 x 6 conventional cells), at 300 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged mass density in g/cm^3 over the production run.",
+  "metric": {
+    "name": "density",
+    "units": "g/cm^3"
+  },
+  "elements": [
+    "Al",
+    "Cu"
+  ]
+}

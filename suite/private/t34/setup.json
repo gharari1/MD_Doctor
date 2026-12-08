@@ -1,0 +1,45 @@
+{
+  "key": "C_AR",
+  "base": "argon_liquid_npt_90K",
+  "property": "density",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "862431"
+  ],
+  "twin_seeds": [
+    862431,
+    186482,
+    268715,
+    554430,
+    610113,
+    804272,
+    951003,
+    608570,
+    861284,
+    825809,
+    779885,
+    958407,
+    143344,
+    102552,
+    304769,
+    410103
+  ],
+  "held_out_seeds": [
+    547433,
+    355326,
+    609453
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "melt at 250 K for twice as long before cooling, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "barostat damping 2000 fs and thermostat damping 200 fs, longer equilibration, another seed"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

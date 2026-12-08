@@ -1,0 +1,34 @@
+# fcc aluminium at 400 K and 5 GPa: lattice constant
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 864 atoms (6 x 6 x 6 cells)
+lattice         fcc 4.05
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 26.982
+
+pair_style      eam
+pair_coeff      1 1 Al_jnp.eam
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 400.0 318853 mom yes rot yes dist gaussian
+timestep        0.001
+fix             1 all npt temp 400.0 400.0 0.1 iso 50000.0 50000.0 1.0
+
+thermo          2000
+thermo_style    custom step temp press lx pe
+
+# equilibration
+run             30000
+
+# production: block averages of the cubic cell edge divided by the number of cells
+reset_timestep  0
+variable        a equal lx/6
+fix             avg all ave/time 5 200 1000 v_a file lattice.dat
+run             40000

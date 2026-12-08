@@ -1,0 +1,9 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (-10 -10 -10) to (10 10 10)
+  1 by 2 by 2 MPI processor grid
+Created 864 atoms
+  using lattice units in orthogonal box = (-10 -10 -10) to (10 10 10)
+  create_atoms CPU = 0.000 seconds
+ERROR: Unknown fix npt keyword: press (src/fix_nh.cpp:364)
+Last input line: fix npt all npt temp 0.90 0.90 0.1 press 0.50 0.50 1.0

@@ -1,0 +1,22 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (-10.215 -10.215 -10.215) to (10.215 10.215 10.215)
+  1 by 2 by 2 MPI processor grid
+Lattice spacing in x,y,z = 3.405 3.405 3.405
+Created 864 atoms
+  using lattice units in orthogonal box = (-10.215 -10.215 -10.215) to (10.215 10.215 10.215)
+  create_atoms CPU = 0.000 seconds
+ERROR: Unknown command: tail yes (src/input.cpp:315)
+Last input line: tail yes
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-84844@1,3]
+   Exit code:    1
+--------------------------------------------------------------------------
+

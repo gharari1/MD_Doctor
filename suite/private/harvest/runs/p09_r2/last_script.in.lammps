@@ -1,0 +1,82 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Create an FCC copper box with 500 atoms
+# Lattice constant for Cu is approx 3.61 Angstroms
+# We need to calculate the box size to fit exactly 500 atoms in an FCC lattice
+# FCC has 4 atoms per unit cell. 
+# Volume of simulation box = N_atoms / density * mass_density_factor? 
+# Easier: Create a lattice, then scale the box to adjust density if needed, or just create a box with sufficient atoms and delete excess.
+# Let's create a lattice with a specific number of unit cells and then delete atoms if we have too many, or just create a box that is roughly correct.
+# Number of atoms in FCC = 4 * Nx * Ny * Nz
+# We want N ~ 500. 
+# If Nx=5, Ny=5, Nz=5 -> 500 atoms exactly. Perfect.
+# Lattice spacing for FCC is 'a' (lattice constant). 
+# But wait, the lattice command defines the lattice vectors. 
+# For FCC, 'lattice fcc a' creates a lattice with lattice constant 'a'.
+# The box size will be Nx*a, Ny*a, Nz*a.
+# However, we need to let the NPT ensemble find the correct lattice constant at 0 pressure.
+# So we start with an approximate lattice constant (e.g., 3.61 A) and let the box fluctuate.
+
+lattice fcc 3.61
+region box block 0 5 0 5 0 5
+create_box 1 box
+create_atoms 1 box
+
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+# Define temperature and pressure ranges for NPT
+fix 1 all npt temp 300.0 300.0 0.1 z 0.0 0.0 1.0
+
+# Use a suitable timestep
+timestep 0.002
+
+# Minimize energy initially to remove overlaps from random placement if any (create_atoms places on lattice sites, so no overlap, but good practice)
+minimize 1.0e-6 1.0e-8 100 1000
+
+# Equilibrate
+thermo 100
+thermo_style custom step temp press lx ly lz
+thermo_log ./log.lammps
+
+# Run equilibration
+run 5000
+
+# Compute initial lattice constant based on current box dimensions
+# For FCC, the lattice constant 'a' is related to the box dimensions if the box is aligned with the lattice.
+# Since we created an FCC lattice with 'lattice fcc 3.61', the atoms are aligned such that lx, ly, lz correspond to lattice vectors.
+# Specifically, for a standard FCC lattice definition in LAMMPS:
+# The box vector X length is Nx * lattice_constant.
+# So, initial_lattice = lx / 5 (since we used 5x5x5 unit cells).
+# However, after NPT, lx changes. We need to report the time-averaged lattice constant.
+# Lattice constant a = lx / Nx (assuming Nx is the number of lattice repeats in X).
+# We used 5x5x5, so a_avg = lx_avg / 5.
+
+# Let's output the box dimensions and compute the lattice constant.
+# We will run production and sample lx.
+run 50000
+
+# After the run, we can calculate the average. But LAMMPS doesn't easily output an average over the whole run in thermo.
+# We can use compute/ave/time or similar, or just print the last value? No, task says "time-averaged".
+# Let's use fix ave/time to compute the average lx over the production run.
+
+# Reset counters for production
+fix 2 all ave/time 100 5000 5000 v_lx mode vector file lx_avg.dat ave running
+fix 3 all ave/time 100 5000 5000 v_ly mode vector file ly_avg.dat ave running
+fix 4 all ave/time 100 5000 5000 v_lz mode vector file lz_avg.dat ave running
+
+# Create vectors for lx, ly, lz from box dimensions
+variable lx equal lx
+variable ly equal ly
+variable lz equal lz
+
+fix 2 all ave/time 100 5000 5000 v_lx mode vector file lx_avg.dat ave running
+fix 3 all ave/time 100 5000 5000 v_ly mode vector file ly_avg.dat ave running
+fix 4 all ave/time 100 5000 5000 v_lz mode vector file lz_avg.dat ave running
+
+run 10000
+
+# Print the results
+print "Average Lattice Constant (Angstrom): ${ave_lx}/5" 

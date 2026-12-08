@@ -1,0 +1,29 @@
+log ./log.lammps
+units real
+atom_style atomic
+boundary p p p
+region box block -30 30 -30 30 -30 30
+create_box 1 box
+mass 1 39.948
+pair_style lj/cut 10.0
+pair_coeff 1 1 0.238 3.405 10.0
+pair_modify tail yes
+neighbor 2.0 bin
+neigh_modify delay 0 check yes
+timestep 2.0
+create_atoms random 864 12345 box
+velocity all create 85.0 12345 mom yes rot no
+compute mymass all reduce sum m
+variable vol equal volume
+variable density equal c_mymass / (v_vol * 6.02214076e23 * 1.0e-24)
+fix 1 all npt temp 85 85 0.1 iso 1.01325 1.01325 1.0 tchain 3 pchain 5
+thermo 1000
+thermo_style custom v_density
+run 20000
+unfix 1
+fix 1 all npt temp 85 85 0.1 iso 1.01325 1.01325 1.0 tchain 3 pchain 5
+fix 2 all ave/time 100 1000 20000 v_density mode scalar file density_ave.dat
+thermo 1000
+thermo_style custom v_density
+run 20000
+print "Time-averaged mass density is reported in density_ave.dat"

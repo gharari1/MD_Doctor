@@ -1,0 +1,11 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (0 0 0) to (9.4103 9.4103 9.4103)
+  2 by 1 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (9.4103 9.4103 9.4103)
+  create_atoms CPU = 0.000 seconds
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/verlet.cpp:60)
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+ERROR: Neighbor delay must be 0 or multiple of every setting (src/neighbor.cpp:326)

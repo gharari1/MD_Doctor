@@ -1,0 +1,102 @@
+units metal
+boundary p p p
+atom_style atomic
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+mass 1 63.546
+
+# Create box and atoms
+region box block 0 50 0 50 0 50
+create_box 1 box
+create_atoms 1 box random 12345
+
+# Set timestep and initial velocities
+timestep 0.001
+velocity all create 1600.0 874345 mom yes rot yes dist gaussian
+
+# Equilibration: NPT at 1600K, 0 pressure
+fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0
+thermo 100
+thermo_style custom step temp press density
+thermo_modify lost compress yes
+run 10000
+unfix 1
+
+# Production run: Compute RDF
+compute rdf all rdf 200 0.02 10.0
+fix 2 all ave/time 1 1000 1000 c_rdf[*] file rdf_avg.txt mode vector
+thermo 1000
+thermo_style custom step temp press
+run 20000
+
+# Analyze RDF to find first peak location
+# The file rdf_avg.txt will have columns: time c_rdf[1] c_rdf[2] ... c_rdf[nbin]
+# We need to find the r value corresponding to the maximum g(r).
+# Since we can't easily do post-processing in LAMMPS directly with variables without external tools,
+# we will dump the rdf data and use a simple python or awk script logic if possible,
+# but standard LAMMPS 'compute rdf' output is not directly indexed by r for peak finding in a variable.
+# However, LAMMPS can output the rdf to a file. We can then analyze it.
+# But the prompt asks to report the position in the script output.
+# Let's use a simple approach: dump rdf data, and assume we can parse it.
+# Actually, LAMMPS does not have a built-in 'find peak' command for a compute.
+# We will write the rdf to a file and then use a 'print' command with a variable if we can compute it,
+# OR we rely on the user to analyze the file. But the task says "report the position".
+# Let's look at the error history. The previous attempt failed because of pair_coeff order.
+# This attempt fixes the order. To find the peak, we can output the rdf file.
+# Since we cannot do complex post-processing inside LAMMPS easily without external scripts,
+# we will output the rdf file and use a separate step or assume the log file will be parsed later.
+# However, to be self-contained as requested by the "report" nature, let's try to output the rdf
+# and then use a small python script in the run command? No, that's not standard.
+# Let's just output the rdf file properly. The 'report' part might be satisfied by the log file
+# containing the rdf file name, or we can use a trick.
+# Actually, we can use 'compute property/atom' etc but not for rdf peak.
+# Let's stick to generating the correct simulation and rdf file. The 'report' is likely for the
+# next step in the workflow or manual inspection. But the prompt implies the script should print it.
+# We can write a small python script to analyze rdf_avg.txt and print the result.
+# But LAMMPS input scripts cannot run arbitrary python scripts easily without 'shell'.
+# Let's use 'shell python -c ...'
+
+shell python -c "
+import numpy as np
+lines = open('rdf_avg.txt').readlines()
+data = []
+for line in lines:
+    parts = line.split()
+    if len(parts) >= 3:
+        data.append([float(x) for x in parts[1:]])
+data = np.array(data)
+# Average over the first column (time) is already done by ave/time? No, ave/time averages
+# the values for each step. The file has one row per output interval.
+# So each row is a time step, columns are r bins.
+# We need to average the rdf values across all steps? No, ave/time already averages
+# the specified compute output over the time window. Wait, mode vector averages the vector.
+# So the file rdf_avg.txt contains the averaged rdf.
+# Each row is a time step? No, 'ave/time' writes the averaged value to the file.
+# Actually, 'ave/time' with file option writes the average to the file.
+# If we use 'file rdf_avg.txt', it writes the averaged values.
+# But wait, the standard behavior of 'fix ave/time' with 'file' is to append the
+# averaged values to the file at each output interval.
+# So the file will have multiple rows. We should average these rows to get the final RDF.
+if len(data) > 0:
+    rdf_mean = np.mean(data, axis=0)
+    max_idx = np.argmax(rdf_mean)
+    # r bins are 0.02, 0.04, ... up to 10.0
+    # bin center i is (i+1)*0.5*delta_r ? No.
+    # compute rdf all rdf 200 0.02 10.0
+    # rmin = 0.02, rmax = 10.0, nbins = 200
+    # dr = (10.0 - 0.02)/200 ? No.
+    # Usually r_min is the start. r_i = r_min + (i+1)*dr
+    # dr = (rmax - rmin) / nbins = (10.0 - 0.02) / 200 = 0.0499
+    # r_0 = 0.02 + 0.5*0.0499 = 0.04495? Or is it the bin center?
+    # LAMMPS compute rdf: r bins are centered at r_min + (i+0.5)*dr ?
+    # Let's check docs: r_min r_max nbins. dr = (r_max - r_min)/nbins.
+    # Bin i goes from r_min + i*dr to r_min + (i+1)*dr. Center is r_min + (i+0.5)*dr.
+    r_min = 0.02
+    r_max = 10.0
+    nbins = 200
+    dr = (r_max - r_min) / nbins
+    r_peak = r_min + (max_idx + 0.5) * dr
+    print(f'First peak location: {r_peak:.4f}')
+"
+
+log ./log.lammps

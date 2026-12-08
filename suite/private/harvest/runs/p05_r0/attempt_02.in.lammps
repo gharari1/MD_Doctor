@@ -1,0 +1,32 @@
+units lj
+atom_style atomic
+boundary p p p
+atom_modify map array
+log ./log.lammps
+
+lattice fcc 1.5
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 1 box
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+
+mass 1 1.0
+
+timestep 0.005
+thermo 100
+thermo_style custom step temp press lx ly lz
+velocity all create 0.5 492867 dist gaussian
+
+fix 1 all npt temp 0.5 0.5 0.1 iso 0.0 0.0 1.0
+
+run 20000
+
+unfix 1
+variable la equal lx/5.0
+fix 2 all ave/time 100 2000 20000 lattice_avg.dat variable v_la average yes
+run 20000
+
+variable la_avg equal f_2[2]
+print "Time-averaged lattice constant (sigma): ${la_avg}"

@@ -1,0 +1,45 @@
+{
+  "key": "C_CU",
+  "base": "cu_fcc_npt_300K",
+  "property": "lattice_constant",
+  "system": "eam_metal",
+  "seed_tokens": [
+    "391331"
+  ],
+  "twin_seeds": [
+    391331,
+    530743,
+    614328,
+    755138,
+    913337,
+    946104,
+    919242,
+    188636,
+    281632,
+    748190,
+    755475,
+    514359,
+    639076,
+    570739,
+    697643,
+    630148
+  ],
+  "held_out_seeds": [
+    616901,
+    879303,
+    445150
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "velocities created at the target temperature, shorter damping times, timestep 1 fs, longer runs, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "Nose-Hoover barostat (fix nph) with a Langevin thermostat instead of fix npt, longer runs, other seeds"
+    }
+  ],
+  "tolerance_floor": "crystal"
+}

@@ -1,0 +1,36 @@
+# Lennard-Jones fluid: self-diffusion coefficient from the mean squared displacement
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms at reduced density 0.60
+lattice         fcc 0.60
+region          box block 0 5 0 5 0 5
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 1.50 70117 mom yes rot yes dist gaussian
+timestep        0.004
+fix             1 all nvt temp 1.50 1.50 0.4
+thermo          10000
+
+# equilibration
+run             10000
+
+unfix           1
+fix             1 all nve
+
+# production: mean squared displacement every 2 steps
+reset_timestep  0
+compute         msd all msd com yes
+variable        t equal step*dt
+fix             out all ave/time 2 1 2 v_t c_msd[4] file msd.dat
+run             150000

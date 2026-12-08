@@ -1,0 +1,28 @@
+{
+  "task_id": "t10",
+  "control": false,
+  "family": "initialization",
+  "accepted_families": [
+    "initialization",
+    "equilibration"
+  ],
+  "tier": "outputs",
+  "cheapest_evidence": "output files",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "N3",
+  "description": "The atoms start on an fcc lattice and the script goes straight to 1450 K, somewhat above the melting point of this potential. A perfect periodic crystal has no surface or defect to melt from and stays a superheated solid for the whole run: the mean squared displacement saturates at a few tenths of a square Angstrom and the 'liquid' diffusion coefficient is zero. Temperature and pressure in the log are on target.",
+  "fixing_edit": "in.lammps: melt first (NVT at 3000 K, then cool to 1450 K) before the equilibration.",
+  "provenance": [
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F8"
+      ],
+      "note": "Thread matsci.org/t/43083: a crystal stays solid well above its melting temperature in MD; the periodic crystal is metastable."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -23,9 +23,19 @@\n thermo          5000\n thermo_style    custom step temp press density pe\n \n+# melt at 3000 K and fixed volume\n+fix             1 all nvt temp 3000.0 3000.0 0.2\n+run             5000\n+unfix           1\n+\n+# cool to 1450.0 K at zero pressure\n+fix             1 all npt temp 3000.0 1450.0 0.2 iso 0.0 0.0 2.0\n+run             5000\n+unfix           1\n+\n # equilibrate at 1450.0 K and zero pressure\n fix             1 all npt temp 1450.0 1450.0 0.2 iso 0.0 0.0 2.0\n-run             20000\n+run             10000\n \n # production: mean squared displacement every 20 steps\n reset_timestep  0\n"
+}

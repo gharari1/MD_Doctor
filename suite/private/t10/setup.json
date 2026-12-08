@@ -1,0 +1,45 @@
+{
+  "key": "N3",
+  "base": "cu_liquid_npt_1450K",
+  "property": "self_diffusion_coefficient",
+  "system": "eam_metal",
+  "seed_tokens": [
+    "283007"
+  ],
+  "twin_seeds": [
+    283007,
+    186770,
+    100367,
+    380730,
+    704000,
+    137430,
+    565650,
+    107450,
+    381978,
+    776155,
+    646676,
+    746595,
+    917619,
+    451980,
+    334460,
+    210781
+  ],
+  "held_out_seeds": [
+    841435,
+    937514,
+    442378
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "melt at 2500 K, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "twice the equilibration at 1450 K, thermostat damping 0.5 ps in the production, another seed"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

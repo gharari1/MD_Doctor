@@ -1,0 +1,267 @@
+{
+ "checked_on": "2026-11-26",
+ "items": [
+  {
+   "id": "F1",
+   "mistake": "Temperature drops to about T/2 after velocity create on a perfect lattice (equipartition)",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/16582",
+     "title": "Ion-implantation in bulk silicon substrates simulation",
+     "date": "2012-09-16",
+     "opened": true,
+     "who_explains": "Daniel Schwen",
+     "quote": "half of your initial inetic energy goes into potential energy",
+     "summary": "A user created velocities at 300 K on a bulk silicon crystal and saw the temperature fall to about 150 K. A reply explained it as equipartition and told the user to run longer."
+    },
+    {
+     "url": "https://matsci.org/t/23045",
+     "title": "Question about equilibration",
+     "date": "2015-03-20",
+     "opened": true,
+     "who_explains": "Pablo Alcain",
+     "quote": "your initial layout has less potential energy than the equilibrium",
+     "summary": "A user ran npt on crystalline silicon after velocity create at 300 K and saw about 150 K before recovery. A reply said the perfect lattice trades kinetic for potential energy and the equilibration must not be counted in results."
+    },
+    {
+     "url": "https://matsci.org/t/8945",
+     "title": "[lammps-users] EAM and NVT thermostat. Wrong temperature?",
+     "date": "2009-11-12",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer",
+     "quote": "about half of your initial kinetic energy will be converted",
+     "summary": "A user thermostatted a platinum crystal at 298 K and did not get the target temperature. Axel explained the half-to-potential-energy effect, and the user also found Tdamp was wrong for metal units."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F2",
+   "mistake": "Tdamp/Pdamp unit confusion in fix nvt/npt (time units; metal = ps)",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/16582",
+     "title": "Ion-implantation in bulk silicon substrates simulation",
+     "date": "2012-09-16",
+     "opened": true,
+     "who_explains": "Ray Shan",
+     "quote": "tdamp of 100 is way too big",
+     "summary": "A user used fix nvt with Tdamp 100 in metal units. Ray Shan pointed out that with the 0.001 ps default timestep this damping time is far too long to equilibrate."
+    },
+    {
+     "url": "https://matsci.org/t/11811",
+     "title": "[lammps-users] confused about temperature output in nvt",
+     "date": "2011-01-05",
+     "opened": true,
+     "who_explains": "Steve Plimpton",
+     "quote": "150 = 150,000 timesteps in metal units",
+     "summary": "A user ramped 300 to 1400 K in 100 steps with Tdamp 150 in metal units and got odd temperatures. Steve explained the damping constant spans 150,000 timesteps so the thermostat cannot work."
+    },
+    {
+     "url": "https://matsci.org/t/8945",
+     "title": "[lammps-users] EAM and NVT thermostat. Wrong temperature?",
+     "date": "2009-11-12",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer (user Pim Schravendijk realised the unit issue)",
+     "quote": "Tdamp should therefore be about a factor 1000 smaller",
+     "summary": "The user's platinum nvt run missed its target temperature. Besides the equipartition drop, the user realised Tdamp was off by a factor of about 1000 for metal units."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F3",
+   "mistake": "Two time-integration fixes on the same atoms (nve with nvt/npt/nph)",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/13011",
+     "title": "Getting the warning message \"One or more atoms are time integrated more than once\".",
+     "date": "2011-07-18",
+     "opened": true,
+     "who_explains": "Ahmed E. Ismail",
+     "quote": "using both the nve and npt fixes on all atoms",
+     "summary": "A user got the time-integrated-more-than-once warning. The reply said fix nve and fix npt were both applied to all atoms and only npt should be kept."
+    },
+    {
+     "url": "https://matsci.org/t/8689",
+     "title": "[lammps-users] Why did my liquid water become solid",
+     "date": "2009-09-11",
+     "opened": true,
+     "who_explains": "Steve Plimpton",
+     "quote": "You should not use it with fix nve.",
+     "summary": "A user combined fix nph, fix langevin and fix nve on the same group and got the warning. Steve said nph is itself an integrator, so the atoms are integrated twice."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F4",
+   "mistake": "fix langevin or temp/berendsen used without fix nve so atoms do not move",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/23519",
+     "title": "Temperature control",
+     "date": "2015-05-25",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer (thread only shows the nve companion in the user's script)",
+     "quote": "needed by fix langevin (see lammps documentation)",
+     "summary": "The user's script pairs fix langevin with fix nve and comments that nve is required. No thread was found where the omission was the reported symptom, so this is only indirect evidence."
+    },
+    {
+     "url": "https://matsci.org/t/10919",
+     "title": "[lammps-users] questions about fix temp/berendsen combined with fix nve",
+     "date": "2010-09-04",
+     "opened": true,
+     "who_explains": "Steve Plimpton",
+     "quote": "fix 1 all nve fix 2 all temp/berendsen 300 300 100",
+     "summary": "The user was unsure how to get a thermostatted run with temp/berendsen. Steve and Axel said it must be combined with an integrator such as fix nve; the thread shows the correct pairing, not the omission."
+    }
+   ],
+   "verdict": "weak"
+  },
+  {
+   "id": "F5",
+   "mistake": "Thermo energies extensive (not per atom) in metal/real units; thermo_modify norm",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/10417",
+     "title": "[lammps-users] LJ units: pe/ke normalized to energy per atom?",
+     "date": "2010-06-16",
+     "opened": true,
+     "who_explains": "Vikas Varshney (user answer quoting the docs)",
+     "quote": "norm = no for unit style of real and metal",
+     "summary": "A user saw pe/ke normalized per atom in lj units but extensive with EAM. The reply cited the thermo_modify default: norm yes only for lj units, no for real and metal. It documents the unit-dependence, not a metal-units mistake."
+    }
+   ],
+   "verdict": "weak"
+  },
+  {
+   "id": "F6",
+   "mistake": "Diffusion coefficient from compute msd: factor 2d, units, fit range",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/9962",
+     "title": "[lammps-users] compute msd -A question about mean square dispalcement",
+     "date": "2010-04-26",
+     "opened": true,
+     "who_explains": "Steve Plimpton",
+     "quote": "D = MSD/2dt where t is time and d = dimensionality",
+     "summary": "A user did not know how to turn the msd slope into a diffusion coefficient. Steve gave the Einstein relation with the 2d factor."
+    }
+   ],
+   "verdict": "weak"
+  },
+  {
+   "id": "F7",
+   "mistake": "eam/alloy pair_coeff element order must match atom types",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/60375",
+     "title": "Order of element type for eam/alloy pair style",
+     "date": "2025-01-23",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer",
+     "quote": "This has nothing to do with the LAMMPS input syntax.",
+     "summary": "A user was confused whether element order in pair_coeff relates to the order in the setfl file. Axel clarified that the file ordering is a file-format matter and not the input syntax. It is documentation confusion, not a report of silently wrong results."
+    }
+   ],
+   "verdict": "weak"
+  },
+  {
+   "id": "F8",
+   "mistake": "Perfect periodic crystal does not melt at or above Tm (superheating)",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/43083",
+     "title": "Ar liquid viscosity example is not a liquid, but a solid",
+     "date": "2022-06-24",
+     "opened": true,
+     "who_explains": "Aidan Thompson",
+     "quote": "the starting solid phase remains metastable well above the true melting point",
+     "summary": "A user ran the Ar viscosity example from a crystal at the nominal melting temperature and found it stayed solid with zero diffusion. A developer said the crystal stays metastable and has to be heated well above Tm to melt."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F9",
+   "mistake": "thermo_modify lost ignore used to silence lost atoms in an unstable run",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/31691",
+     "title": "lost atoms ignore",
+     "date": "2019-02-20",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer",
+     "quote": "ignoring the fact, that you lose atoms, does not fix the problem",
+     "summary": "A user used thermo_modify lost warn (the ignore variant) and then saw pressure jump by 10000 times. Axel said lost atoms signal bad input and ignoring them hides the cause. The thread uses lost warn rather than lost ignore."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F10",
+   "mistake": "neigh_modify every/delay/check causing dangerous builds or wrong energies",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/44988",
+     "title": "About neigh_modify command and dangerous builds",
+     "date": "2022-10-19",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer",
+     "quote": "you are missing the contribution of interacting pairs of atoms",
+     "summary": "A user compared neigh_modify settings that gave 0 and 50000 dangerous builds with the same total energy. Axel explained that delayed rebuilds can miss pairs that moved inside the cutoff, so results differ."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F11",
+   "mistake": "Timestep unit confusion (real fs vs metal ps)",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/26542",
+     "title": "question about lammps",
+     "date": "2016-10-10",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer",
+     "quote": "the size of the timestep of 1 picosecond",
+     "summary": "A user ran metal units with timestep 1, i.e. 1 ps, and saw the temperature rise unexpectedly. Axel said that is far too large and 1 to 10 fs is a safe choice."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F12",
+   "mistake": "thermo_modify lost because thermo_style was given afterwards",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/37091",
+     "title": "[lammps-users] Temperature of aspheres",
+     "date": "2021-06-21",
+     "opened": true,
+     "who_explains": "Axel Kohlmeyer",
+     "quote": "the effect of your thermo_modify command is discarded by your thermo_style command",
+     "summary": "A user set thermo_modify temp and got the wrong temperature. Axel explained that a later thermo_style resets the temperature compute, so thermo_modify must come after it."
+    }
+   ],
+   "verdict": "found"
+  },
+  {
+   "id": "F13",
+   "mistake": "Averages or RDF taken before equilibration",
+   "threads": [
+    {
+     "url": "https://matsci.org/t/17594",
+     "title": "Reax/c and compute rdf command",
+     "date": "2013-02-14",
+     "opened": true,
+     "who_explains": "Ray Shan",
+     "quote": "The liquid carbon is not well equilibrated",
+     "summary": "A user saw g(r) not tending to 1 for liquid carbon. Ray first suggested insufficient equilibration, though the thread later suspected a code issue, so it is only weak evidence."
+    }
+   ],
+   "verdict": "weak"
+  }
+ ]
+}

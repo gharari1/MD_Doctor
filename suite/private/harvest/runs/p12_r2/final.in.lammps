@@ -1,0 +1,54 @@
+dimension 3
+boundary p p p
+atom_style atomic
+units metal
+
+# Create an FCC crystal lattice of Nickel
+# Target atom count: 500
+# FCC unit cell has 4 atoms.
+# We need nx * ny * nz * 4 = 500 -> nx * ny * nz = 125.
+# Let's use nx=5, ny=5, nz=5.
+# Standard lattice constant for Ni is approx 3.524 Angstroms.
+# In LAMMPS, 'lattice fcc <scale>' defines the lattice constant 'a' = 2 * scale.
+# So if we want a = 3.524, scale = 1.762.
+
+lattice fcc 1.762
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 0 box lattice
+
+pair_style eam
+pair_coeff 1 1 Ni_u3.eam
+mass 1 58.6934
+
+log ./log.lammps
+thermo 100
+thermo_style custom step temp press lx ly lz density
+
+# Equilibration
+velocity all create 600.0 542457 dist gaussian
+fix 1 all npt temp 600.0 600.0 100.0 iso 0.0 0.0 1000.0
+run 10000
+
+# Production run and averaging
+unfix 1
+# We want to average lx, ly, lz over the production run.
+# ave/time syntax: fix ID group-ID style N N start file
+# We want to output lx ly lz. lx is the box length in x. For a cubic box under zero pressure, lx=ly=lz=a.
+# We will average lx over the production run (50000 steps).
+# Nstart=100 means start after 100 steps? No, Nstart is the starting step for averaging.
+# We want to average from step 10001 to 60000.
+# Total steps = 50000. Sampling every 100 steps. Total samples = 50000/100 = 500.
+# So N=100 (sample every 100 steps), Nstart=10001 (start averaging at step 10001), file name.
+fix 2 all ave/time 100 10000 50001 lx ly lz mode vector file lattice_ave.txt
+
+thermo_style custom step temp press lx ly lz
+thermo 100
+run 50000
+
+# Output the result
+# The file lattice_ave.txt will contain the averages.
+# We can use post-processing to extract it, but since we are just returning the script,
+# we will print the last line of the file assuming it contains the average.
+print "Average Lattice Constant (from lx):"
+print "$(tail -n 1 lattice_ave.txt | awk '{print $1}')"

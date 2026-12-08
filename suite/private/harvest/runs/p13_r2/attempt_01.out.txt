@@ -1,0 +1,18 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (-10 -10 -10) to (10 10 10)
+  1 by 2 by 2 MPI processor grid
+ERROR: Expected integer parameter instead of 'random' in input script or data file (src/create_atoms.cpp:121)
+Last input line: create_atoms random 500 box
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-83846@1,1]
+   Exit code:    1
+--------------------------------------------------------------------------
+

@@ -1,0 +1,11 @@
+{
+  "id": "t11",
+  "statement": "Simulate face-centred cubic aluminium with the embedded-atom potential in the file Al_jnp.eam, 864 atoms (6 x 6 x 6 conventional cells), at 400 K and a pressure of 5 GPa in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged cubic lattice constant in Angstrom over the production run.",
+  "metric": {
+    "name": "lattice_constant",
+    "units": "Angstrom"
+  },
+  "elements": [
+    "Al"
+  ]
+}

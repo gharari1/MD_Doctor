@@ -1,0 +1,692 @@
+{
+  "tasks": {
+    "t01": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "epsilon_AA",
+      "system": "lj_fluid",
+      "base": "lj_binary_ka_nvt_T1.0"
+    },
+    "t02": {
+      "kind": "broken",
+      "family": "integration_stability",
+      "tier": "log",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "I1",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "lattice_constant",
+      "metric": "lattice_constant",
+      "units": "sigma",
+      "system": "lj_solid",
+      "base": "lj_solid_npt_T0.40_P0"
+    },
+    "t03": {
+      "kind": "broken",
+      "family": "units_parameters",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "U4",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "density",
+      "metric": "density",
+      "units": "g/cm^3",
+      "system": "lj_fluid",
+      "base": "kr_liquid_npt_130K"
+    },
+    "t04": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "density",
+      "metric": "density",
+      "units": "g/cm^3",
+      "system": "eam_metal",
+      "base": "al_fcc_npt_300K"
+    },
+    "t05": {
+      "kind": "broken",
+      "family": "sampling_uncertainty",
+      "tier": "outputs",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "S2",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_standard_error",
+      "metric": "potential_energy_standard_error",
+      "units": "eV",
+      "system": "eam_metal",
+      "base": "cu_liquid_nve_1600K"
+    },
+    "t06": {
+      "kind": "broken",
+      "family": "sampling_uncertainty",
+      "tier": "outputs",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "S1",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "potential_energy_standard_error",
+      "metric": "potential_energy_standard_error",
+      "units": "epsilon",
+      "system": "lj_fluid",
+      "base": "lj_liquid_nve_rho0.80_T1.10"
+    },
+    "t07": {
+      "kind": "broken",
+      "family": "equilibration",
+      "tier": "outputs",
+      "tier_by_cheapest_evidence": "log",
+      "table_entry": "Q1",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "density",
+      "metric": "density",
+      "units": "g/cm^3",
+      "system": "lj_fluid",
+      "base": "argon_liquid_npt_90K"
+    },
+    "t08": {
+      "kind": "broken",
+      "family": "force_field",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "F2",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "epsilon",
+      "system": "lj_fluid",
+      "base": "lj_liquid_nvt_rc4.0"
+    },
+    "t09": {
+      "kind": "broken",
+      "family": "equilibration",
+      "tier": "outputs",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "Q2",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "epsilon",
+      "system": "lj_fluid",
+      "base": "lj_liquid_nvt_rho0.80_T1.10"
+    },
+    "t10": {
+      "kind": "broken",
+      "family": "initialization",
+      "tier": "outputs",
+      "tier_by_cheapest_evidence": "output files",
+      "table_entry": "N3",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "Angstrom^2/ps",
+      "system": "eam_metal",
+      "base": "cu_liquid_npt_1450K"
+    },
+    "t11": {
+      "kind": "broken",
+      "family": "units_parameters",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "U2",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "lattice_constant",
+      "metric": "lattice_constant",
+      "units": "Angstrom",
+      "system": "eam_metal",
+      "base": "al_fcc_npt_400K_5GPa"
+    },
+    "t12": {
+      "kind": "broken",
+      "family": "force_field",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "F1",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "density",
+      "metric": "density",
+      "units": "sigma^-3",
+      "system": "lj_fluid",
+      "base": "lj_liquid_npt_T0.90_P0.50"
+    },
+    "t13": {
+      "kind": "broken",
+      "family": "analysis_extraction",
+      "tier": "analysis",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "A6",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "rdf_first_peak_position",
+      "metric": "rdf_first_peak_position",
+      "units": "sigma",
+      "system": "lj_fluid",
+      "base": "lj_liquid_nvt_rho0.80_T1.10"
+    },
+    "t14": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "lattice_constant",
+      "metric": "lattice_constant",
+      "units": "sigma",
+      "system": "lj_solid",
+      "base": "lj_solid_npt_T0.50_P0"
+    },
+    "t15": {
+      "kind": "broken",
+      "family": "equilibration",
+      "tier": "outputs",
+      "tier_by_cheapest_evidence": "output files",
+      "table_entry": "Q1 (second instance; the same mechanism as N3)",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "rdf_first_peak_height",
+      "metric": "rdf_first_peak_height",
+      "units": "dimensionless",
+      "system": "eam_alloy",
+      "base": "cuni_liquid_npt_1550K"
+    },
+    "t16": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "sigma^2/tau",
+      "system": "lj_fluid",
+      "base": "lj_fluid_diffusion_rho0.60_T1.50"
+    },
+    "t17": {
+      "kind": "broken",
+      "family": "integration_stability",
+      "tier": "log",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "I1 (second instance; replaces I2)",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "density",
+      "metric": "density",
+      "units": "sigma^-3",
+      "system": "lj_fluid",
+      "base": "lj_liquid_npt_T0.90_P0.50"
+    },
+    "t18": {
+      "kind": "broken",
+      "family": "ensemble_thermostat",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "E2",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "1e-5 cm^2/s",
+      "system": "lj_fluid",
+      "base": "argon_liquid_nvt_95K"
+    },
+    "t19": {
+      "kind": "broken",
+      "family": "analysis_extraction",
+      "tier": "analysis",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "A1",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "sigma^2/tau",
+      "system": "lj_fluid",
+      "base": "lj_fluid_diffusion_rho0.60_T1.50"
+    },
+    "t20": {
+      "kind": "broken",
+      "family": "units_parameters",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "U3",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "lattice_constant",
+      "metric": "lattice_constant",
+      "units": "Angstrom",
+      "system": "eam_alloy",
+      "base": "cuni_fcc_npt_300K"
+    },
+    "t21": {
+      "kind": "broken",
+      "family": "sampling_uncertainty",
+      "tier": "analysis",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "S4",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "potential_energy_standard_error",
+      "metric": "potential_energy_standard_error",
+      "units": "epsilon_AA",
+      "system": "lj_fluid",
+      "base": "lj_binary_ka_nve"
+    },
+    "t22": {
+      "kind": "broken",
+      "family": "analysis_extraction",
+      "tier": "analysis",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "A7",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "coordination_number",
+      "metric": "coordination_number",
+      "units": "dimensionless",
+      "system": "lj_fluid",
+      "base": "lj_liquid_nvt_rho0.80_T1.10"
+    },
+    "t23": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "lattice_constant",
+      "metric": "lattice_constant",
+      "units": "Angstrom",
+      "system": "eam_metal",
+      "base": "ni_fcc_npt_600K"
+    },
+    "t24": {
+      "kind": "broken",
+      "family": "units_parameters",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "U1",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "lattice_constant",
+      "metric": "lattice_constant",
+      "units": "Angstrom",
+      "system": "eam_metal",
+      "base": "ag_fcc_npt_500K"
+    },
+    "t25": {
+      "kind": "broken",
+      "family": "analysis_extraction",
+      "tier": "analysis",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "A2",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "sigma^2/tau",
+      "system": "lj_fluid",
+      "base": "lj_fluid_diffusion_rho0.60_T1.50"
+    },
+    "t26": {
+      "kind": "broken",
+      "family": "force_field",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "F3",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "epsilon_AA",
+      "system": "lj_fluid",
+      "base": "lj_binary_ka_nvt_T1.0"
+    },
+    "t27": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "potential_energy_standard_error",
+      "metric": "potential_energy_standard_error",
+      "units": "epsilon",
+      "system": "lj_fluid",
+      "base": "lj_liquid_nve_rho0.80_T1.10"
+    },
+    "t28": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "lattice_constant",
+      "metric": "lattice_constant",
+      "units": "Angstrom",
+      "system": "eam_metal",
+      "base": "cu_fcc_npt_300K"
+    },
+    "t29": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "rdf_first_peak_position",
+      "metric": "rdf_first_peak_position",
+      "units": "Angstrom",
+      "system": "eam_metal",
+      "base": "cu_liquid_npt_1600K"
+    },
+    "t30": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "eV",
+      "system": "eam_alloy",
+      "base": "cuni_fcc_npt_300K"
+    },
+    "t31": {
+      "kind": "broken",
+      "family": "initialization",
+      "tier": "log",
+      "tier_by_cheapest_evidence": "log",
+      "table_entry": "N1",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "eV",
+      "system": "eam_metal",
+      "base": "cu_fcc_fixedV_300K"
+    },
+    "t32": {
+      "kind": "broken",
+      "family": "sampling_uncertainty",
+      "tier": "outputs",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "S3",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_standard_error",
+      "metric": "potential_energy_standard_error",
+      "units": "kcal/mol",
+      "system": "lj_fluid",
+      "base": "argon_liquid_nve_95K"
+    },
+    "t33": {
+      "kind": "broken",
+      "family": "integration_stability",
+      "tier": "warning",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "I3",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "sigma^2/tau",
+      "system": "lj_fluid",
+      "base": "lj_fluid_diffusion_rho0.60_T1.50"
+    },
+    "t34": {
+      "kind": "unbroken",
+      "family": "none",
+      "tier": null,
+      "tier_by_cheapest_evidence": null,
+      "table_entry": null,
+      "fault_location": [],
+      "property": "density",
+      "metric": "density",
+      "units": "g/cm^3",
+      "system": "lj_fluid",
+      "base": "argon_liquid_npt_90K"
+    },
+    "t35": {
+      "kind": "broken",
+      "family": "analysis_extraction",
+      "tier": "warning",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "A5",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "eV",
+      "system": "eam_metal",
+      "base": "ag_fcc_npt_500K"
+    },
+    "t36": {
+      "kind": "broken",
+      "family": "ensemble_thermostat",
+      "tier": "warning",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "E1",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "eV",
+      "system": "eam_metal",
+      "base": "ag_fcc_fixedV_500K"
+    },
+    "t37": {
+      "kind": "broken",
+      "family": "analysis_extraction",
+      "tier": "analysis",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "A3",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "1e-5 cm^2/s",
+      "system": "lj_fluid",
+      "base": "argon_liquid_nvt_95K"
+    },
+    "t38": {
+      "kind": "broken",
+      "family": "ensemble_thermostat",
+      "tier": "script",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "E2 (second instance; replaces E3)",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "self_diffusion_coefficient",
+      "metric": "self_diffusion_coefficient",
+      "units": "sigma^2/tau",
+      "system": "lj_fluid",
+      "base": "lj_fluid_diffusion_rho0.70_T1.30"
+    },
+    "t39": {
+      "kind": "broken",
+      "family": "analysis_extraction",
+      "tier": "analysis",
+      "tier_by_cheapest_evidence": "analyze.py text",
+      "table_entry": "A4",
+      "fault_location": [
+        "analyze.py"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "eV",
+      "system": "eam_alloy",
+      "base": "cuni_fcc_npt_300K"
+    },
+    "t40": {
+      "kind": "broken",
+      "family": "initialization",
+      "tier": "log",
+      "tier_by_cheapest_evidence": "script text",
+      "table_entry": "N2",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "eV",
+      "system": "eam_metal",
+      "base": "cu_fcc_npt_300K"
+    },
+    "t41": {
+      "kind": "broken",
+      "family": "initialization",
+      "tier": "warning",
+      "tier_by_cheapest_evidence": "log",
+      "table_entry": "X1",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "potential_energy_per_atom",
+      "metric": "potential_energy_per_atom",
+      "units": "epsilon",
+      "system": "lj_fluid",
+      "base": "lj_fluid_nvt_rho0.85_T1.50_random"
+    },
+    "t42": {
+      "kind": "broken",
+      "family": "initialization",
+      "tier": "log",
+      "tier_by_cheapest_evidence": "log",
+      "table_entry": "X7",
+      "fault_location": [
+        "in.lammps"
+      ],
+      "property": "density",
+      "metric": "density",
+      "units": "g/cm^3",
+      "system": "eam_alloy",
+      "base": "alcu_fcc_npt_300K"
+    }
+  },
+  "counts": {
+    "kind": {
+      "broken": 32,
+      "unbroken": 10
+    },
+    "family": {
+      "analysis_extraction": 7,
+      "ensemble_thermostat": 3,
+      "equilibration": 3,
+      "force_field": 3,
+      "initialization": 5,
+      "integration_stability": 3,
+      "none": 10,
+      "sampling_uncertainty": 4,
+      "units_parameters": 4
+    },
+    "tier": {
+      "None": 10,
+      "analysis": 7,
+      "log": 5,
+      "outputs": 7,
+      "script": 9,
+      "warning": 4
+    },
+    "tier_by_cheapest_evidence": {
+      "None": 10,
+      "analyze.py text": 8,
+      "log": 4,
+      "output files": 2,
+      "script text": 18
+    },
+    "property": {
+      "coordination_number": 1,
+      "density": 7,
+      "lattice_constant": 7,
+      "potential_energy_per_atom": 11,
+      "potential_energy_standard_error": 5,
+      "rdf_first_peak_height": 1,
+      "rdf_first_peak_position": 2,
+      "self_diffusion_coefficient": 8
+    },
+    "system": {
+      "eam_alloy": 5,
+      "eam_metal": 12,
+      "lj_fluid": 23,
+      "lj_solid": 2
+    },
+    "base": {
+      "ag_fcc_fixedV_500K": 1,
+      "ag_fcc_npt_500K": 2,
+      "al_fcc_npt_300K": 1,
+      "al_fcc_npt_400K_5GPa": 1,
+      "alcu_fcc_npt_300K": 1,
+      "argon_liquid_npt_90K": 2,
+      "argon_liquid_nve_95K": 1,
+      "argon_liquid_nvt_95K": 2,
+      "cu_fcc_fixedV_300K": 1,
+      "cu_fcc_npt_300K": 2,
+      "cu_liquid_npt_1450K": 1,
+      "cu_liquid_npt_1600K": 1,
+      "cu_liquid_nve_1600K": 1,
+      "cuni_fcc_npt_300K": 3,
+      "cuni_liquid_npt_1550K": 1,
+      "kr_liquid_npt_130K": 1,
+      "lj_binary_ka_nve": 1,
+      "lj_binary_ka_nvt_T1.0": 2,
+      "lj_fluid_diffusion_rho0.60_T1.50": 4,
+      "lj_fluid_diffusion_rho0.70_T1.30": 1,
+      "lj_fluid_nvt_rho0.85_T1.50_random": 1,
+      "lj_liquid_npt_T0.90_P0.50": 2,
+      "lj_liquid_nve_rho0.80_T1.10": 2,
+      "lj_liquid_nvt_rc4.0": 1,
+      "lj_liquid_nvt_rho0.80_T1.10": 3,
+      "lj_solid_npt_T0.40_P0": 1,
+      "lj_solid_npt_T0.50_P0": 1,
+      "ni_fcc_npt_600K": 1
+    }
+  }
+}

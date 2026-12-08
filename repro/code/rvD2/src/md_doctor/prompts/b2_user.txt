@@ -1,0 +1,61 @@
+## Task
+
+{{statement}}
+
+Quantity to report: {{metric_name}} (units: {{metric_units}})
+
+After the last LAMMPS run, `python analyze.py` is run in the working directory and the value it prints is recorded as the result.
+
+## Input script (in.lammps)
+
+```
+{{script}}
+```
+
+## Analysis script (analyze.py)
+
+```python
+{{analysis_source}}
+```
+
+## LAMMPS log (log.lammps; long tables of numbers are shortened)
+
+```
+{{log}}
+```
+
+## Other files the run wrote
+
+```
+{{output_files}}
+```
+
+## What analyze.py printed
+
+```
+{{analysis}}
+```
+
+## Earlier review rounds
+
+{{earlier}}
+
+## Limits
+
+{{budget}}
+
+## LAMMPS command syntax (general reference)\n\n```\n{{syntax}}\n```\n\n## Your answer
+
+Check whether the simulation and the analysis do what the task asks, and whether the result can be trusted.
+
+Start your reply with these three lines:
+
+VERDICT: correct
+FAULT_FAMILY: none
+DIAGNOSIS: one or two sentences
+
+Write `VERDICT: wrong` if the result is not right. FAULT_FAMILY is then the kind of mistake, one of: units_parameters, force_field, integration_stability, ensemble_thermostat, initialization, equilibration, sampling_uncertainty, analysis_extraction. DIAGNOSIS says what is wrong and what you changed, or why the result is right.
+
+If the verdict is "wrong", follow the three lines with your edits. If the verdict is "correct", give no edits.
+
+{{file_rules}}

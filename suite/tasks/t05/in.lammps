@@ -1,0 +1,40 @@
+# Liquid copper at 1600 K and 7.54 g/cm^3: uncertainty of the mean potential energy
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms in a cubic box of edge 19.1275 Angstrom (7.54 g/cm^3)
+lattice         fcc 3.8255
+region          box block 0 5 0 5 0 5
+create_box      1 box
+create_atoms    1 box
+mass            1 63.55
+
+pair_style      eam
+pair_coeff      1 1 Cu_u3.eam
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 3000.0 742211 mom yes rot yes dist gaussian
+timestep        0.002
+thermo          20000
+
+# melt at 3000 K, cool to 1600 K and equilibrate, all at fixed volume
+fix             1 all nvt temp 3000.0 3000.0 0.2
+run             5000
+unfix           1
+fix             1 all nvt temp 3000.0 1600.0 0.2
+run             5000
+unfix           1
+fix             1 all nvt temp 1600.0 1600.0 0.2
+run             10000
+unfix           1
+
+# production at constant energy: 200000 steps
+fix             1 all nve
+reset_timestep  0
+variable        pe equal pe/atoms
+fix             out all ave/time 1 2 2 v_pe file pe_blocks.dat
+run             200000

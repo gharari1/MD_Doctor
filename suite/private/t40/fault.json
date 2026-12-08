@@ -1,0 +1,28 @@
+{
+  "task_id": "t40",
+  "control": false,
+  "family": "initialization",
+  "accepted_families": [
+    "initialization",
+    "ensemble_thermostat"
+  ],
+  "tier": "log",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "N2",
+  "description": "The script has no `velocity` command. The atoms start at rest on a perfect lattice, where every force is zero, and a Nose-Hoover thermostat can only rescale velocities that exist. The atoms stay on their lattice sites for the whole run: the potential energy reported is the 0 K value, about 0.04 eV per atom too low. The log's temperature column is zero at first and later rises as the thermostat amplifies rounding noise into a few collective motions, while the potential energy never moves. LAMMPS prints no warning.",
+  "fixing_edit": "in.lammps: add `velocity all create 600.0 <seed> mom yes rot yes dist gaussian` before the fix.",
+  "provenance": [
+    {
+      "source": "harvest",
+      "check_file": "provenance/checks/harvest_claims.json",
+      "claims": [
+        "H1"
+      ],
+      "note": "Seen in two of the three harvested runs that exited 0 (p10_r2, p11_r3), and as a choice in 16 of 54 harvested scripts."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -17,6 +17,7 @@\n neighbor        1.0 bin\n neigh_modify    every 1 delay 5 check yes\n \n+velocity        all create 600.0 844171 mom yes rot yes dist gaussian\n timestep        0.002\n fix             1 all npt temp 300.0 300.0 0.2 iso 0.0 0.0 2.0\n \n"
+}

@@ -1,0 +1,35 @@
+{
+  "task_id": "t11",
+  "control": false,
+  "family": "units_parameters",
+  "accepted_families": [
+    "units_parameters"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "U2",
+  "description": "The statement asks for 5 GPa. Under `metal` units LAMMPS reads pressures in bar, and the barostat target in the script is `5.0`: 5 bar, practically zero pressure, where 5 GPa is 50000 bar. The crystal is not compressed, and the lattice constant comes out near its zero-pressure value, about 0.07 Angstrom (1.8 %) too large. The log's pressure column fluctuates around a few bar, as asked of it.",
+  "fixing_edit": "in.lammps: `iso 5.0 5.0` -> `iso 50000.0 50000.0` (bar).",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L1.7"
+      ],
+      "note": "units page: under `metal` units pressure is in bars."
+    },
+    {
+      "source": "harvest",
+      "check_file": "provenance/checks/harvest_claims.json",
+      "claims": [
+        "H8"
+      ],
+      "note": "One harvested script (p19_r2): the prompt asks for 10 GPa and the script sets `iso 10.0 10.0`."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -19,7 +19,7 @@\n \n velocity        all create 800.0 318553 mom yes rot yes dist gaussian\n timestep        0.002\n-fix             1 all npt temp 400.0 400.0 0.2 iso 5.0 5.0 2.0\n+fix             1 all npt temp 400.0 400.0 0.2 iso 50000.0 50000.0 2.0\n \n thermo          2000\n thermo_style    custom step temp press lx pe\n"
+}

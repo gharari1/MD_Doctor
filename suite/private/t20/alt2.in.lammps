@@ -1,0 +1,36 @@
+# Cu-Ni solid solution (75:25) at 300 K and zero pressure: lattice constant
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+# 500 fcc sites; a random quarter of them become nickel (type 2), the rest stay copper (type 1)
+lattice         fcc 3.60
+region          box block 0 5 0 5 0 5
+create_box      2 box
+create_atoms    1 box
+set             type 1 type/ratio 2 0.25 484040
+mass            1 63.546
+mass            2 58.693
+
+pair_style      eam/alloy
+pair_coeff      * * CuNi.eam.alloy Cu Ni
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 600.0 484017 mom yes rot yes dist gaussian
+timestep        0.001
+fix             1 all npt temp 300.0 300.0 0.2 iso 0.0 0.0 2.0
+
+thermo          2000
+thermo_style    custom step temp press lx pe
+
+# equilibration
+run             40000
+
+# production: block averages of the cubic cell edge divided by the number of cells
+reset_timestep  0
+variable        a equal lx/5
+fix             avg all ave/time 5 200 1000 v_a file lattice.dat
+run             40000

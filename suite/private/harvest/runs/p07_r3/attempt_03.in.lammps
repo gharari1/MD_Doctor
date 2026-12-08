@@ -1,0 +1,46 @@
+units metal
+boundary p p p
+atom_style atomic
+
+# Create box with correct dimensions for 864 atoms in FCC lattice
+# Lattice constant a = 3.405 A
+# FCC has 4 atoms per unit cell
+# We need 864 atoms, so 216 unit cells
+# Box side length L = 6 * a = 6 * 3.405 = 20.43 A
+# Box goes from -L/2 to L/2
+
+variable L equal 20.43
+
+region box block -${L}/2 ${L}/2 -${L}/2 ${L}/2 -${L}/2 ${L}/2 units box
+create_box 1 box
+
+# Define lattice and create atoms
+lattice fcc 3.405
+create_atoms 1 box
+mass 1 39.948
+
+# Lennard-Jones Potential
+pair_style lj/cut 10.0
+tail yes
+pair_coeff 1 1 0.238 3.405 10.0
+
+# Neighbor list
+neigh_modify delay 5 every 2 one yes
+
+# Equilibration in NPT ensemble
+fix 1 all npt temp 85.0 85.0 1.0 iso press 1.0 1.0 1.0
+
+# Output settings
+log ./log.lammps
+thermo 100
+thermo_style custom step temp press density etotal pe
+
+# Run equilibration
+run 10000
+
+# Production run
+run 50000
+
+# Calculate density
+variable rho equal density
+print "Time-averaged density: ${rho} g/cm3"

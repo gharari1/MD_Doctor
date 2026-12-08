@@ -1,0 +1,24 @@
+log ./log.lammps
+units lj
+dimension 3
+boundary p p p
+atom_style atomic
+region box block 0 10.2607 0 10.2607 0 10.2607
+create_box 1 box
+mass 1 1.0
+create_atoms 1 random 864
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+neigh_modify delay 5 every 1
+velocity all create 1.10 492745 dist gaussian
+min_style sd
+minimize 1.0e-6 1.0e-8 100 10000
+timestep 0.005
+fix 1 all nvt temp 1.10 1.10 0.1
+thermo 100
+thermo_style custom step temp pe
+run 5000
+fix 2 all ave/time 10 100 10000 f_pe
+variable pe_per_atom equal f_2_1/864
+fix 3 all print 10 "Time-averaged PE per atom: ${pe_per_atom}" file results.dat screen yes
+run 50000

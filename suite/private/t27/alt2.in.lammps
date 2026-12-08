@@ -1,0 +1,34 @@
+# Lennard-Jones liquid: uncertainty of the mean potential energy
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+# 864 atoms at reduced density 0.80
+lattice         fcc 0.80
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 1.10 134031 mom yes rot yes dist gaussian
+timestep        0.005
+fix             1 all nvt temp 1.10 1.10 0.5
+thermo          20000
+
+# equilibration at T = 1.10 (melts the starting lattice)
+run             10000
+unfix           1
+
+# production at constant energy: 200000 steps, potential energy per atom every step
+fix             1 all nve
+reset_timestep  0
+variable        pe equal pe
+fix             out all ave/time 1 1 1 v_pe file pe_series.dat
+run             200000

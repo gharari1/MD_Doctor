@@ -1,0 +1,13 @@
+{
+  "id": "p02",
+  "repeat": 0,
+  "status": "exit0",
+  "run_returncode": 0,
+  "fix_attempts": 0,
+  "lammps_runs": 1,
+  "seconds": 59.5,
+  "model_requests": 1,
+  "input_tokens": 345,
+  "output_tokens": 10186,
+  "model_seconds": 44.4
+}

@@ -1,0 +1,36 @@
+units reduced
+atom_style charge
+boundary p p p
+newton on
+atom_modify mass map
+
+# Read data file if provided, otherwise create box
+# Since no data file is provided, we create the simulation box and atoms
+
+box create 20 20 20 0 0 0
+atom_create 864 random 1
+region box block -10 10 -10 10 -10 10
+atom_modify shape sphere 0.8
+
+# Define potential
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 tail yes
+
+# Set initial velocity
+velocity all create 0.90 12345 mom yes rot yes
+
+# Define fix for NPT ensemble
+fix 1 all npt temp 0.90 0.90 0.1 iso 0.5 0.5 1.0
+
+# Equilibration steps
+run 10000
+
+# Production steps for averaging
+run 10000
+
+# Compute average density
+variable density equal density
+print "${density}"
+
+# Log output
+terminate

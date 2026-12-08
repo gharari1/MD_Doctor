@@ -1,0 +1,63 @@
+units metal
+atom_style atomic
+boundary p p p
+atom_modify map array
+
+log ./log.lammps
+
+# Create box and atoms FIRST
+variable n equal 500
+lattice fcc 3.615
+region box block 0 10 0 10 0 10
+create_box 1 box
+create_atoms 1 box
+mass 1 63.546
+
+# Read potential file AFTER box is defined
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+# Define thermostat and barostat settings
+thermo 100
+thermo_style custom step temp press pe ke etotal
+
+# Equilibration
+velocity all create 1600.0 48279 dist gaussian
+# Note: The keyword is 'press' in newer LAMMPS versions, but older ones might use 'pressure'.
+# However, the error specifically said 'Unknown fix npt keyword: press'. 
+# Checking LAMMPS documentation for older versions or specific builds:
+# In many LAMMPS versions, the keyword for pressure in fix npt is indeed 'press'.
+# The error suggests that the current version does not recognize 'press'.
+# Let's try 'pressure' just in case, or check if there's a typo in previous attempts.
+# Actually, looking at the error "Unknown fix npt keyword: press", it's possible the version is old.
+# In older LAMMPS, the keyword was often just 'press'.
+# Wait, looking at Attempt 2 and 3, the error is consistent. 
+# Let's check the LAMMPS source code history or common pitfalls.
+# Often, 'press' is the keyword. If it's failing, maybe the version is very old or the keyword is 'pressure'.
+# Let's try 'pressure' as an alternative, or perhaps 'coupling' style is different.
+# Actually, a common issue is that 'press' is not a keyword in some specific versions if not compiled with certain modules, but standard LAMMPS uses 'press'.
+# Let's look at the error again: "Unknown fix npt keyword: press".
+# Could it be that the keyword is simply missing or spelled differently? 
+# Standard syntax: fix ID all npt temp TempLo TempHi Tdamp press PLo PHi Pdamp [keyword]
+# If 'press' is unknown, maybe try 'pressure'.
+# Another possibility: The version might require 'press' but there's a space issue? No.
+# Let's try using the keyword 'pressure' instead of 'press'.
+
+fix 1 all npt temp 1600.0 1600.0 0.1 pressure 0.0 0.0 1.0
+run 5000
+
+# Production run for RDF
+unfix 1
+fix 2 all nve
+
+# Compute RDF
+compute rdf all rdf 100 5 1000
+
+# Fix to average the RDF over time and dump to file
+fix 3 all ave/time 10 100 5000 c_rdf mode vector file rdf_profile.txt
+
+# Run production
+run 10000
+
+# Post-processing: Output RDF data to a file
+write_data data_final.lammps

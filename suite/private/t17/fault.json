@@ -1,0 +1,27 @@
+{
+  "task_id": "t17",
+  "control": false,
+  "family": "integration_stability",
+  "accepted_families": [
+    "integration_stability"
+  ],
+  "tier": "log",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "I1 (second instance; replaces I2)",
+  "description": "The timestep is 0.02 tau, four times the usual 0.005. Thermostat and barostat hold the temperature and pressure columns of the log on target, but the pressure the barostat balances is computed along a badly integrated trajectory, and the liquid settles at a density about 0.9 % too low.",
+  "fixing_edit": "in.lammps: `timestep 0.02` -> `timestep 0.005`.",
+  "provenance": [
+    {
+      "source": "braun2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "B2"
+      ],
+      "note": "A timestep that is too large causes integration error, energy drift or instability; the paper gives guidance for choosing it. The paper does not say that a thermostat hides the drift or that the averages are biased; that part rests on this task's own runs (twin against given, reference.json)."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -19,7 +19,7 @@\n neigh_modify    every 1 delay 0 check yes\n \n velocity        all create 0.90 204983 mom yes rot yes dist gaussian\n-timestep        0.02\n+timestep        0.005\n fix             1 all npt temp 0.90 0.90 0.5 iso 0.50 0.50 5.0\n \n thermo          2000\n"
+}

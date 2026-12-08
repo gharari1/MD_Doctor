@@ -1,0 +1,2 @@
+{"type": "llm_call", "time": 1795752030.763, "ok": true, "source": "agent", "usage_reported": true, "seconds": 64.392, "input_tokens": 318, "output_tokens": 11181, "total_tokens": 11499, "cache_read_tokens": 0, "cache_write_tokens": 0, "reasoning_tokens": 10869}
+{"type": "llm_call", "time": 1795752133.189, "ok": true, "source": "agent", "usage_reported": true, "seconds": 100.615, "input_tokens": 872, "output_tokens": 16384, "total_tokens": 17256, "cache_read_tokens": 0, "cache_write_tokens": 0, "reasoning_tokens": 16385}

@@ -1,0 +1,176 @@
+{
+ "checked_on": "2026-11-26",
+ "sources": [
+  {
+   "id": "braun2019",
+   "citation": "Braun E, Gilmer J, Mayes HB, Mobley DL, Monroe JI, Prasad S, Zuckerman DM. Best Practices for Foundations in Molecular Simulations [Article v1.0]. Living J Comput Mol Sci 1(1):5957 (2018 online; issue dated 2019)",
+   "doi": "10.33011/livecoms.1.1.5957",
+   "url_opened": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6884151 (full HTML text)",
+   "citation_check": "Authors, title, journal, volume 1(1), article number 5957 and DOI match. Year differs: PMC gives 'Living J Comput Mol Sci. 2018 Nov 29;1(1):5957' with issue date 2019, so cite as 2018 (or 2019 if using the issue date).",
+   "claims": [
+    {
+     "id": "B1",
+     "claim": "a simulation must be equilibrated; the initial non-equilibrium part must not be included in production averages",
+     "verdict": "partly",
+     "where": "4.3.4 Equilibration and 4.3.5 Production",
+     "quote": "Production must always be preceded by equilibration",
+     "note": "Production must follow equilibration and data should not be collected right after a change of conditions. Discarding initial production data is described only as optional bookkeeping for extra equilibration, not as a firm rule; it points to the Sampling-Uncertainty guide for convergence."
+    },
+    {
+     "id": "B2",
+     "claim": "too large a timestep causes integration error/energy drift/instability; gives guidance on choosing it",
+     "verdict": "confirmed",
+     "where": "4.6.1 Desirable integrator properties; 4.6.4 Choosing an appropriate timestep; checklist item on timestep",
+     "quote": "If the timestep is much too long, the system can become unstable",
+     "note": "Says the most common cause of energy drift is an overly long timestep and that a very long one blows the system up. 4.6.4 gives a rule of one tenth of the fastest vibration period, up to 2 fs with constrained bonds, and says to test in NVE for energy conservation."
+    },
+    {
+     "id": "B3",
+     "claim": "Berendsen thermostat does not sample the canonical ensemble; flying ice cube artifact",
+     "verdict": "partly",
+     "where": "4.4.3 Popular Thermostats, item 3 (Berendsen)",
+     "quote": "samples neither the canonical distribution nor the isokinetic distribution",
+     "note": "Says Berendsen samples neither distribution, can cause artifacts, and is not recommended. The phrase flying ice cube does not appear in the body; the two cited references [72,73] are the flying-ice-cube papers. It does not explicitly say fluctuations are suppressed (it says temperature fluctuations are allowed)."
+    },
+    {
+     "id": "B4",
+     "claim": "thermostats change the dynamics, so dynamical/transport properties need care (NVE or weak coupling)",
+     "verdict": "confirmed",
+     "where": "4.4.2 Background and How They Work",
+     "quote": "all thermostats give non-physical dynamics",
+     "note": "Prefers no thermostat when computing dynamical properties such as diffusion coefficients (turn it off after equilibration), while noting some thermostats have little effect on particular properties, citing Basconi and Shirts. Did not separately verify a passage on stochastic or strongly coupled thermostats."
+    },
+    {
+     "id": "B5",
+     "claim": "LJ cutoff truncation changes energy, pressure, density; long-range dispersion corrections compensate",
+     "verdict": "partly",
+     "where": "4.1 Force fields (nonbonded/cutoff paragraph); checklist item Determine handling of cutoffs",
+     "quote": "long-range dispersion corrections should be applied to the energy and pressure",
+     "note": "Recommends dispersion corrections to energy and pressure to account for truncated Lennard-Jones interactions, and says the cutoff treatment is part of the force field. It does not mention density specifically, and does not use the word tail."
+    },
+    {
+     "id": "B6",
+     "claim": "Berendsen barostat gives incorrect volume fluctuations / not recommended for production",
+     "verdict": "confirmed",
+     "where": "4.5.3 Popular Barostats, item 2 (Berendsen); also the closing paragraph of 4.5.3",
+     "quote": "should not be used for production sampling",
+     "note": "Says the ensemble sampled by the Berendsen barostat is not well defined and cannot be guaranteed NPT; fine for early equilibration but not for production. Wording is about the ensemble being undefined, not literally volume fluctuations."
+    },
+    {
+     "id": "B7",
+     "claim": "initial velocities / starting structure need equilibration (e.g. starting from a lattice)",
+     "verdict": "partly",
+     "where": "4.3.1 System preparation; 4.3.3 Assignment of velocities",
+     "quote": "a good starting structure is only a convenience to reduce equilibration times",
+     "note": "Says a starting structure should resemble the equilibrium state and a good one only shortens equilibration; initial velocities are drawn from Maxwell-Boltzmann and the distribution arises quickly from the dynamics. Starting from a lattice is not discussed."
+    }
+   ]
+  },
+  {
+   "id": "grossfield2018",
+   "citation": "Grossfield A, Patrone PN, Roe DR, Schultz AJ, Siderius DW, Zuckerman DM. Best Practices for Quantification of Uncertainty and Sampling Quality in Molecular Simulations [Article v1.0]. Living J Comput Mol Sci 1(1):5067 (2018)",
+   "doi": "10.33011/livecoms.1.1.5067",
+   "url_opened": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6286151 (full HTML text)",
+   "citation_check": "Authors, title, journal, volume 1(1), article number 5067, year 2018 (PMC: 2018 Oct 27) and DOI match. The arXiv copy was not opened, so the arXiv id is unverified.",
+   "claims": [
+    {
+     "id": "G1",
+     "claim": "successive frames are correlated; treating them as independent underestimates the standard error of the mean",
+     "verdict": "partly",
+     "where": "Section 2 checklist; 7.3 Dealing with correlated time-series data",
+     "quote": "Sequential configurations are highly correlated because one configuration is generated",
+     "note": "States frames are correlated and that the number of independent samples is not the number of observations, so the naive standard-error formula is not directly usable. It does not say outright that the error is underestimated."
+    },
+    {
+     "id": "G2",
+     "claim": "block averaging and/or autocorrelation time recommended for standard error from correlated data",
+     "verdict": "confirmed",
+     "where": "7.3.1 Autocorrelation method; 7.3.2 Block averaging method",
+     "quote": "Autocorrelation analyses directly compute the effective number of independent samples",
+     "note": "Presents autocorrelation (effective sample size) and block averaging as the two main methods for the standard uncertainty of correlated data, with caveats on block size."
+    },
+    {
+     "id": "G3",
+     "claim": "equilibration (burn-in) part should be removed before statistics",
+     "verdict": "confirmed",
+     "where": "Section 2 checklist; Section 5",
+     "quote": "Remove an equilibration (a.k.a. burn-in, or transient) portion",
+     "note": "Says to discard the initial transient and analyse only production data, since early data can bias results."
+    },
+    {
+     "id": "G4",
+     "claim": "distinguishes standard deviation of the observable from standard error (standard uncertainty) of the mean",
+     "verdict": "confirmed",
+     "where": "1.2 glossary; Section 2 checklist; 7.3",
+     "quote": "can be much smaller than the experimental standard deviation of that observable",
+     "note": "Defines the experimental standard deviation and the experimental standard deviation of the mean (the standard error, called standard uncertainty), and says the uncertainty of the mean shrinks with independent samples while the standard deviation does not."
+    },
+    {
+     "id": "G5",
+     "claim": "a single short run can be inadequate; independent replicates recommended",
+     "verdict": "confirmed",
+     "where": "Section 2 checklist; 4.4 Tests based on independent simulations",
+     "quote": "Consider multiple runs instead of a single simulation.",
+     "note": "Recommends several runs with diverse starting states to check sampling, and calls multiple independent simulations arguably the best approach to independent measurements."
+    }
+   ]
+  },
+  {
+   "id": "maginn2019",
+   "citation": "Maginn EJ, Messerly RA, Carlson DJ, Roe DR, Elliott JR. Best Practices for Computing Transport Properties 1. Self-Diffusivity and Viscosity from Equilibrium Molecular Dynamics [Article v1.0]. Living J Comput Mol Sci 1(1):6324 (2019)",
+   "doi": "10.33011/livecoms.1.1.6324",
+   "url_opened": "https://raw.githubusercontent.com/ejmaginn/TransportCheckList/master/TransportChecklist.tex (LaTeX source of the article, GitHub repo ejmaginn/TransportCheckList); also https://livecomsjournal.org/index.php/livecoms/article/download/v1i1e6324/937 (PDF, body text could not be decoded) and a web search listing",
+   "citation_check": "Authors, title, volume 1(1), article number 6324 and DOI match; the LaTeX source sets pubyear 2019 (a web search listing said 2018, not confirmed against the journal page). Elliott's first initials are J. Richard (J. Richard Elliott). Caveat: the claims were checked against the repository master source, which may differ in small ways from the published PDF; the PMC copy was not found.",
+   "claims": [
+    {
+     "id": "M1",
+     "claim": "Einstein relation: D is the long-time MSD slope divided by 2d (6 in 3D)",
+     "verdict": "confirmed",
+     "where": "Table 1 (EMD equations) and Section 5.2 Self-diffusivity: Einstein",
+     "quote": "1/(2d_alpha) lim d/dt of MSD (Table equation)",
+     "note": "Table gives D as 1/(2 d_alpha) times the long-time derivative of the MSD, with d_alpha the dimensionality (1, 2 or 3). The factor 6 is implied (MSD over all three components) but not written out in the text I read."
+    },
+    {
+     "id": "M2",
+     "claim": "MSD is ballistic at short times; fit only the linear regime; log-log slope 1 is the check",
+     "verdict": "confirmed",
+     "where": "5.2.2 Simulation length and 5.2.3 Data analysis",
+     "quote": "Short time must be excluded as it follows a ballistic trajectory",
+     "note": "Says to fit only the middle of the MSD, excluding ballistic short times and noisy long times, and to check for a log-log slope of about 1 in the diffusive regime. It says ballistic, not explicitly t squared."
+    },
+    {
+     "id": "M3",
+     "claim": "thermostats perturb dynamics; recommends NVE or says which thermostats are acceptable",
+     "verdict": "confirmed",
+     "where": "4.1.1 Correct ensemble (General: Simulation set-up)",
+     "quote": "thermostats ... can interfere with the dynamics of the system",
+     "note": "Says NVE is safest and preferred; NVT is acceptable with velocity-scaling or Nose-Hoover thermostats and weak-to-moderate coupling, whereas Andersen or Langevin with strong coupling distort D and viscosity; NPT alone is strongly discouraged."
+    },
+    {
+     "id": "M4",
+     "claim": "diffusivity depends on system size (Yeh-Hummer correction)",
+     "verdict": "confirmed",
+     "where": "5.1.2 Finite size effects",
+     "quote": "analytic correction factor proposed by Yeh and Hummer",
+     "note": "Describes strong system-size dependence of D, extrapolation to infinite size, and the Yeh-Hummer analytic correction (with a different one for non-cubic boxes)."
+    },
+    {
+     "id": "M5",
+     "claim": "uncertainties from independent replicates, not from the error of a fit to one MSD curve",
+     "verdict": "partly",
+     "where": "4.1.2 Replicate simulations; 4.2.3 Uncertainty quantification",
+     "quote": "replicates can provide rigorous estimates of uncertainty",
+     "note": "Recommends independent replicates and bootstrapping over replicates for uncertainty. It also asks that the uncertainty of the fitted slope and the sensitivity to the fit window be reported, so fit error is not discouraged outright."
+    },
+    {
+     "id": "M6",
+     "claim": "unwrapped coordinates must be used for the MSD",
+     "verdict": "confirmed",
+     "where": "5.1.1 Data analysis",
+     "quote": "require the use of unwrapped coordinates",
+     "note": "Says periodic boundary conditions must not be applied to the coordinates, otherwise D is underestimated."
+    }
+   ]
+  }
+ ]
+}

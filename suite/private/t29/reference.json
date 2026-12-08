@@ -1,0 +1,107 @@
+{
+  "task_id": "t29",
+  "metric": "rdf_first_peak_position",
+  "units": "Angstrom",
+  "reference": 2.4797700426432825,
+  "seed_std": 0.008520748431184274,
+  "tolerance": 0.04260374215592137,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 0.004959540085286565,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "664421"
+  ],
+  "seeds": [
+    664421,
+    662943,
+    727359,
+    550570,
+    103143,
+    779331,
+    690722,
+    545905,
+    997341,
+    468882,
+    345104,
+    318670,
+    674987,
+    580836,
+    381847,
+    233478
+  ],
+  "twin_values": [
+    2.489022108843531,
+    2.471460019038538,
+    2.489163498098852,
+    2.47390968737937,
+    2.4680923903622713,
+    2.4739441725575286,
+    2.4881109578241922,
+    2.4803182159859465,
+    2.4809376269808814,
+    2.4696989600437744,
+    2.4800796812748778,
+    2.480520105947487,
+    2.499186222558677,
+    2.4818805309734318,
+    2.479536921151416,
+    2.470459583271746
+  ],
+  "held_out_seeds": [
+    392681,
+    265389,
+    738809
+  ],
+  "held_out_twin_values": [
+    2.4806175595237883,
+    2.4848946576373065,
+    2.4694055244195234
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.019893014970469632,
+    0.12028556025123256,
+    0.24327717940426322
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    664421,
+    392681,
+    265389,
+    738809
+  ],
+  "given_values": [
+    2.489022108843531,
+    2.4806175595237883,
+    2.4848946576373065,
+    2.4694055244195234
+  ],
+  "given_deviations_in_tolerances": [
+    0.2171655758873875,
+    0.019893014970469632,
+    0.12028556025123256,
+    0.24327717940426322
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": 2.4883620689655097,
+      "deviation_in_tolerances": 0.20167304296373972,
+      "seconds": 3.92,
+      "what": "melt at 2500 K, thermostat damping 0.1 ps, another seed"
+    },
+    {
+      "name": "alt2",
+      "value": 2.468965517241368,
+      "deviation_in_tolerances": 0.2536050791588266,
+      "seconds": 4.59,
+      "what": "twice the equilibration at 1600 K, barostat damping 1.0 ps, another seed"
+    }
+  ],
+  "seconds": {
+    "twin_max": 4.59,
+    "given_max": 4.32
+  },
+  "given_warnings": []
+}

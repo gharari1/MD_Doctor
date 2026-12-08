@@ -1,0 +1,112 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (-12 -12 -12) to (12 12 12)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (-12 -12 -12) to (12 12 12)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+Switching to 'neigh_modify every 1 delay 0 check yes' setting during minimization
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.45
+  ghost atom cutoff = 7.45
+  binsize = 3.725, bins = 7 7 7
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up cg style minimization ...
+  Unit style    : metal
+  Current step  : 0
+WARNING: A per-atom density exceeded rhomax of EAM potential table - a linear extrapolation to the energy was made (src/MANYBODY/pair_eam.cpp:335)
+Per MPI rank memory allocation (min/avg/max) = 4.466 | 4.467 | 4.467 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   1600           7809.3911      0              7912.5924      739029.99    
+       215   1600          -1527.0914      0             -1423.8901     -25159.883    
+Loop time of 0.028207 on 4 procs for 215 steps with 500 atoms
+
+99.7% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+      7809.39108275966  -1527.09129612126   -1527.0914098068
+  Force two-norm initial, final = 92676.824 18.665258
+  Force max component initial, final = 47403.839 3.9281268
+  Final line search alpha, max atom move = 0.0015876014 0.0062362997
+  Iterations, force evaluations = 215 536
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.016174   | 0.016626   | 0.017243   |   0.3 | 58.94
+Neigh   | 0.0001975  | 0.00020912 | 0.00022163 |   0.0 |  0.74
+Comm    | 0.0083104  | 0.0089741  | 0.0094459  |   0.4 | 31.82
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002398   |            |       |  8.50
+
+Nlocal:            125 ave         129 max         115 min
+Histogram: 1 0 0 0 0 0 0 0 1 2
+Nghost:          896.5 ave         909 max         887 min
+Histogram: 2 0 0 0 0 0 1 0 0 1
+Neighs:        3871.25 ave        4214 max        3510 min
+Histogram: 1 0 0 0 1 1 0 0 0 1
+
+Total # of neighbors = 15485
+Ave neighs/atom = 30.97
+Neighbor list builds = 2
+Dangerous builds = 0
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 215
+  Time step     : 0.001
+WARNING: A per-atom density exceeded rhomax of EAM potential table - a linear extrapolation to the energy was made (src/MANYBODY/pair_eam.cpp:335)
+Per MPI rank memory allocation (min/avg/max) = 3.341 | 3.342 | 3.342 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+       215   1600          -1527.0914      0             -1423.8901     -25159.883      13824        
+     20215   3269.9797     -1634.6143      0             -1423.698      -1549.1134      13817.513    
+Loop time of 1.32545 on 4 procs for 20000 steps with 500 atoms
+
+Performance: 1303.706 ns/day, 0.018 hours/ns, 15089.184 timesteps/s, 7.545 Matom-step/s
+99.7% CPU use with 4 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.66937    | 0.76093    | 0.83427    |   8.4 | 57.41
+Neigh   | 0.027638   | 0.036378   | 0.044638   |   4.0 |  2.74
+Comm    | 0.33608    | 0.40786    | 0.49971    |  11.2 | 30.77
+Output  | 6.875e-06  | 8.7183e-06 | 1.4041e-05 |   0.0 |  0.00
+Modify  | 0.087459   | 0.094753   | 0.1014     |   2.1 |  7.15
+Other   |            | 0.02552    |            |       |  1.93
+
+Nlocal:            125 ave         152 max         100 min
+Histogram: 2 0 0 0 0 0 0 0 1 1
+Nghost:         912.25 ave         974 max         851 min
+Histogram: 2 0 0 0 0 0 0 0 0 2
+Neighs:        5409.25 ave        7554 max        2981 min
+Histogram: 1 0 0 1 0 0 0 1 0 1
+
+Total # of neighbors = 21637
+Ave neighs/atom = 43.274
+Neighbor list builds = 380
+Dangerous builds = 0
+ERROR: Invalid range string: 0.1 (src/compute_rdf.cpp:108)
+Last input line: compute rdf all rdf 100 0.1 15.0 normalize yes
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-87791@1,1]
+   Exit code:    1
+--------------------------------------------------------------------------
+

@@ -1,0 +1,47 @@
+{
+  "key": "X1",
+  "base": "lj_fluid_nvt_rho0.85_T1.50_random",
+  "property": "potential_energy_per_atom",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "632418",
+    "632441"
+  ],
+  "twin_seeds": [
+    632418,
+    338177,
+    229277,
+    633949,
+    435617,
+    582257,
+    664905,
+    920840,
+    745116,
+    608463,
+    684722,
+    930946,
+    510206,
+    268667,
+    154429,
+    969163
+  ],
+  "held_out_seeds": [
+    832218,
+    446059,
+    576164
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "a minimum distance of 0.7 sigma and more attempts per atom, thermostat damping 1.0"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "1000 atoms on a simple cubic lattice of the same density, melted by a start at twice the temperature"
+    }
+  ],
+  "tolerance_floor": "energy",
+  "temperature": 1.5
+}

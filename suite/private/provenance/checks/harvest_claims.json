@@ -1,0 +1,98 @@
+{
+  "checked_on": "2026-11-26",
+  "what": "Faults seen in scripts written by unmodified LammpsAgent (suite/private/harvest). Each item names the runs; the scripts and logs are in harvest/runs/<run>/.",
+  "items": [
+    {
+      "id": "H1",
+      "mistake": "No initial velocities under a Nose-Hoover thermostat on a perfect lattice: the temperature stays at zero for the whole run, with no warning.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/runs/p10_r2",
+          "summary": "exit 0; no velocity command, fix npt at 300 K; log shows T of order 1e-19 K for 3000 steps"
+        },
+        {
+          "url": "harvest/runs/p11_r3",
+          "summary": "exit 0; no velocity command, fix npt at 300 K; T of order 1e-21 K for 60000 steps"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "mistake": "Thermostat and barostat damping times with femtosecond values under metal units.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/labels.json",
+          "summary": "22 of 29 last scripts in metal units; silent in p11_r3, where the box is still relaxing when the run ends"
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "mistake": "Tail correction asked for in the prompt and not switched on.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/labels.json",
+          "summary": "6 of 9 last scripts on prompts p02, p07, p08"
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "mistake": "Extensive potential energy of metal units reported as the energy per atom.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/runs/p10_r2",
+          "summary": "exit 0; thermo pe of 4000 atoms printed as the answer"
+        }
+      ]
+    },
+    {
+      "id": "H5",
+      "mistake": "A lattice constant given to the lattice command under lj units, where the argument is a reduced density.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/labels.json",
+          "summary": "3 of 18 last scripts in lj units (p03_r0, p05_r0, p06_r1)"
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "mistake": "Timestep or damping with picosecond values under real units.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/labels.json",
+          "summary": "timestep 0.002 fs in 2 of 5 real-units scripts; damping of 0.1 fs and 1 fs in 3 of 5"
+        }
+      ]
+    },
+    {
+      "id": "H7",
+      "mistake": "One run command only: nothing separates equilibration from production.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/labels.json",
+          "summary": "label single_run_no_equilibration: 12 of the 54 last scripts read (latent_fault_table)"
+        }
+      ]
+    },
+    {
+      "id": "H8",
+      "mistake": "A pressure asked for in GPa typed as that number under metal units, where LAMMPS reads bars.",
+      "verdict": "found",
+      "threads": [
+        {
+          "url": "harvest/runs/p19_r2",
+          "summary": "prompt p19 asks for fcc copper at 10 GPa; final.in.lammps line 27 is `fix 1 all npt temp 300.0 300.0 100.0 iso 10.0 10.0 1000.0` (10 bar). The run did not exit 0, for another reason. labels.json counts this in 1 script (pressure_in_wrong_unit)."
+        }
+      ]
+    }
+  ]
+}

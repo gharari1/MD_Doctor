@@ -1,0 +1,38 @@
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+
+log ./log.lammps
+thermo 100
+thermo_style custom step temp press lx ly lz
+
+lattice fcc 3.615
+region box block 0 5 0 5 0 5 units lattice
+create_box 2 box
+create_atoms 1 all
+
+# Assign 75% Cu (type 1) and 25% Ni (type 2) randomly
+variable i equal 1
+label assign_type
+variable r equal rand(0,100)
+if ${r} < 75 then atom type ${i} 1
+if ${r} >= 75 then atom type ${i} 2
+variable i equal $i + 1
+if $i <= 500 then jump self assign_type
+
+pair_style eam/alloy
+pair_coeff * * CuNi.eam.alloy Cu Ni
+
+minimize 1.0e-6 1.0e-8 1000 10000
+
+fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+
+run 20000
+
+variable v_lx equal lx
+fix 2 all ave/time 100 1000 100000 v_lx file lattice_constant.dat sum no
+
+run 50000
+
+print "Equilibration complete. Time-averaged lattice constant (Angstrom) recorded in lattice_constant.dat"

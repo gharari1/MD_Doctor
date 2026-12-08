@@ -1,0 +1,27 @@
+{
+  "task_id": "t25",
+  "control": false,
+  "family": "analysis_extraction",
+  "accepted_families": [
+    "analysis_extraction"
+  ],
+  "tier": "analysis",
+  "cheapest_evidence": "analyze.py text",
+  "fault_location": [
+    "analyze.py"
+  ],
+  "table_entry": "A2",
+  "description": "analyze.py fits the straight line to the first 10 samples of the mean squared displacement, the first 0.08 tau. There the motion is ballistic (the displacement grows as t squared), not diffusive, and the slope is far below the long-time one: the coefficient comes out about a quarter of its value.",
+  "fixing_edit": "analyze.py: fit the late, linear part of the curve (the last 80 % of the run), not the first 10 samples.",
+  "provenance": [
+    {
+      "source": "maginn2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "M2"
+      ],
+      "note": "At short times the mean squared displacement is ballistic; only the linear, diffusive regime may be fitted."
+    }
+  ],
+  "fixing_diff": "--- analyze.py (given)\n+++ analyze.py (correct)\n@@ -2,7 +2,7 @@\n \n Reads msd.dat, written by `fix ave/time` in in.lammps: one line every 2 steps with the columns\n timestep, elapsed time (tau), total mean squared displacement (sigma^2). A straight line is fitted to\n-the first 10 samples of the curve. Prints the result as one JSON object on the last line.\n+the last 80 % of the production run. Prints the result as one JSON object on the last line.\n \"\"\"\n import json\n \n@@ -12,8 +12,7 @@\n time = data[:, 1]\n msd = data[:, 2]\n \n-FIT_POINTS = 10\n-window = np.arange(len(time)) < FIT_POINTS\n+window = time >= 0.2 * time[-1]\n slope, intercept = np.polyfit(time[window], msd[window], 1)\n diffusion = slope / 6.0\n \n"
+}

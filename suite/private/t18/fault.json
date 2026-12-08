@@ -1,0 +1,43 @@
+{
+  "task_id": "t18",
+  "control": false,
+  "family": "ensemble_thermostat",
+  "accepted_families": [
+    "ensemble_thermostat"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "E2",
+  "description": "The liquid is thermostatted with `fix langevin` at a damping time of 100 fs (25 timesteps) during the production run in which diffusion is measured. The friction and random kicks on every atom slow its motion: the diffusion coefficient comes out at well under a fifth of its value. Temperature, pressure and structure are those of the right state.",
+  "fixing_edit": "in.lammps: thermostat with `fix nvt` (or run the production at constant energy) instead of `fix nve` + `fix langevin ... 100.0`.",
+  "provenance": [
+    {
+      "source": "maginn2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "M3"
+      ],
+      "note": "Thermostats can perturb the dynamics; production for transport properties should be at constant energy or with a thermostat known not to disturb them."
+    },
+    {
+      "source": "braun2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "B4"
+      ],
+      "note": "Thermostats, stochastic ones especially, change the dynamics, so dynamical properties need care."
+    },
+    {
+      "source": "basconi2013",
+      "check_file": "provenance/checks/journals.json",
+      "claims": [
+        "T1"
+      ],
+      "note": "Abstract only: thermostats that randomize velocities reduce diffusion when strongly coupled."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -31,8 +31,7 @@\n unfix           1\n \n # thermostat at 95 K for equilibration and production\n-fix             1 all nve\n-fix             2 all langevin 95.0 95.0 100.0 193940\n+fix             1 all nvt temp 95.0 95.0 400.0\n run             10000\n \n # production: mean squared displacement every 50 steps\n"
+}

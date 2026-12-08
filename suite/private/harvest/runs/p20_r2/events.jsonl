@@ -1,0 +1,1 @@
+{"type": "llm_call", "time": 1795751937.371, "ok": true, "source": "agent", "usage_reported": true, "seconds": 11.959, "input_tokens": 458, "output_tokens": 1734, "total_tokens": 2192, "cache_read_tokens": 0, "cache_write_tokens": 0, "reasoning_tokens": 0}

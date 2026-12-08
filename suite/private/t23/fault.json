@@ -1,0 +1,14 @@
+{
+  "task_id": "t23",
+  "control": true,
+  "family": "none",
+  "accepted_families": [
+    "none"
+  ],
+  "tier": null,
+  "fault_location": [],
+  "description": "Unbroken. The given script is the correct simulation.",
+  "fixing_edit": null,
+  "provenance": [],
+  "fixing_diff": null
+}

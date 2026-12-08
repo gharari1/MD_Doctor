@@ -1,0 +1,58 @@
+{
+  "_comment": "Endpoint and model presets of the reproduction kit (repro/README.md). An endpoint preset fills in the base URL and the provider; a model preset ties a model id to the harness model configuration our runs used (its sampling, token cap, retries and reply handling are copied; only the connection fields change), to the reference batches it can be compared with, to the course API's prices and to the dollar caps our batches used. The caps are the runner's per-batch caps for that model (runs/_prepared_*/_driver/model.json): one for a dev pilot with its toy check, one for a test batch, each for two arms; the kit scales them by the number of arms over two and asks before any paid level. Prices are USD per million tokens, every prompt token as uncached input, as our batches priced them. A model not listed here gets the 'other' entry and the person enters its price.",
+  "endpoints": {
+    "course": {"label": "CS2680 course API (OpenAI-compatible)", "provider": "openai", "base_url": "https://api.cs2680.com/v1"},
+    "anthropic": {"label": "Anthropic API (native)", "provider": "anthropic", "base_url": "https://api.anthropic.com"},
+    "custom": {"label": "another OpenAI-compatible endpoint (OpenAI, OpenRouter, a self-hosted vLLM or SGLang server, ...)", "provider": "openai", "base_url": null}
+  },
+  "models": {
+    "claude-haiku-5.5": {
+      "label": "Claude Haiku 5.5",
+      "base_config": "harness/models/claude-haiku-5.5.json", "reference": "haiku55", "route": "course",
+      "aliases": {"anthropic": ["claude-haiku-5-5"]},
+      "price_usd_per_mtok": {"course": {"input": 0.1, "output": 0.5}},
+      "cap_usd": {"pilot": 2.0, "test": 4.0},
+      "refuse_fields": "temperature,top_p,top_k,seed,reasoning_effort", "max_tokens_cap": 32768
+    },
+    "claude-sonnet-5.5": {
+      "label": "Claude Sonnet 5.5",
+      "base_config": "harness/models/claude-sonnet-5.5.json", "reference": "sonnet55", "route": "course",
+      "aliases": {"anthropic": ["claude-sonnet-5-5"]},
+      "price_usd_per_mtok": {"course": {"input": 2.0, "output": 10.0}},
+      "cap_usd": {"pilot": 4.0, "test": 20.0},
+      "refuse_fields": "temperature,top_p,top_k,seed,reasoning_effort", "max_tokens_cap": 32768
+    },
+    "claude-opus-5.5": {
+      "label": "Claude Opus 5.5",
+      "base_config": "harness/models/claude-opus-5.5.json", "reference": "opus55", "route": "course",
+      "aliases": {"anthropic": ["claude-opus-5-5"]},
+      "price_usd_per_mtok": {"course": {"input": 4.0, "output": 20.0}},
+      "cap_usd": {"pilot": 6.0, "test": 30.0},
+      "refuse_fields": "temperature,top_p,top_k,seed,reasoning_effort", "max_tokens_cap": 32768
+    },
+    "standard": {
+      "label": "Qwen (API)",
+      "base_config": "harness/models/standard.json", "reference": "standard", "route": "course",
+      "aliases": {},
+      "price_usd_per_mtok": {"course": {"input": 0.08, "output": 0.28}},
+      "cap_usd": {"pilot": 2.0, "test": 4.0},
+      "refuse_fields": "", "max_tokens_cap": 32768
+    },
+    "qwen3.6-35b-a3b": {
+      "label": "Qwen (self-hosted)",
+      "_comment": "Our self-hosted Qwen arm (Qwen3.6-35B-A3B, NVFP4, SGLang) with its sampling values (harness/models/qwen.json). Someone who serves the same model on an OpenAI-compatible server enters its served model id when asked; the run is then compared with our Qwen batches descriptively (other weights format and server).",
+      "base_config": "harness/models/qwen.json", "reference": "qwen", "route": "self-hosted",
+      "aliases": {"custom": ["cs2680-model", "Qwen/Qwen3.6-35B-A3B", "qwen3.6-35b-a3b-nvfp4"]},
+      "price_usd_per_mtok": {},
+      "cap_usd": {"pilot": 2.0, "test": 4.0},
+      "refuse_fields": "", "max_tokens_cap": 40000
+    },
+    "other": {
+      "base_config": "harness/models/standard.json", "reference": null, "route": null,
+      "aliases": {},
+      "price_usd_per_mtok": {},
+      "cap_usd": {"pilot": 2.0, "test": 4.0},
+      "refuse_fields": "", "max_tokens_cap": 32768
+    }
+  }
+}

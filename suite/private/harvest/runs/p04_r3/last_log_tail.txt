@@ -1,0 +1,5 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+units reduced
+ERROR: Unknown units style reduced (src/update.cpp:318)
+Last input line: units reduced

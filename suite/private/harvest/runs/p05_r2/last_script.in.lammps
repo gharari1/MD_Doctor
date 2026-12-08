@@ -1,0 +1,21 @@
+units lj
+timestep 0.005
+boundary p p p
+atom_style atomic
+region box block 0 30 0 30 0 30
+create_box 1 box
+lattice fcc 0.8442 orient x 1 0 0 orient y 0 1 0 orient z 0 0 1
+region crystal box 0 30 0 30 0 30 units box
+create_atoms 1 region crystal
+number_of_atoms 500
+neighbor 3.0 bin
+neigh_modify delay 5 every 1 check yes
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+fix 1 all npt temp 0.5 0.5 0.1 p 0.0 0.0 1.0 tchain 0 pchain 0
+thermo 100
+thermo_style custom step temp press vol lx ly lz
+run 5000
+fix 2 all ave/time 500 100 500 v_lx v_ly v_lz mode vector
+variable a equal ave[v_lx]
+print "Time-averaged lattice constant a = ${a}"

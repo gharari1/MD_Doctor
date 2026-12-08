@@ -1,0 +1,33 @@
+log ./log.lammps
+units metal
+atom_style atomic
+dimension 3
+
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+mass 1 63.546
+
+lattice fcc 3.61
+region box block 0 18.05 0 18.05 0 18.05
+create_box 1 box
+create_atoms 1 box
+
+velocity all create 300.0 4827979 mom yes rot yes
+
+timestep 0.001
+thermo 100
+thermo_style custom step temp press lx ly lz
+
+variable lx equal lx
+variable ly equal ly
+variable lz equal lz
+
+fix 1 all npt temp 300.0 300.0 0.1 iso 0.0 1.0
+
+compute lx_ave all ave/time 1000 1000 1000 v_lx v_ly v_lz
+variable lx_ave_val equal (c_lx_ave[1] + c_lx_ave[2] + c_lx_ave[3])/3
+
+run 20000
+
+print "Time-averaged lattice constant: ${lx_ave_val} Angstrom"

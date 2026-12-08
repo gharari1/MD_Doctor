@@ -1,0 +1,33 @@
+{
+  "_comment": "The fallback model: the user's self-hosted Qwen3.6-35B-A3B (NVFP4) served by SGLang in the mddr GPU job, reached through this project's SSH tunnel on local port 30030. Bring it up with env/qwen/ (submit.sh, start_server.sh, tunnel.sh), then `source env/qwen/env.sh` to set the variables named below. No price: the cost is GPU time, recorded as gpu_minutes in each manifest. health_url true means <base origin>/health, polled once before each task. MDDR_QWEN_SERVER_INFO (set by env.sh) describes the running server: SGLang commit and dirty state, flags hash, weights revision.",
+  "name": "qwen3.6-35b-selfhosted",
+  "provider": "openai_compatible",
+  "base_url": "http://127.0.0.1:30030/v1",
+  "base_url_env": "MDDR_QWEN_BASE_URL",
+  "model": "cs2680-model",
+  "api_key_env": "MDDR_QWEN_API_KEY",
+  "health_url": true,
+  "server_info_env": "MDDR_QWEN_SERVER_INFO",
+  "_sampling": "Thinking mode, GENERAL values from the Qwen/Qwen3.6-35B-A3B model card (Best Practices, Sampling Parameters): temperature 1.0, top_p 0.95, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1 (the server's default). Chosen by measurement (harness/evidence/qwen_reliability/): with the card's 'precise coding' values (temperature 0.6, presence_penalty 0), 13 of 79 agent requests thought until the 40000-token cap; with these, 2 of 69, and a third fewer tokens. Before 2026-11-27 temperature was null and the server filled it from generation_config.json (temperature 1.0, top_p 0.95, top_k 20; SGLang 94602c9c with sampling-defaults 'model', shown by its log line 'Using default chat sampling params from model generation config'); presence_penalty was 0, SGLang's default.",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "presence_penalty": 1.5,
+  "_max_tokens": "40000 includes thinking. At 170-210 output tokens/s for one request on this server (measured 2026-11-27), a reply of 40000 tokens takes 3-4 minutes; timeout_s 900 leaves room for a busy server. The card suggests 32768 for most queries. 16384 before 2026-11-27.",
+  "max_tokens": 40000,
+  "timeout_s": 900,
+  "max_retries": 2,
+  "extra_body": {
+    "top_k": 20,
+    "min_p": 0.0
+  },
+  "_replies": "harness/replies.py: an empty reply (or, where JSON was asked for, an unreadable one) is sent again up to 2 more times with a new seed, each attempt logged; upstream's JSON requests ask the server for schema-constrained output (works with thinking on: the grammar starts after the thinking) and the reply text is repaired if needed. Thinking stays on (the chat template's default).",
+  "replies": {
+    "retries": 2,
+    "json": "schema"
+  },
+  "supports_seed": true,
+  "tiktoken_model": "gpt-4o",
+  "context_window": 262144,
+  "price_usd_per_mtok": null,
+  "self_hosted": true
+}

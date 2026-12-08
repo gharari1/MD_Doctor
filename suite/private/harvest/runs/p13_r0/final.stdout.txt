@@ -1,0 +1,10 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (0 0 0) to (20 20 20)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20 20 20)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+ERROR: Unknown fix npt keyword: press (src/fix_nh.cpp:364)
+Last input line: fix 1 all npt temp 1600.0 1600.0 100.0 press 0.0 0.0 100.0

@@ -1,0 +1,23 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 4.09 4.09 4.09
+Created orthogonal box = (0 0 0) to (20.45 20.45 20.45)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.45 20.45 20.45)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Ag_u3.eam with DATE: 2007-06-11
+ERROR: Unknown fix npt keyword: 0 (src/fix_nh.cpp:364)
+Last input line: fix 1 all npt temp ${temp} ${temp} 0.1 ${pres} ${pres} 0.5
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-87446@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

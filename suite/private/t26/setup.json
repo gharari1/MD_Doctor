@@ -1,0 +1,47 @@
+{
+  "key": "F3",
+  "base": "lj_binary_ka_nvt_T1.0",
+  "property": "potential_energy_per_atom",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "350377",
+    "350394"
+  ],
+  "twin_seeds": [
+    350377,
+    765852,
+    167502,
+    406030,
+    931840,
+    370245,
+    139839,
+    526207,
+    711842,
+    455429,
+    680291,
+    684635,
+    352237,
+    436616,
+    568871,
+    337469
+  ],
+  "held_out_seeds": [
+    530250,
+    660751,
+    469951
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "thermostat damping 1.0 and twice the equilibration, other seeds"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "timestep 0.003, other seeds"
+    }
+  ],
+  "tolerance_floor": "energy",
+  "temperature": 1.0
+}

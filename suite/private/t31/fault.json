@@ -1,0 +1,28 @@
+{
+  "task_id": "t31",
+  "control": false,
+  "family": "initialization",
+  "accepted_families": [
+    "initialization",
+    "ensemble_thermostat"
+  ],
+  "tier": "log",
+  "cheapest_evidence": "log",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "N1",
+  "description": "Velocities are created at 300 K on a perfect lattice and the run is at constant energy with no thermostat. Half of the initial kinetic energy goes into potential energy (equipartition in a near-harmonic crystal), so the crystal settles at about 150 K and the potential energy per atom is that of 150 K, about 0.019 eV too low. Nothing in the script contradicts the statement on its face; the log's temperature column shows about 150 K. The run exits 0 with no warning.",
+  "fixing_edit": "in.lammps: `velocity all create 300.0 ...` -> `velocity all create 600.0 ...` (or add a thermostat at 300 K; both are run as correct variants).",
+  "provenance": [
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F1"
+      ],
+      "note": "Threads matsci.org/t/16582, /t/23045 and /t/8945: users report the temperature falling to about half the value given to `velocity create` on a lattice; the replies explain equipartition."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -16,7 +16,7 @@\n neighbor        1.0 bin\n neigh_modify    every 1 delay 5 check yes\n \n-velocity        all create 300.0 520417 mom yes rot yes dist gaussian\n+velocity        all create 600.0 520417 mom yes rot yes dist gaussian\n timestep        0.002\n fix             1 all nve\n \n"
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "t41",
+  "control": false,
+  "family": "initialization",
+  "accepted_families": [
+    "initialization"
+  ],
+  "tier": "warning",
+  "cheapest_evidence": "log",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "X1",
+  "description": "create_atoms places atoms at random with a minimum distance of 0.9 sigma. At a reduced density of 0.85 the box does not take 1000 such atoms in the default 10 attempts per atom: LAMMPS inserts about 975, prints one warning (\"Only inserted ... particles out of 1000\") and goes on. The fluid is about 2.5 % less dense than stated, and its potential energy per atom is about 0.08 epsilon too high. The number inserted changes with the seed (972 to 986 in the runs made), and the error with it.",
+  "fixing_edit": "in.lammps: a minimum distance at which all 1000 atoms are inserted (0.8 sigma or less), or a lattice start; check \"Created 1000 atoms\" in the log.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L22"
+      ],
+      "note": "create_atoms page: with overlap, an insertion is attempted maxtry times and the command can end with fewer atoms than asked for."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -7,7 +7,7 @@\n # 1000 atoms at random positions in a cubic box of edge 10.5567 sigma (reduced density 0.85)\n region          box block 0 10.5567 0 10.5567 0 10.5567 units box\n create_box      1 box\n-create_atoms    1 random 1000 632441 box overlap 0.9\n+create_atoms    1 random 1000 632441 box overlap 0.8\n mass            1 1.0\n \n pair_style      lj/cut 2.5\n"
+}

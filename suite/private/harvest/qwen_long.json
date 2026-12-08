@@ -1,0 +1,21 @@
+{
+  "_comment": "Harvest only. The harness's qwen.json with max_tokens raised from 16384 to 40000: in the first harvest pass most failures were requests that hit the 16384-token cap while the model was still thinking, leaving an empty answer.",
+  "name": "qwen3.6-35b-selfhosted-maxtokens40000",
+  "provider": "openai_compatible",
+  "base_url": "http://127.0.0.1:30030/v1",
+  "base_url_env": "MDDR_QWEN_BASE_URL",
+  "model": "cs2680-model",
+  "api_key_env": "MDDR_QWEN_API_KEY",
+  "health_url": true,
+  "server_info_env": "MDDR_QWEN_SERVER_INFO",
+  "temperature": null,
+  "max_tokens": 40000,
+  "timeout_s": 900,
+  "max_retries": 2,
+  "extra_body": null,
+  "supports_seed": true,
+  "tiktoken_model": "gpt-4o",
+  "context_window": 262144,
+  "price_usd_per_mtok": null,
+  "self_hosted": true
+}

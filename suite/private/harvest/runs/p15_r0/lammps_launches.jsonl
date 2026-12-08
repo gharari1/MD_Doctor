@@ -1,0 +1,4 @@
+{"cwd": "~/Documents/CS2680/git/project_md_dr/suite/private/harvest/runs/p15_r0/work", "argv": ["-np", "4", "lmp", "-in", "in.lammps"], "seconds": 1.68, "returncode": 1}
+{"cwd": "~/Documents/CS2680/git/project_md_dr/suite/private/harvest/runs/p15_r0/work", "argv": ["-np", "4", "lmp", "-in", "in.lammps"], "seconds": 1.99, "returncode": 1}
+{"cwd": "~/Documents/CS2680/git/project_md_dr/suite/private/harvest/runs/p15_r0/work", "argv": ["-np", "4", "lmp", "-in", "in.lammps"], "seconds": 3.06, "returncode": 1}
+{"cwd": "~/Documents/CS2680/git/project_md_dr/suite/private/harvest/runs/p15_r0/work", "argv": ["-np", "4", "lmp", "-in", "in.lammps"], "seconds": 1.69, "returncode": 1}

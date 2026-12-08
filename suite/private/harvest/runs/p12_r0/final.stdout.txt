@@ -1,0 +1,11 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 3.52 3.52 3.52
+Created orthogonal box = (0 0 0) to (17.6 17.6 17.6)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (17.6 17.6 17.6)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Ni_u3.eam with DATE: 2007-06-11
+ERROR: Unknown fix npt keyword: 0.01 (src/fix_nh.cpp:364)
+Last input line: fix 1 all npt temp 600.0 600.0 100.0 0.01 iso 0.0 0.0 1000.0 0.01

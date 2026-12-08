@@ -1,0 +1,46 @@
+{
+  "key": "X7",
+  "base": "alcu_fcc_npt_300K",
+  "property": "density",
+  "system": "eam_alloy",
+  "seed_tokens": [
+    "907413",
+    "907436"
+  ],
+  "twin_seeds": [
+    907413,
+    208824,
+    161723,
+    789538,
+    829376,
+    936575,
+    298243,
+    932788,
+    373834,
+    955779,
+    421978,
+    281981,
+    133097,
+    220038,
+    944014,
+    312627
+  ],
+  "held_out_seeds": [
+    908988,
+    419482,
+    807995
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "the copper atoms chosen by type/subset, thermostat damping 0.1 ps"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "start at 300 K instead of 600 K, other seeds"
+    }
+  ],
+  "tolerance_floor": "crystal"
+}

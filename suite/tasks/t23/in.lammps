@@ -1,0 +1,33 @@
+# fcc nickel at 600 K and zero pressure: lattice constant
+
+units           metal
+atom_style      atomic
+boundary        p p p
+
+lattice         fcc 3.52
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 58.71
+
+pair_style      eam
+pair_coeff      1 1 Ni_u3.eam
+
+neighbor        1.0 bin
+neigh_modify    every 1 delay 5 check yes
+
+velocity        all create 1200.0 730219 mom yes rot yes dist gaussian
+timestep        0.002
+fix             1 all npt temp 600.0 600.0 0.2 iso 0.0 0.0 2.0
+
+thermo          2000
+thermo_style    custom step temp press lx pe
+
+# equilibration
+run             10000
+
+# production: block averages of the cubic cell edge divided by the number of cells
+reset_timestep  0
+variable        a equal lx/6
+fix             avg all ave/time 5 200 1000 v_a file lattice.dat
+run             20000

@@ -1,0 +1,60 @@
+units lj
+atom_style atomic
+boundary p p p
+log ./log.lammps
+
+# Create initial configuration
+lattice fcc 0.87
+region box block 0 4 0 4 0 4
+create_box 1 box
+create_atoms 1 box
+
+# Set mass and potential parameters
+mass 1 1.0
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+
+# Neighbor list settings
+neigh_modify delay 5 every 1 check yes
+
+# Setup thermostats and timestepping
+velocity all create 1.1 546234 dist gaussian
+timestep 0.005
+
+# Equilibration run
+fix 1 all nvt temp 1.1 1.1 0.1
+thermo 1000
+thermo_style custom step temp pe ke press density
+run 5000
+unfix 1
+
+# Define computation for coordination number
+compute cn all coordinate/number 1.5
+
+# Average the coordination number over the production run
+# We need the running average of the coordination number per atom, then averaged over all atoms.
+# coordinate/number computes the number of neighbors within the cutoff for each atom.
+# ave/time can average a vector compute. We want the mean of these values over all atoms.
+# The compute 'cn' produces a vector of length Natoms. 
+# mode=mean averages the vector values over time steps for each component index.
+# However, coordinate/number outputs a vector. ave/time with mode=mean on a vector compute
+# will output the mean value for each index k. We need the average over all atoms. 
+# A better way is to compute the scalar value which is the sum, or just take the mean of the vector.
+# Actually, 'coordinate/number' returns a vector. If we use ave/time with mode=mean,
+# it will return the average value for each atom index. That's not quite what we want directly as a single number.
+# We want the average of the coordination numbers of all atoms.
+# Let's use 'compute pe all pe' isn't helpful. 
+# Let's use 'compute c1 all reduce avg c_cn' to get the average coordination number at each step.
+# Then average that scalar over time.
+
+compute c1 all reduce avg c_cn
+fix 2 all ave/time 100 1000 1000 c_c1 mode=mean file coord_ave.dat
+
+# Production run
+fix 3 all nvt temp 1.1 1.1 0.1
+run 50000
+
+# Unfix to finalize
+unfix 2
+unfix 3
+unfix c1

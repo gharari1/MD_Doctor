@@ -1,0 +1,11 @@
+{
+  "id": "t07",
+  "statement": "Simulate liquid argon with a Lennard-Jones potential (epsilon = 0.238 kcal/mol, sigma = 3.405 Angstrom, pair cutoff 10 Angstrom with the standard long-range tail corrections to energy and pressure), 864 atoms, at 90 K and 2 atm in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged mass density of the liquid in g/cm^3 over the production run.",
+  "metric": {
+    "name": "density",
+    "units": "g/cm^3"
+  },
+  "elements": [
+    "Ar"
+  ]
+}

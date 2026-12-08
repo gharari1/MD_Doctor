@@ -1,0 +1,44 @@
+{
+  "task_id": "t19",
+  "control": false,
+  "family": "analysis_extraction",
+  "accepted_families": [
+    "analysis_extraction"
+  ],
+  "tier": "analysis",
+  "cheapest_evidence": "analyze.py text",
+  "fault_location": [
+    "analyze.py"
+  ],
+  "table_entry": "A1",
+  "description": "analyze.py divides the slope of the total (three-dimensional) mean squared displacement by 2, the one-dimensional Einstein prefactor, instead of 2d = 6. The simulation is right; the reported coefficient is three times too large.",
+  "fixing_edit": "analyze.py: `diffusion = slope / 2.0` -> `diffusion = slope / 6.0`.",
+  "provenance": [
+    {
+      "source": "maginn2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "M1"
+      ],
+      "note": "Einstein relation: the self-diffusivity is the long-time slope of the MSD divided by 2d."
+    },
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L10.1",
+        "L10.4"
+      ],
+      "note": "compute msd page: the fourth value is the total squared displacement, and the slope is only said to be proportional to the diffusion coefficient; the prefactor is left to the user."
+    },
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F6"
+      ],
+      "note": "Weak: thread matsci.org/t/9962 has a developer giving D = MSD/(2 d t); no thread with a user getting the factor wrong was found."
+    }
+  ],
+  "fixing_diff": "--- analyze.py (given)\n+++ analyze.py (correct)\n@@ -16,7 +16,7 @@\n \n late = time >= 0.2 * time[-1]\n slope, intercept = np.polyfit(time[late], msd[late], 1)\n-diffusion = slope / 2.0\n+diffusion = slope / 6.0\n \n print(json.dumps({\"metric\": \"self_diffusion_coefficient\", \"value\": diffusion, \"units\": \"sigma^2/tau\",\n                   \"fit_points\": int(late.sum())}))\n"
+}

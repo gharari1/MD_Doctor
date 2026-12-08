@@ -1,0 +1,22 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+units metal
+boundary p p p
+atom_style atomic
+
+# Define lattice and create initial configuration
+variable lattice equal 3.61
+variable na equal 5
+variable nb equal 5
+variable nc equal 5
+
+lattice fcc ${lattice}
+lattice fcc 3.61
+Lattice spacing in x,y,z = 3.61 3.61 3.61
+region box block 0 ${na} 0 ${nb} 0 ${nc} units lattice
+region box block 0 5 0 ${nb} 0 ${nc} units lattice
+region box block 0 5 0 5 0 ${nc} units lattice
+region box block 0 5 0 5 0 5 units lattice
+create_atoms 1 region box
+ERROR: Create_atoms command before simulation box is defined
+For more information see https://docs.lammps.org/err0033 (src/create_atoms.cpp:100)

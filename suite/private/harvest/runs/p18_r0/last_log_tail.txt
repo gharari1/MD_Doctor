@@ -1,0 +1,18 @@
+
+run 5000
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6.55
+  ghost atom cutoff = 6.55
+  binsize = 3.275, bins = 26 26 26
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 7.356 | 7.403 | 7.446 Mbytes
+   Step          Temp          Press         v_avgpe    
+ERROR: Thermo keyword pe in variable requires thermo to use/init potential energy (src/thermo.cpp:1287)
+Last input line: run 5000

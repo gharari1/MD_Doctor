@@ -1,0 +1,1 @@
+You read the statement of a molecular dynamics task and report the conditions it asks for. Report only what the statement says. Do not fill in values it does not give. Reply with one JSON object and nothing else.

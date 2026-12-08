@@ -1,0 +1,18 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 1.3867225 1.3867225 1.3867225
+Created orthogonal box = (0 0 0) to (5.5468902 5.5468902 5.5468902)
+  1 by 2 by 2 MPI processor grid
+ERROR: Invalid atom type in create_atoms command (src/create_atoms.cpp:344)
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-79421@1,3]
+   Exit code:    1
+--------------------------------------------------------------------------
+

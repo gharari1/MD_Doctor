@@ -1,0 +1,11 @@
+{
+  "checked_on": "2026-11-26",
+  "by": "suite builder, in the app's browser pane, after the agents' records were written",
+  "purpose": "An independent second opening of four of the recorded checks, to test whether the agents' records can be trusted.",
+  "checks": [
+    {"record": "forum.json F8", "url": "https://matsci.org/t/43083.json", "found": "Thread 'Ar liquid viscosity example is not a liquid, but a solid' (2022-06-24). A reply of 2022-06-30 says the starting solid stays metastable well above the true melting point.", "agrees": true},
+    {"record": "forum.json F1 and F2", "url": "https://matsci.org/t/8945.json", "found": "Thread of 2009-11-12: platinum with Pt_u3.eam in metal units, `fix nvt 298.0 298.0 100.0` and `velocity all create 298.0`; the user reports a constant temperature that is not the requested one.", "agrees": true},
+    {"record": "lammps_manual.json L3.1", "url": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/fix_langevin.rst", "found": "The page's note says this fix does NOT perform time integration and that a separate time-integration fix such as fix nve is needed.", "agrees": true},
+    {"record": "lammps_manual.json L4.1 and L4.2", "url": "https://raw.githubusercontent.com/lammps/lammps/stable_22Jul2025_update6/doc/src/pair_modify.rst", "found": "`tail yes` adds a long-range van der Waals tail correction to energy and pressure; the listed defaults include tail = no, shift = no, mix = geometric.", "agrees": true}
+  ]
+}

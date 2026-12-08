@@ -1,0 +1,11 @@
+{
+  "id": "t29",
+  "statement": "Simulate liquid copper with the embedded-atom potential in the file Cu_u3.eam, 500 atoms, at 1600 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, compute the radial distribution function g(r) with a bin width of 0.025 Angstrom, averaged over the production run, and report the position of its first (highest) peak in Angstrom, taken as the vertex of a parabola through the highest bin and its two neighbours.",
+  "metric": {
+    "name": "rdf_first_peak_position",
+    "units": "Angstrom"
+  },
+  "elements": [
+    "Cu"
+  ]
+}

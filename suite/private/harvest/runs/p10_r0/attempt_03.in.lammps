@@ -1,0 +1,18 @@
+log ./log.lammps
+units metal
+atom_style atomic
+boundary p p p
+lattice fcc 3.615
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 1 box
+mass 1 63.546
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0
+variable pe_per_atom equal pe/natoms
+thermo 100
+thermo_style custom step temp v_pe_per_atom
+run 5000
+fix 2 all ave/time 100 100 10000 v_pe_per_atom file pe_avg.txt
+run 10000

@@ -1,0 +1,35 @@
+log ./log.lammps
+units metal
+atom_style atomic
+boundary p p p
+atom_modify sort 0 1.0
+
+lattice fcc 3.6157
+region box block 0 5 0 5 0 5
+create_box 1 box
+create_atoms 1 region box
+
+mass 1 63.546
+
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+timestep 1.0
+thermo 100
+thermo_style custom step temp pe ke press lx ly lz
+
+fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0
+
+run 50000
+
+unfix 1
+fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0
+
+compute d all self_diffusion msd dt 1000
+variable D equal c_d[0] * 1000.0
+
+thermo 1000
+thermo_style custom step temp c_d v_D
+run 50000
+
+print "Self-diffusion coefficient: ${D} A^2/ps"

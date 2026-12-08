@@ -1,0 +1,11 @@
+{
+  "id": "t03",
+  "statement": "Simulate liquid krypton with a Lennard-Jones potential (epsilon = 0.325 kcal/mol, sigma = 3.63 Angstrom, pair cutoff 12 Angstrom with the standard long-range tail corrections to energy and pressure), 500 atoms, at 130 K and 10 atm in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged mass density of the liquid in g/cm^3 over the production run.",
+  "metric": {
+    "name": "density",
+    "units": "g/cm^3"
+  },
+  "elements": [
+    "Kr"
+  ]
+}

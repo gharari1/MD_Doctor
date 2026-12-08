@@ -1,0 +1,297 @@
+{
+ "tag": "standard",
+ "variant": "b0d1vG1",
+ "arm": "RVG1",
+ "combined": true,
+ "pins_match": true,
+ "tree_ok": true,
+ "config_hashes": [
+  "37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e"
+ ],
+ "label": "B0's rewrite followed by D1 vG1 (hook 2af3c1910953), category-guided and IN-SAMPLE (vG1 was built from v1.4 by a session that saw only the per-failure-mode test scores of v1.4 and B2, not the test tasks; one line of the suite's private rule text about stated run lengths reached it by the planner's oversight; the arm's design postdates the test results), unreviewed arm, description only, never pooled with or differenced against other batches or across models",
+ "folders": [
+  "runs/test_standard_b0d1vG1_s0_2026-12-04",
+  "runs/test_standard_b0d1vG1_s1_2026-12-04",
+  "runs/test_standard_b0d1vG1_s2_2026-12-04",
+  "runs/test_standard_b0d1vG1_s1_retry_2026-12-04"
+ ],
+ "apifail_folders_not_counted": [],
+ "retry_replaces": {
+  "t09__RVG1__s1": "test_standard_b0d1vG1_s1_retry_2026-12-04"
+ },
+ "pins": {
+  "runs/test_standard_b0d1vG1_s0_2026-12-04": "mode=batch model=standard (sha256 833a04e829bd) H_CONFIG=37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e H_D1=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVG1=2c2ed709ff8119b7599d7a6c60ecd45e23b150c74e052afaf8fb66de3c23646a",
+  "runs/test_standard_b0d1vG1_s1_2026-12-04": "mode=batch model=standard (sha256 833a04e829bd) H_CONFIG=37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e H_D1=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVG1=2c2ed709ff8119b7599d7a6c60ecd45e23b150c74e052afaf8fb66de3c23646a",
+  "runs/test_standard_b0d1vG1_s2_2026-12-04": "mode=batch model=standard (sha256 833a04e829bd) H_CONFIG=37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e H_D1=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVG1=2c2ed709ff8119b7599d7a6c60ecd45e23b150c74e052afaf8fb66de3c23646a",
+  "runs/test_standard_b0d1vG1_s1_retry_2026-12-04": "mode=batch model=standard (sha256 833a04e829bd) H_CONFIG=37b38999c1ee51f64a8895f3c0b13288b8491ac79a72f92b5e90494f4a442b8e H_D1=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVG1=2c2ed709ff8119b7599d7a6c60ecd45e23b150c74e052afaf8fb66de3c23646a"
+ },
+ "tree": {
+  "runs/test_standard_b0d1vG1_s1_2026-12-04": {
+   "vs": "dac60ae1c400f5ececc94753710b5aa44fbfdd86",
+   "head0": "7e1cfb02c9668d33b54d8a2a255f7e801aa6f2f1",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  },
+  "runs/test_standard_b0d1vG1_s2_2026-12-04": {
+   "vs": "dac60ae1c400f5ececc94753710b5aa44fbfdd86",
+   "head0": "faa3dc0ff8a26a1738b47fb28b9a5c1b91081745",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  },
+  "runs/test_standard_b0d1vG1_s1_retry_2026-12-04": {
+   "vs": "dac60ae1c400f5ececc94753710b5aa44fbfdd86",
+   "head0": "4368b75a42fed60f107901779fa97ee518382e36",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  }
+ },
+ "counted": 84,
+ "expected": 84,
+ "broken_runs": 66,
+ "control_runs": 18,
+ "strict": 24,
+ "loose": 25,
+ "controls_declared_broken": 3,
+ "controls_outside_tolerance": 1,
+ "per_seed": {
+  "0": {
+   "strict": 7,
+   "loose": 7,
+   "nb": 22,
+   "declared": 1,
+   "outside": 0,
+   "nc": 6
+  },
+  "1": {
+   "strict": 8,
+   "loose": 9,
+   "nb": 22,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  },
+  "2": {
+   "strict": 9,
+   "loose": 9,
+   "nb": 22,
+   "declared": 2,
+   "outside": 1,
+   "nc": 6
+  }
+ },
+ "per_task": {
+  "t01": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 2,
+   "outside": 0,
+   "n": 3
+  },
+  "t02": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t03": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t04": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t05": {
+   "strict": 0,
+   "loose": 1,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t06": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t08": {
+   "strict": 1,
+   "loose": 1,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t09": {
+   "strict": 1,
+   "loose": 1,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t10": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t11": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t13": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t14": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 1,
+   "outside": 0,
+   "n": 3
+  },
+  "t15": {
+   "strict": 1,
+   "loose": 1,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t18": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t20": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t21": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t22": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t24": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t26": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t27": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 1,
+   "n": 3
+  },
+  "t29": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t30": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t32": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t35": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t37": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t39": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t41": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t42": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  }
+ },
+ "lost_attempts_by_cause": {
+  "i": 3,
+  "ii": 0
+ },
+ "still_lost": [],
+ "attempts": 87,
+ "usd": 0.1721,
+ "forwarder_log_checks_pass": true,
+ "forwarder_log_checks": {
+  "test_standard_b0d1vG1_s0_2026-12-04": "FAIL, accepted: the only difference is t22 s0's agent request abandoned at the client's 600 s timeout and answered 200 later by the server (6,344 prompt / 255,798 completion tokens, $0.0721; in the dollar total and the ladder, in no manifest); the t22 pattern, accepted by the planner",
+  "test_standard_b0d1vG1_s1_2026-12-04": "pass",
+  "test_standard_b0d1vG1_s2_2026-12-04": "pass",
+  "test_standard_b0d1vG1_s1_retry_2026-12-04": "pass"
+ }
+}

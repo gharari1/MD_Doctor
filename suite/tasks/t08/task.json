@@ -1,0 +1,9 @@
+{
+  "id": "t08",
+  "statement": "Simulate a Lennard-Jones liquid in reduced units: 864 atoms, pair cutoff 4.0 sigma (plain truncation, no shift, no tail correction), at reduced density 0.80 and reduced temperature T* = 1.10 in the canonical (NVT) ensemble. After equilibration, report the time-averaged potential energy per atom in units of epsilon over the production run.",
+  "metric": {
+    "name": "potential_energy_per_atom",
+    "units": "epsilon"
+  },
+  "elements": []
+}

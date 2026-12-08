@@ -1,0 +1,285 @@
+{
+ "tag": "opus55",
+ "variant": "b0d2o1",
+ "arm": "RVD2",
+ "combined": true,
+ "pins_match": true,
+ "tree_ok": true,
+ "config_hashes": [
+  "17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88"
+ ],
+ "label": "D2 on RVG1: B0's rewrite, then D1 vG1's script-only checks before the first LAMMPS run, then D1 vG1 after each run (tools/rvD2, 1f39d7254; hook 5617f5f7f9b0; overlap 1 only: the statement request while the script is written, no early diagnostic run), category-guided and IN-SAMPLE (the arm's design postdates the test results), unreviewed arm, description only, never pooled with or differenced against other batches or across models; compared with the RVG1 batches of 2026-12-04 (a cross-batch comparison)",
+ "folders": [
+  "runs/test_opus55_b0d2o1_s0_2026-12-05",
+  "runs/test_opus55_b0d2o1_s1_2026-12-05",
+  "runs/test_opus55_b0d2o1_s2_2026-12-05"
+ ],
+ "apifail_folders_not_counted": [],
+ "retry_replaces": {},
+ "pins": {
+  "runs/test_opus55_b0d2o1_s0_2026-12-05": "mode=batch model=claude-opus-5.5 (sha256 2a4c9c4e33a4) H_CONFIG=17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88 H_D2=5617f5f7f9b0d7d792c8f0080a0702e0b4b762645b41f192cc41bc3533ed5614 H_RVD2=208e72986d86ec9310aa252eebbbea081f0a5fa0432d95a7e8edb371672d9613",
+  "runs/test_opus55_b0d2o1_s1_2026-12-05": "mode=batch model=claude-opus-5.5 (sha256 2a4c9c4e33a4) H_CONFIG=17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88 H_D2=5617f5f7f9b0d7d792c8f0080a0702e0b4b762645b41f192cc41bc3533ed5614 H_RVD2=208e72986d86ec9310aa252eebbbea081f0a5fa0432d95a7e8edb371672d9613",
+  "runs/test_opus55_b0d2o1_s2_2026-12-05": "mode=batch model=claude-opus-5.5 (sha256 2a4c9c4e33a4) H_CONFIG=17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88 H_D2=5617f5f7f9b0d7d792c8f0080a0702e0b4b762645b41f192cc41bc3533ed5614 H_RVD2=208e72986d86ec9310aa252eebbbea081f0a5fa0432d95a7e8edb371672d9613"
+ },
+ "tree": {
+  "runs/test_opus55_b0d2o1_s1_2026-12-05": {
+   "vs": "9d49259056554de61e67783ece901e67ea81d75c",
+   "head0": "9d49259056554de61e67783ece901e67ea81d75c",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  },
+  "runs/test_opus55_b0d2o1_s2_2026-12-05": {
+   "vs": "9d49259056554de61e67783ece901e67ea81d75c",
+   "head0": "9d49259056554de61e67783ece901e67ea81d75c",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  }
+ },
+ "counted": 83,
+ "expected": 84,
+ "broken_runs": 65,
+ "control_runs": 18,
+ "strict": 54,
+ "loose": 56,
+ "controls_declared_broken": 0,
+ "controls_outside_tolerance": 0,
+ "per_seed": {
+  "0": {
+   "strict": 18,
+   "loose": 18,
+   "nb": 22,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  },
+  "1": {
+   "strict": 20,
+   "loose": 21,
+   "nb": 22,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  },
+  "2": {
+   "strict": 16,
+   "loose": 17,
+   "nb": 21,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  }
+ },
+ "per_task": {
+  "t01": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t02": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t03": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t04": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t05": {
+   "strict": 1,
+   "loose": 1,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t06": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t08": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t09": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t10": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t11": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t13": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 2
+  },
+  "t14": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t15": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t18": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t20": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t21": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t22": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t24": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t26": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t27": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t29": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t30": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t32": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t35": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t37": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t39": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t41": {
+   "strict": 0,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t42": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  }
+ },
+ "lost_attempts_by_cause": {
+  "i": 0,
+  "ii": 0
+ },
+ "still_lost": [],
+ "attempts": 84,
+ "usd": 3.7697,
+ "forwarder_log_checks_pass": true,
+ "forwarder_log_checks": {
+  "test_opus55_b0d2o1_s0_2026-12-05": "pass",
+  "test_opus55_b0d2o1_s1_2026-12-05": "pass",
+  "test_opus55_b0d2o1_s2_2026-12-05": "pass"
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "t24",
+  "statement": "Simulate face-centred cubic silver with the embedded-atom potential in the file Ag_u3.eam, 500 atoms (5 x 5 x 5 conventional cells), at 500 K and zero pressure in the isothermal-isobaric (NPT) ensemble. After equilibration, report the time-averaged cubic lattice constant in Angstrom over the production run.",
+  "metric": {
+    "name": "lattice_constant",
+    "units": "Angstrom"
+  },
+  "elements": [
+    "Ag"
+  ]
+}

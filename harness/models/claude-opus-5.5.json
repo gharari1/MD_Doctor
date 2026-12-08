@@ -1,0 +1,38 @@
+{
+  "_comment": "The course API's 'claude-opus-5.5' (https://api.cs2680.com/v1, OpenAI-compatible chat completions; the same service and key as 'standard'), reached through its own forwarder on local port 30044 (env/course/forward_hosted.py; the course API's public model list does not list this id, so the forwarder describes the model from its own arguments). The forwarder holds the course key, read from ~/.config/cs2680/env; the run's worker holds only that forwarder's client token (MDDR_CLAUDE_OPUS_TOKEN). Bring it up with `bash env/course/start.sh claude-opus-5.5`, then `source env/course/env.sh claude-opus-5.5`. The run's sandbox reaches port 30044 only, and that forwarder refuses every other model, so this run can call no other model. The forwarder also refuses temperature, top_p, top_k, seed and reasoning_effort, and turns a reply with no text and no tool call, or a refusal or content-filter finish, into HTTP 502 (a model failure, outside the arm). model.server is the forwarder's description (GET /mddr/info), part of config_hash; the reply's model field is 'claude-opus-5.5'.",
+  "name": "course-claude-opus-5.5",
+  "provider": "openai_compatible",
+  "base_url": "http://127.0.0.1:30044/v1",
+  "base_url_env": "MDDR_CLAUDE_OPUS_BASE_URL",
+  "model": "claude-opus-5.5",
+  "api_key_env": "MDDR_CLAUDE_OPUS_TOKEN",
+  "health_url": true,
+  "server_info_url": true,
+  "forwarder_upstream": "https://api.cs2680.com/v1",
+  "_sampling": "Each model as the service serves it by default (the study's rule, 2026-11-30): no sampling setting and no reasoning effort is sent. Anthropic's documentation says the 5.5 Claude models take no non-default temperature, top_p or top_k and no seed; through the course router on 2026-11-30 each of these was accepted with HTTP 200 and had no visible effect, so the harness sends none and the forwarder refuses them. supports_seed is false: the three seeds of a task are repeats, not reproducible draws.",
+  "temperature": null,
+  "_max_tokens": "32768 per completion, as for 'standard' (the forwarder's cap); accepted by the router on 2026-11-30. timeout_s and max_retries as for 'standard'.",
+  "max_tokens": 32768,
+  "timeout_s": 600,
+  "_retries": "max_retries 3: a timeout, a dropped connection or HTTP 408/409/429/5xx is sent again after 1, 2, 4 s (harness/replies.py). If it still fails, or the API refuses the key or budget (401/402/403), the run ends as worker_error with model_failure set, outside the arm, and no later request is sent (model_failure_ends_run).",
+  "max_retries": 3,
+  "model_failure_ends_run": true,
+  "_reasoning": "No reasoning effort is sent: the service default applies, not verified which level (Anthropic's documentation gives medium as this model's default; whether the course router passes the provider default through is not known). A reply without the field reports no reasoning tokens: usage has only prompt_tokens, completion_tokens and total_tokens, with no completion_tokens_details, and the response names no effort. With reasoning_effort, a 'reasoning' object or a 'thinking' block the replies and counts were the same (2026-11-30 probes), so any reasoning would only be inside completion_tokens.",
+  "_replies": "As for 'standard': an empty or unreadable JSON reply is sent again up to 2 more times; upstream's JSON requests carry response_format json_schema, and the reply text is repaired if needed. On the toy task (2026-11-30, harness/evidence/hosted_claude_2026-11-30/) the base agent's JSON request came back usable as it was (llm_call outcome ok). Bare requests with response_format got the JSON object inside a ```json fence, which the repair step removes, so the router does not enforce the schema and no forced tool choice is involved.",
+  "replies": {
+    "retries": 2,
+    "json": "schema"
+  },
+  "_reply_model": "The reply's model field is exactly 'claude-opus-5.5' (recorded by the forwarder as reply_model in model.server).",
+  "_finish": "A reply cut off at max_tokens arrives with finish_reason 'length' and the text so far; the harness logs the finish reason, retries a JSON request whose cut-off reply cannot be read, and passes a cut-off plain reply on as it came. A reply with no text and no tool call, or with finish_reason content_filter or refusal, is turned by the forwarder into HTTP 502 and ends the run as a model failure; no such reply was seen on 2026-11-30.",
+  "supports_seed": false,
+  "tiktoken_model": "gpt-4o",
+  "_context_window": "Not reported by the course API; null.",
+  "context_window": null,
+  "_price": "USD per million tokens, input / output, from the user's account page on the course API (2026-11-30). The API reports no cache figures for these models, so every prompt token is priced as uncached input (no cache_read price).",
+  "price_usd_per_mtok": {
+    "input": 4.0,
+    "output": 20.0
+  },
+  "self_hosted": false
+}

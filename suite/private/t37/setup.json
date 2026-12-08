@@ -1,0 +1,48 @@
+{
+  "key": "A3",
+  "base": "argon_liquid_nvt_95K",
+  "property": "self_diffusion_coefficient",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "402137"
+  ],
+  "twin_seeds": [
+    402137,
+    245687,
+    562384,
+    925876,
+    389464,
+    185151,
+    451865,
+    775845,
+    550122,
+    541624,
+    145577,
+    830153,
+    363243,
+    166742,
+    666978,
+    930431
+  ],
+  "held_out_seeds": [
+    478469,
+    946767,
+    173716
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "production at constant energy (fix nve) after the thermostatted equilibration, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "weaker thermostat (damping 1000 fs) and a longer production, another seed"
+    }
+  ],
+  "tolerance_floor": "relative",
+  "given_only_comments": [
+    "Angstrom^2/ps -> 1e-5 cm^2/s"
+  ]
+}

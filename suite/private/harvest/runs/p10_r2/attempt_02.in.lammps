@@ -1,0 +1,36 @@
+units metal
+atom_style atomic
+boundary p p p
+atom_modify map array
+
+# Define the lattice and create atoms
+lattice fcc 3.615
+region box block 0 10 0 10 0 10
+create_box 1 box
+create_atoms 1 box
+mass 1 63.546
+
+# Set potential
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+
+# Define NPT ensemble fix
+fix 1 all npt temp 300 300 0.1 iso 0 0 1.0
+
+# Logging
+log ./log.lammps
+thermo 100
+thermo_style custom pe temp press
+
+# Equilibration run
+run 1000
+
+# Production run for averaging (restart is handled by fix npt automatically)
+run 2000
+
+unfix 1
+
+# Final report
+thermo 1
+thermo_style custom pe temp press
+run 0

@@ -1,0 +1,32 @@
+# Lennard-Jones liquid, canonical ensemble: mean potential energy per atom.
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+lattice         fcc 0.8
+region          box block 0 5 0 5 0 5
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0 2.5
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 1.0 4928459 loop geom
+fix             1 all nvt temp 2.0 2.0 0.5
+timestep        0.005
+thermo          1000
+
+# equilibration (melts the starting lattice)
+run             5000
+
+# production: block averages of the potential energy per atom and the temperature
+reset_timestep  0
+variable        pe equal pe
+variable        tk equal temp
+fix             avg all ave/time 10 100 1000 v_pe v_tk file thermo_avg.dat
+run             20000

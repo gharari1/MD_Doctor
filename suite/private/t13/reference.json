@@ -1,0 +1,110 @@
+{
+  "task_id": "t13",
+  "metric": "rdf_first_peak_position",
+  "units": "sigma",
+  "reference": 1.0764616036088837,
+  "seed_std": 0.0007128699932505975,
+  "tolerance": 0.003564349966252988,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 0.0021529232072177674,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "305117"
+  ],
+  "seeds": [
+    305117,
+    583585,
+    724589,
+    528200,
+    477771,
+    150908,
+    921743,
+    886369,
+    944289,
+    691084,
+    681354,
+    234259,
+    603802,
+    908756,
+    135521,
+    501599
+  ],
+  "twin_values": [
+    1.0763007255042676,
+    1.0760635633474416,
+    1.0770806100217885,
+    1.0786676662739652,
+    1.0764296134208629,
+    1.0763289159601632,
+    1.076459644322847,
+    1.0764359656906262,
+    1.0767883461868062,
+    1.0765726038667236,
+    1.0761897219289005,
+    1.075542570951588,
+    1.075517914401229,
+    1.0762144821264918,
+    1.0766895627408297,
+    1.076103750997608
+  ],
+  "held_out_seeds": [
+    340446,
+    219562,
+    128110
+  ],
+  "held_out_twin_values": [
+    1.076129835630087,
+    1.0761915456805988,
+    1.0772798742138385
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.09307951854834494,
+    0.07576638961990752,
+    0.22957078084424978
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    305117,
+    583585,
+    724589,
+    528200,
+    477771
+  ],
+  "given_values": [
+    54.31503627521338,
+    54.303178167372074,
+    54.35403050108943,
+    54.43338331369826,
+    54.321480671043155
+  ],
+  "given_deviations_in_tolerances": [
+    14936.405003903526,
+    14933.078139831936,
+    14947.34507046412,
+    14969.607983298194,
+    14938.213018237358
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": 1.075763145999701,
+      "deviation_in_tolerances": 0.1959565182419183,
+      "seconds": 4.34,
+      "what": "thermostat damping 1.0, twice the equilibration, another seed"
+    },
+    {
+      "name": "alt2",
+      "value": 1.075215827338132,
+      "deviation_in_tolerances": 0.3495100881076608,
+      "seconds": 3.76,
+      "what": "Langevin thermostat with fix nve instead of Nose-Hoover, other seeds"
+    }
+  ],
+  "seconds": {
+    "twin_max": 4.34,
+    "given_max": 3.88
+  },
+  "given_warnings": []
+}

@@ -1,0 +1,35 @@
+# Lennard-Jones liquid at constant temperature and pressure: number density
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+# 864 atoms, started on an fcc lattice below the liquid density
+lattice         fcc 0.60
+region          box block 0 6 0 6 0 6
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0
+pair_modify     tail yes
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 0.90 71993 mom yes rot yes dist gaussian
+timestep        0.0025
+fix             1 all npt temp 0.90 0.90 0.5 iso 0.50 0.50 5.0
+
+thermo          2000
+thermo_style    custom step temp press density pe
+
+# equilibration
+run             40000
+
+# production: block averages of the density
+reset_timestep  0
+variable        rho equal density
+fix             avg all ave/time 10 50 500 v_rho file density.dat
+run             80000

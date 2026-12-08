@@ -1,0 +1,19 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+units lj
+boundary p p p
+atom_style atomic
+
+# Define region with correct volume for density 0.80
+# V = N / rho = 864 / 0.80 = 1080.0
+# Side length L = V^(1/3) = 1080^(1/3) approx 10.260553
+region box block 0 10.260553 0 10.260553 0 10.260553
+create_box 1 box
+Created orthogonal box = (0 0 0) to (10.260553 10.260553 10.260553)
+  1 by 2 by 2 MPI processor grid
+
+# Create atoms with random placement
+# The 'seed' keyword is placed at the end in LAMMPS syntax for random creation
+create_atoms 1 random 864 12345
+ERROR: Illegal create_atoms random command: missing argument(s) (src/create_atoms.cpp:148)
+Last input line: create_atoms 1 random 864 12345

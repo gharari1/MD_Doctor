@@ -1,0 +1,32 @@
+## Task statement
+
+{{statement}}
+
+Quantity to report: {{metric_name}} (units: {{metric_units}})
+
+## What to report
+
+One JSON object with exactly these keys:
+
+{
+  "ensemble": "NVE" | "NVT" | "NPT" | "NPH" | "minimization" | "unspecified",
+  "temperature": {"value": number or null, "units": "K" | "reduced" | null},
+  "pressure": {"value": number or null, "units": text or null},
+  "density": {"value": number or null, "units": text or null},
+  "n_atoms": integer or null,
+  "timestep": {"value": number or null, "units": text or null},
+  "cutoff": {"value": number or null, "units": text or null},
+  "tail_correction": true | false | null,
+  "shifted": true | false | null,
+  "phase": "liquid" | "solid" | "gas" | null
+}
+
+- "ensemble" is the ensemble of the stage in which the quantity is measured. Use "minimization" for a static or zero-temperature calculation, and "unspecified" if the statement does not say.
+- "temperature" is the temperature at which the quantity is to be measured. Use units "reduced" for Lennard-Jones reduced units (T*, or a temperature in units of epsilon/kB) and "K" for kelvin. If the statement gives no temperature, or more than one (a scan or a ramp), use null for the value.
+- "pressure" and "density" are the values the statement fixes, with units as the statement writes them ("bar", "atm", "GPa", "g/cm^3", or "reduced" for reduced units). Use null when the statement does not fix them: a density or pressure that is to be measured is not fixed.
+- "n_atoms" is the number of atoms, if the statement gives it.
+- "timestep" is the integration timestep, if the statement gives one, with units "fs", "ps" or "reduced".
+- "cutoff" is the cutoff radius of the pair interaction, if the statement gives one, with units "sigma" or "angstrom".
+- "tail_correction" is true if the statement asks for a long-range tail correction, false if it says there is none, null if it does not say.
+- "shifted" is true if the statement says the potential is shifted to zero at the cutoff, false if it says it is not shifted, null if it does not say.
+- "phase" is the state of matter the statement says the sample is in: "liquid" for a liquid or a dense fluid, "solid" for a crystal or other solid, "gas" for a gas or vapour; null if the statement does not say.

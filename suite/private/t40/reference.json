@@ -1,0 +1,110 @@
+{
+  "task_id": "t40",
+  "metric": "potential_energy_per_atom",
+  "units": "eV",
+  "reference": -3.5000714375,
+  "seed_std": 0.00010467885412052321,
+  "tolerance": 0.0005233942706026161,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 0.00025851999786,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "844171"
+  ],
+  "seeds": [
+    844171,
+    933350,
+    605297,
+    975338,
+    733921,
+    500762,
+    487273,
+    377553,
+    939427,
+    710697,
+    424521,
+    706165,
+    184356,
+    545227,
+    520817,
+    344053
+  ],
+  "twin_values": [
+    -3.5001565,
+    -3.4999445000000002,
+    -3.5001355,
+    -3.5001154999999997,
+    -3.5000805,
+    -3.500129,
+    -3.4999235,
+    -3.5001130000000003,
+    -3.5000484999999997,
+    -3.5001525,
+    -3.5001624999999996,
+    -3.4998305000000003,
+    -3.5002160000000004,
+    -3.4999855,
+    -3.5000190000000004,
+    -3.5001305
+  ],
+  "held_out_seeds": [
+    371136,
+    866013,
+    434695
+  ],
+  "held_out_twin_values": [
+    -3.500205,
+    -3.5001759999999997,
+    -3.5000190000000004
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.255185254217766,
+    0.19977769317078078,
+    0.10018737870234615
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    844171,
+    933350,
+    605297,
+    975338,
+    733921
+  ],
+  "given_values": [
+    -3.5399485,
+    -3.5399485,
+    -3.5399485,
+    -3.5399485,
+    -3.5399485
+  ],
+  "given_deviations_in_tolerances": [
+    76.18933706340935,
+    76.18933706340935,
+    76.18933706340935,
+    76.18933706340935,
+    76.18933706340935
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": -3.5001779999999996,
+      "deviation_in_tolerances": 0.2035989042771476,
+      "seconds": 4.54,
+      "what": "velocities created at the target temperature, shorter damping times, timestep 1 fs, longer runs, another seed"
+    },
+    {
+      "name": "alt2",
+      "value": -3.4999635,
+      "deviation_in_tolerances": 0.20622598691399446,
+      "seconds": 2.18,
+      "what": "Nose-Hoover barostat (fix nph) with a Langevin thermostat instead of fix npt, longer runs, other seeds"
+    }
+  ],
+  "seconds": {
+    "twin_max": 4.54,
+    "given_max": 1.81
+  },
+  "given_warnings": []
+}

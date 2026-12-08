@@ -1,0 +1,20 @@
+{
+  "id": "p06",
+  "repeat": 1,
+  "status": "lammps_failed",
+  "run_returncode": 1,
+  "fix_attempts": 3,
+  "lammps_runs": 4,
+  "seconds": 284.3,
+  "model_config": {
+    "name": "qwen3.6-35b-selfhosted-maxtokens40000",
+    "max_tokens": 40000,
+    "extra_body": null
+  },
+  "model_requests": 4,
+  "input_tokens": 16430,
+  "output_tokens": 46382,
+  "model_seconds": 274.0,
+  "requests_at_token_cap": 0,
+  "reasoning_tokens": 45318
+}

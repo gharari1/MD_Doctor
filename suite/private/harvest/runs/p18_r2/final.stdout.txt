@@ -1,0 +1,10 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR on proc 0: Substitution for illegal variable v
+For more information see https://docs.lammps.org/err0013 (src/input.cpp:666)
+ERROR on proc 2: Substitution for illegal variable v
+For more information see https://docs.lammps.org/err0013 (src/input.cpp:666)
+ERROR on proc 3: Substitution for illegal variable v
+For more information see https://docs.lammps.org/err0013 (src/input.cpp:666)
+ERROR on proc 1: Substitution for illegal variable v
+For more information see https://docs.lammps.org/err0013 (src/input.cpp:666)

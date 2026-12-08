@@ -1,0 +1,46 @@
+{
+  "key": "S2",
+  "base": "cu_liquid_nve_1600K",
+  "property": "potential_energy_standard_error",
+  "system": "eam_metal",
+  "seed_tokens": [
+    "742211"
+  ],
+  "twin_seeds": [
+    742211,
+    196163,
+    940317,
+    101649,
+    835348,
+    436273,
+    107108,
+    401060,
+    657072,
+    753623,
+    304609,
+    259290,
+    834506,
+    983762,
+    338940,
+    155272
+  ],
+  "held_out_seeds": [
+    660233,
+    806966,
+    405112
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "the short blocks of the given script, regrouped into 400 blocks of 500 steps in the analysis, another seed",
+      "analyze": "alt1.analyze.py"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "blocks of 1000 steps instead of 500, thermostat damping 0.5 ps in the equilibration, another seed"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

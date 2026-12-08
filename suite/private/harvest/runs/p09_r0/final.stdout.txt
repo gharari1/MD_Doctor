@@ -1,0 +1,12 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 3.61 3.61 3.61
+Created orthogonal box = (0 0 0) to (18.05 18.05 18.05)
+  1 by 2 by 2 MPI processor grid
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.05 18.05 18.05)
+  create_atoms CPU = 0.000 seconds
+Reading eam potential file Cu_u3.eam with DATE: 2007-06-11
+ERROR: No values from computes, fixes, or variables used in fix ave/time command (src/fix_ave_time.cpp:71)
+Last input line: fix 2 all ave/time 1000 10000 10000 lx ly lz 
+                                                     ^^

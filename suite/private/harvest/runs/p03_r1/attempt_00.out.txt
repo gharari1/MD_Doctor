@@ -1,0 +1,15 @@
+returncode=1
+--- stdout (tail) ---
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+ERROR: Variable L: Invalid math/group/special/feature function 'pow()' in variable formula (src/variable.cpp:2418)
+
+--- stderr (tail) ---
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-mac-84879@1,2]
+   Exit code:    1
+--------------------------------------------------------------------------
+

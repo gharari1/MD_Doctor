@@ -1,0 +1,21 @@
+Give each change as an edit of the current file, in a block of exactly this form:
+
+=== EDIT: in.lammps ===
+--- REPLACE ---
+(one or more complete lines, copied exactly from the current file)
+--- WITH ---
+(the lines that take their place; nothing here deletes the lines)
+--- END ---
+=== END EDIT ===
+
+- A block may hold several REPLACE / WITH / END groups, one per place that changes.
+- The lines after REPLACE must be found exactly once in the file. If they would match more than one place, include a neighbouring line as well.
+- To insert lines, replace a neighbouring line by itself plus the new lines.
+- Give only the lines that change. Do not repeat the rest of the file.
+- Only in.lammps and analyze.py can be changed.
+
+Rules for the result:
+- in.lammps must keep writing every output file that analyze.py reads, under the same name and in the same format, unless you change analyze.py to match.
+- The reported number must come from the simulation. Never write a result value into a file: analyze.py must compute what it prints from the files the simulation wrote, and in.lammps must not print typed numbers into an output file.
+- analyze.py must keep printing, as its last line, one JSON object with the keys "metric", "value" and "units", with the same metric name.
+- analyze.py may use only the Python standard library, numpy, scipy and pandas.

@@ -1,0 +1,616 @@
+=== p01_r0  error  potential_energy_per_atom [epsilon]  fixes=None requests=3  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice sc ${a}']
+    velocity: ['velocity all create 1.10 87287 dist uniform']
+    integrators: ['fix 1 all nvt temp 1.10 1.10 0.1']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    averaging: ['fix 2 all ave/time 1000 0 50000 v_peatom']
+    runs: [50000]
+    minimize: True
+    errors: ['ERROR: Not all per-type masses are set. Type 1 is missing. (src/velocity.cpp:60)']
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p01_r1  lammps_failed  potential_energy_per_atom [epsilon]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    velocity: ['velocity all create 1.10 492745 dist gaussian']
+    integrators: ['fix 1 all nvt temp 1.10 1.10 0.1']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    neigh: ['neigh_modify delay 5 every 1']
+    averaging: ['fix 2 all ave/time 10 100 50000 file results.dat c_pe_all']
+    runs: [50000]
+    minimize: True
+    dangerous_builds: [1, 1]
+    errors: ['ERROR: No values from computes, fixes, or variables used in fix ave/time command (src/fix_ave_time.cpp:71)']
+=== p01_r2  lammps_failed  potential_energy_per_atom [epsilon]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice fcc 0.848525']
+    velocity: ['velocity all create 1.1 4527916 dist gaussian mom yes rot yes']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5']
+    runs: [10000, 50000]
+    errors: ['ERROR: Cannot set attribute mass for atom style atomic (src/set.cpp:1784)']
+=== p01_r3  error  potential_energy_per_atom [epsilon]  fixes=None requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.002
+    integrators: ['fix 1 all nvt temp 1.10 1.10 0.2', 'fix 2 all nvt temp 1.10 1.10 0.2', 'fix 1 all nvt temp 1.10 1.10 0.2']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5', 'pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5', 'pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5']
+    neigh: ['neigh_modify delay 5 every 1 check yes', 'neigh_modify delay 5 every 1 check yes', 'neigh_modify delay 5 every 1 check yes']
+    averaging: ['fix 2 all ave/time 1000 100 100000 c_mype file /dev/null mode vector']
+    runs: [50000, 100000, 50000, 100000]
+    minimize: True
+    errors: ['ERROR: Illegal create_atoms random command: missing argument(s) (src/create_atoms.cpp:148)']
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 955 (char 956)
+=== p02_r0  exit0  density [sigma^-3]  fixes=0 requests=1  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice fcc 0.92']
+    velocity: ['velocity all create 0.90 87284']
+    integrators: ['fix 1 all npt temp 0.90 0.90 0.1 iso 0.50 0.50 0.1']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0', 'pair_modify tail yes']
+    runs: [100000]
+    dangerous_builds: [4, 4]
+=== p02_r1  lammps_failed  density [sigma^-3]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    velocity: ['velocity all create 0.9 452987 dist gaussian']
+    integrators: ['fix npt all npt temp 0.90 0.90 0.1 press 0.50 0.50 1.0']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0', 'pair_modify tail yes']
+    averaging: ['fix 1 all ave/time 100 1000 10000 ${rho} file rho_ave.txt mode scalar']
+    runs: [50000, 100000]
+    errors: ['ERROR: Unknown fix npt keyword: press (src/fix_nh.cpp:364)']
+=== p02_r2  lammps_failed  density [sigma^-3]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: (default)
+    lattice: ['lattice fcc 0.844619']
+    velocity: ['velocity all create 0.90 4827294 loop geom']
+    integrators: ['fix 1 all nvt temp 0.90 0.90 0.1', 'fix 2 all npt temp 0.90 0.90 0.1 iso 0.5 0.5 100.0']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    averaging: ['fix 3 all ave/time 100 100 50000 v_density file=density.avg mode=vector']
+    runs: [5000, 20000, 50000]
+    errors: ['ERROR: Lost atoms: original 1372 current 1296']
+=== p02_r3  error  density [sigma^-3]  fixes=None requests=2  RESULT=[]
+    units: units reduced
+    timestep: (default)
+    velocity: ['velocity all create 0.90 12345 mom yes rot yes']
+    integrators: ['fix 1 all npt temp 0.90 0.90 0.1 iso 0.5 0.5 1.0']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 tail yes']
+    runs: [10000, 10000]
+    errors: ['ERROR: Unknown units style reduced (src/update.cpp:318)']
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1853 (char 1854)
+=== p03_r0  error  rdf_first_peak_height [dimensionless]  fixes=None requests=3  RESULT=[]
+    units: units lj
+    timestep: (default)
+    lattice: ['lattice fcc 1.709976']
+    velocity: ['velocity all create 1.1 87287 dist gaussian']
+    integrators: ['fix 1 all nvt temp 1.1 1.1 0.5']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    neigh: ['neighbor 2.5 bin', 'neigh_modify delay 0 every 1 check yes']
+    runs: [5000, 10000]
+    errors: ["ERROR: Expected floating point parameter instead of '-10.2609/2' in input script or data file (src/region_block.cpp:54)"]
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p03_r1  lammps_failed  rdf_first_peak_height [dimensionless]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice fcc ${a} orient x 1 0 0 orient y 0 1 0 orient z 0 0 1']
+    velocity: ['velocity all create 1.10 456789 dist gaussian mom yes rot yes']
+    integrators: ['fix 1 all nvt temp 1.10 1.10 0.5']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    neigh: ['neighbor 0.3 bin', 'neigh_modify delay 10 check yes']
+    averaging: ['fix rdf_avg all ave/time 100 1 500 compute rdf file rdf.out mode vector']
+    runs: [2000, 5000]
+    errors: ['ERROR: Unknown create_atoms command option lattice (src/create_atoms.cpp:169)']
+=== p03_r2  lammps_failed  rdf_first_peak_height [dimensionless]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: (default)
+    velocity: ['velocity all create 1.1 12345 dist uniform']
+    integrators: ['fix 1 all nvt temp 1.1 1.1 0.1']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5']
+    averaging: ['fix 2 all ave/time 100 1 1000 c_1 mode vector file rdf.dat average yes']
+    runs: [5000, 10000]
+    minimize: True
+    errors: ['ERROR: Create_box region 10.2609 does not exist (src/create_box.cpp:57)']
+=== p03_r3  error  rdf_first_peak_height [dimensionless]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1705 (char 1706)
+=== p04_r0  error  self_diffusion_coefficient [sigma^2/tau]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p04_r1  lammps_failed  self_diffusion_coefficient [sigma^2/tau]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.002
+    velocity: ['velocity all create 1.5 492897 dist uniform mom yes rot yes']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5']
+    neigh: ['neighbor 0.3 bin', 'neigh_modify delay 5 every 2 check no']
+    runs: [10000, 50000]
+    warnings: ["WARNING: No fixes with time integration, atoms won't move"]
+    errors: ['ERROR: Neighbor delay must be 0 or multiple of every setting (src/neighbor.cpp:326)']
+=== p04_r2  error  self_diffusion_coefficient [sigma^2/tau]  fixes=None requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    velocity: ['velocity all create 1.5 48279', 'velocity all create 1.5 48279']
+    integrators: ['fix 1 all nvt temp 1.5 1.5 0.1', 'fix 1 all nvt temp 1.5 1.5 0.1']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5', 'pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5']
+    neigh: ['neighbor 0.3', 'neigh_modify delay 5 every 1 check yes', 'neighbor 0.3', 'neigh_modify delay 5 every 1 check yes']
+    runs: [5000, 50000, 5000, 50000]
+    minimize: True
+    errors: ['ERROR: Create_box region [0 does not exist (src/create_box.cpp:57)']
+    agent_error: JSONDecodeError: Extra data: line 3 column 1 (char 2392)
+=== p04_r3  error  self_diffusion_coefficient [sigma^2/tau]  fixes=None requests=2  RESULT=[]
+    units: units reduced
+    timestep: (default)
+    velocity: ['velocity all create 1.5 87287 loop norm yes']
+    integrators: ['fix 1 all nvt temp 1.5 1.5 0.5', 'fix 2 all nvt temp 1.5 1.5 0.5']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5']
+    neigh: ['neigh_modify delay 5 every 2 check yes']
+    thermo_modify: ['thermo_modify lost format "atom %d" norm yes']
+    runs: [5000, 10000, 10000]
+    errors: ['ERROR: Unknown units style reduced (src/update.cpp:318)']
+    agent_error: JSONDecodeError: Invalid control character at: line 2 column 3512 (char 3513)
+=== p05_r0  lammps_failed  lattice_constant [sigma]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice fcc 1.5']
+    velocity: ['velocity all create 0.5 492867 dist gaussian']
+    integrators: ['fix 1 all npt temp 0.5 0.5 0.1 iso 0.0 0.0 1.0']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    averaging: ['fix 2 all ave/time 100 2000 20000 lattice_avg.dat v_la']
+    runs: [20000, 20000]
+    dangerous_builds: [0, 0]
+    errors: ['ERROR: No values from computes, fixes, or variables used in fix ave/time command (src/fix_ave_time.cpp:71)']
+=== p05_r2  error  lattice_constant [sigma]  fixes=None requests=2  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice fcc 0.8442 orient x 1 0 0 orient y 0 1 0 orient z 0 0 1']
+    integrators: ['fix 1 all npt temp 0.5 0.5 0.1 p 0.0 0.0 1.0 tchain 0 pchain 0']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5']
+    neigh: ['neighbor 3.0 bin', 'neigh_modify delay 5 every 1 check yes']
+    averaging: ['fix 2 all ave/time 500 100 500 v_lx v_ly v_lz mode vector']
+    runs: [5000]
+    errors: ["ERROR: Unrecognized region style 'box' (src/domain.cpp:2019)"]
+    agent_error: JSONDecodeError: Invalid control character at: line 2 column 2146 (char 2147)
+=== p05_r3  error  lattice_constant [sigma]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1907 (char 1908)
+=== p06_r0  error  coordination_number [dimensionless]  fixes=None requests=2  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    integrators: ['fix 1 all nvt temp 1.1 1.1 0.1', 'fix 2 all nvt temp 1.1 1.1 0.1']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    neigh: ['neighbor 0.3 bin', 'neigh_modify delay 5 every 2']
+    runs: [5000, 5000]
+    errors: ['ERROR: Illegal create_atoms command option 0.8 (src/create_atoms.cpp:337)']
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p06_r1  lammps_failed  coordination_number [dimensionless]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice fcc 1.709976']
+    velocity: ['velocity all create 1.1 12345 dist gaussian mom yes rot yes']
+    integrators: ['fix 1 all nvt temp 1.1 1.1 0.5']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0', 'pair_modify tail no']
+    neigh: ['neighbor 2.5 bin', 'neigh_modify delay 0 every 1', 'neighbor 1.5 bin', 'neigh_modify every 1 delay 0 check yes']
+    averaging: ['fix 2 all ave/time 100 100 10000 c_cn[1] file coord.dat ave yes']
+    runs: [5000, 10000]
+    dangerous_builds: [0, 0]
+    errors: ['ERROR: Invalid keyword nn for atom style atomic in compute property/atom command  (src/compute_property_atom.cpp:405)']
+=== p06_r2  error  coordination_number [dimensionless]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 849 (char 850)
+=== p06_r3  error  coordination_number [dimensionless]  fixes=None requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    lattice: ['lattice fcc 0.87']
+    velocity: ['velocity all create 1.1 546234 dist gaussian']
+    integrators: ['fix 1 all nvt temp 1.1 1.1 0.1', 'fix 3 all nvt temp 1.1 1.1 0.1']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0']
+    neigh: ['neigh_modify delay 5 every 1 check yes']
+    averaging: ['fix 2 all ave/time 100 1000 1000 c_c1 mode=mean file coord_ave.dat']
+    runs: [5000, 50000]
+    dangerous_builds: [0]
+    errors: ["ERROR: Unrecognized compute style 'coordinate/number' (src/modify.cpp:1298)"]
+    agent_error: JSONDecodeError: Unterminated string starting at: line 2 column 19 (char 20)
+=== p07_r0  lammps_failed  density [g/cm^3]  fixes=3 requests=4  RESULT=[]
+    units: units real
+    timestep: timestep 2.0
+    velocity: ['velocity all create 85.0 12345 mom yes rot no']
+    integrators: ['fix 1 all npt temp 85 85 0.1 iso 1.01325 1.01325 1.0 tchain 3 pchain 5', 'fix 1 all npt temp 85 85 0.1 iso 1.01325 1.01325 1.0 tchain 3 pchain 5']
+    pair: ['pair_style lj/cut 10.0', 'pair_coeff 1 1 0.238 3.405 10.0', 'pair_modify tail yes']
+    neigh: ['neighbor 2.0 bin', 'neigh_modify delay 0 check yes']
+    averaging: ['fix 2 all ave/time 100 1000 20000 v_density mode scalar file density_ave.dat']
+    runs: [20000, 20000]
+    errors: ["ERROR: Expected integer parameter instead of 'random' in input script or data file (src/create_atoms.cpp:121)"]
+=== p07_r2  lammps_failed  density [g/cm^3]  fixes=3 requests=4  RESULT=[]
+    units: units real
+    timestep: (default)
+    velocity: ['velocity all create 85.0 12345 dist uniform']
+    integrators: ['fix 1 all npt temp 85.0 85.0 0.5 iso 1.0 1.0 1.0 tloop oscillate']
+    pair: ['pair_style lj/cut 10.0', 'pair_coeff 1 1 0.238 3.405']
+    neigh: ['neigh_modify delay 5 every 2']
+    averaging: ['fix 2 all ave/time 100 500 50000 c_vol file density_vol.dat mode scalar', 'fix 3 all ave/time 100 500 50000 v_rho file density.dat mode scalar']
+    runs: [5000, 50000, 0]
+    errors: ['ERROR: Create_box region 35 does not exist (src/create_box.cpp:57)']
+=== p07_r3  lammps_failed  density [g/cm^3]  fixes=10 requests=11  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc ${a}']
+    integrators: ['fix 1 all npt temp 85.0 85.0 1.0 iso press 1.0 1.0 1.0']
+    pair: ['pair_style lj/cut 10.0', 'pair_coeff 1 1 0.238 3.405 10.0 tail yes']
+    neigh: ['neigh_modify delay 5 every 2 one yes']
+    runs: [10000, 50000]
+    errors: ['ERROR: Unknown command: tail yes (src/input.cpp:315)']
+=== p08_r0  lammps_failed  self_diffusion_coefficient [1e-5 cm^2/s]  fixes=3 requests=4  RESULT=[]
+    units: units real
+    timestep: timestep 0.002
+    lattice: ['lattice fcc ${a}']
+    velocity: ['velocity all create 95.0 12345 dist gaussian']
+    integrators: ['fix 1 all nvt temp 95.0 95.0 100.0']
+    pair: ['pair_style lj/cut 10.0', 'pair_coeff 1 1 0.238 3.405']
+    runs: [20000, 500000]
+    dangerous_builds: [0, 0]
+    errors: ['ERROR: Unknown compute msd keyword: atom (src/compute_msd.cpp:56)']
+=== p08_r2  error  self_diffusion_coefficient [1e-5 cm^2/s]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Invalid control character at: line 2 column 1542 (char 1543)
+=== p08_r3  error  self_diffusion_coefficient [1e-5 cm^2/s]  fixes=None requests=2  RESULT=[]
+    units: units real
+    timestep: timestep 0.002
+    velocity: ['velocity all create 95.0 482734 dist gaussian mom yes rot no', 'velocity all zero center', 'velocity all zero center']
+    integrators: ['fix 1 all nvt temp 95.0 95.0 0.5', 'fix 4 all nve']
+    pair: ['pair_style lj/cut 10.0', 'pair_coeff 1 1 0.238 3.405 10.0']
+    thermo_modify: ['thermo_modify tail yes']
+    averaging: ['fix 2 all ave/auto 1000 10 10000000 msd c_msd[1] c_msd[2] c_msd[3] file msd.dat ave time', 'fix 3 all ave/time 100 10 10000000 c_msd[1] c_msd[2] c_msd[3] file msd_xyz.dat mode vector', 'fix 5 all ave/time 100 10000000 1000000000 c_msd[1] c_msd[2] c_msd[3] file msd_components.dat mode vector']
+    runs: [100000, 500000]
+    minimize: True
+    errors: ['ERROR: Mass command before simulation box is defined']
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 3058 (char 3059)
+=== p09_r0  lammps_failed  lattice_constant [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 0.001
+    lattice: ['lattice fcc 3.61']
+    velocity: ['velocity all create 300.0 4827979 mom yes rot yes']
+    integrators: ['fix 1 all npt temp 300.0 300.0 0.1 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 1000 10000 10000 lx ly lz']
+    runs: [20000]
+    errors: ['ERROR: No values from computes, fixes, or variables used in fix ave/time command (src/fix_ave_time.cpp:71)']
+=== p09_r2  error  lattice_constant [Angstrom]  fixes=None requests=3  RESULT=[]
+    units: units metal
+    timestep: timestep 0.002
+    lattice: ['lattice fcc 3.61']
+    integrators: ['fix 1 all npt temp 300.0 300.0 0.1 z 0.0 0.0 1.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 100 5000 5000 v_lx mode vector file lx_avg.dat ave running', 'fix 3 all ave/time 100 5000 5000 v_ly mode vector file ly_avg.dat ave running', 'fix 4 all ave/time 100 5000 5000 v_lz mode vector file lz_avg.dat ave running', 'fix 2 all ave/time 100 5000 5000 v_lx mode vector file lx_avg.dat ave running', 'fix 3 all ave/time 100 5000 5000 v_ly mode vector file ly_avg.dat ave running', 'fix 4 all ave/time 100 5000 5000 v_lz mode vector file lz_avg.dat ave running']
+    runs: [5000, 50000, 10000]
+    minimize: True
+    dangerous_builds: [0]
+    errors: ['ERROR: Unknown command: thermo_log ./log.lammps (src/input.cpp:315)']
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 2012 (char 2013)
+=== p09_r3  error  lattice_constant [Angstrom]  fixes=None requests=8  RESULT=[]
+    units: units metal
+    timestep: timestep 0.002
+    lattice: ['lattice fcc 3.615']
+    velocity: ['velocity all create 300.0 12345 dist gaussian']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    neigh: ['neighbor 2.0 bin', 'neigh_modify delay 10']
+    averaging: ['fix 2 all ave/time 100 1 2000 v_la screen yes file lattice_constant_avg.dat']
+    runs: [5000, 10000]
+    dangerous_builds: [0]
+    errors: ['ERROR: Unknown fix ave/time keyword screen (src/fix_ave_time.cpp:1097)']
+    agent_error: JSONDecodeError: Unterminated string starting at: line 2 column 19 (char 20)
+=== p10_r0  lammps_failed  potential_energy_per_atom [eV]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 3.615']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 100 100 10000 v_pe_per_atom file pe_avg.txt']
+    runs: [5000, 10000]
+    errors: ['ERROR: Thermo keyword pe in variable requires thermo to use/init potential energy (src/thermo.cpp:1287)']
+=== p10_r1  lammps_failed  potential_energy_per_atom [eV]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 1.0
+    lattice: ['lattice fcc 3.6157']
+    velocity: ['velocity all create 300.0 12345 dist uniform']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 100 100 100 pe_all']
+    runs: [5000, 10000]
+    minimize: True
+    dangerous_builds: [0, 0]
+    errors: ['ERROR: Lost atoms: original 500 current 1']
+=== p10_r2  exit0  potential_energy_per_atom [eV]  fixes=2 requests=3  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 3.615']
+    integrators: ['fix 1 all npt temp 300 300 0.1 iso 0 0 1.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    runs: [1000, 2000, 0]
+    dangerous_builds: [0, 0, 0, 0, 0, 0]
+    warnings: ["WARNING: No fixes with time integration, atoms won't move"]
+=== p10_r3  error  potential_energy_per_atom [eV]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1157 (char 1158)
+=== p11_r0  error  density [g/cm^3]  fixes=None requests=2  RESULT=[]
+    units: units real
+    timestep: (default)
+    lattice: ['lattice fcc 4.0505']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso press 1.0 1.0 1000.0']
+    pair: ['pair_style eam/alloy', 'pair_coeff * * Al_zhou.eam.alloy Al']
+    neigh: ['neighbor 2.0 bin', 'neigh_modify delay 0 every 1']
+    averaging: ['fix 2 all ave/time 100 1000 1000000 "v_rho_gcc" file density_ave.txt ave running']
+    runs: [2000]
+    errors: ['ERROR: Pair_coeff command before simulation box is defined']
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p11_r2  lammps_failed  density [g/cm^3]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 4.05']
+    velocity: ['velocity all create 300.0 12345']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 1.0 1.0 1000.0']
+    pair: ['pair_style eam/alloy', 'pair_coeff * * Al_zhou.eam.alloy Al']
+    thermo_modify: ['thermo_modify normalize yes']
+    averaging: ['fix 2 all ave/time 100 100 5000 v_density ave_file density_avg.txt']
+    runs: [5000, 5000]
+    errors: ['ERROR: Mass command before simulation box is defined']
+=== p11_r3  exit0  density [g/cm^3]  fixes=9 requests=10  RESULT=[]
+    units: units metal
+    timestep: timestep 0.001
+    lattice: ['lattice fcc 4.05']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 0.0001 0.0001 1000.0']
+    pair: ['pair_style eam/alloy', 'pair_coeff * * Al_zhou.eam.alloy Al']
+    averaging: ['fix 2 all ave/time 100 1 100 v_density file density_avg.txt']
+    runs: [10000, 50000]
+    dangerous_builds: [0, 0]
+=== p12_r0  lammps_failed  lattice_constant [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 1.0
+    lattice: ['lattice fcc 3.52']
+    velocity: ['velocity all create 600.0 12345 dist gaussian']
+    integrators: ['fix 1 all npt temp 600.0 600.0 100.0 0.01 iso 0.0 0.0 1000.0 0.01']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Ni_u3.eam']
+    averaging: ['fix 2 all ave/time 100 1000 1000 v_a file avg_lattice.dat mode scalar']
+    runs: [10000, 20000]
+    errors: ['ERROR: Unknown fix npt keyword: 0.01 (src/fix_nh.cpp:364)']
+=== p12_r1  error  lattice_constant [Angstrom]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p12_r2  lammps_failed  lattice_constant [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 1.762']
+    velocity: ['velocity all create 600.0 542457 dist gaussian']
+    integrators: ['fix 1 all npt temp 600.0 600.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Ni_u3.eam']
+    averaging: ['fix 2 all ave/time 100 10000 50001 lx ly lz mode vector file lattice_ave.txt']
+    runs: [10000, 50000]
+    errors: ['ERROR: Illegal create_atoms command option lattice (src/create_atoms.cpp:337)']
+=== p12_r3  lammps_failed  lattice_constant [Angstrom]  fixes=10 requests=11  RESULT=[]
+    units: units metal
+    timestep: timestep 0.001
+    lattice: ['lattice fcc 3.5235', 'lattice fcc 3.5235']
+    integrators: ['fix 1 all npt temp 600.0 600.0 10000.0 iso 0.0 0.0 100000.0', 'fix 1 all npt temp 600.0 600.0 10000.0 iso 0.0 0.0 100000.0', 'fix 1 all npt temp 600.0 600.0 10000.0 iso 0.0 0.0 100000.0', 'fix 1 all npt temp 600.0 600.0 10000.0 iso 0.0 0.0 100000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Ni_u3.eam', 'pair_style eam', 'pair_coeff 1 1 Ni_u3.eam']
+    averaging: ['fix 2 all ave/time 100 100 1 v_lx v_ly v_lz ave one file lattice_constant.dat', 'fix 2 all ave/time 100 100 2 v_lx v_ly v_lz ave one file lattice_constant.dat', 'fix 2 all ave/time 10 100 1 v_lx v_ly v_lz ave one file lattice_constant.dat', 'fix 2 all ave/time 1 1 1 v_lx v_ly v_lz ave one file lattice_constant.dat', 'fix 2 all ave/time 10 100 1 v_lx v_ly v_lz ave one file lattice_constant.dat']
+    runs: [20000, 10000, 20000, 50000, 1000, 1, 50000, 1000, 0]
+    dangerous_builds: [0, 0]
+    errors: ['ERROR: Inconsistent fix ave/time nevery/nrepeat/nfreq values (src/fix_ave_time.cpp:132)']
+=== p13_r0  lammps_failed  density [g/cm^3]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 1.0
+    velocity: ['velocity all create 1600.0 87287 dist gaussian mom yes rot no']
+    integrators: ['fix 1 all npt temp 1600.0 1600.0 100.0 press 0.0 0.0 100.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 100 100 20000 v_rho file density_avg.txt mode scalar']
+    runs: [10000, 20000]
+    errors: ['ERROR: Unknown fix npt keyword: press (src/fix_nh.cpp:364)']
+=== p13_r2  lammps_failed  density [g/cm^3]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    velocity: ['velocity all create 1600.0 482793 dist gaussian']
+    integrators: ['fix 1 all npt temp 1600.0 1600.0 100.0 p 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 100 1 5000 v_density file output yes']
+    runs: [5000]
+    errors: ['ERROR: Illegal create_atoms random command: missing argument(s) (src/create_atoms.cpp:148)']
+=== p13_r3  error  density [g/cm^3]  fixes=None requests=7  RESULT=[]
+    units: units metal
+    timestep: timestep 0.001
+    lattice: ['lattice fcc ${lattice}']
+    velocity: ['velocity all create 1600 492845 dist gaussian']
+    integrators: ['fix 1 all npt temp 1600 1600 0.1 press 0 0 1.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    neigh: ['neighbor 2.0', 'neigh_modify delay 0 every 1 check yes']
+    averaging: ['fix 2 all ave/time 100 500 50000 v_density file density.dat mode average']
+    runs: [5000, 50000]
+    errors: ['ERROR: Create_atoms command before simulation box is defined']
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p14_r0  lammps_failed  self_diffusion_coefficient [Angstrom^2/ps]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 1.0
+    lattice: ['lattice fcc 3.6157']
+    velocity: ['velocity all create 1600.0 87287 mom yes rot yes dist gaussian']
+    integrators: ['fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0', 'fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    runs: [50000, 50000]
+    errors: ['ERROR: Create_box region region does not exist (src/create_box.cpp:57)']
+=== p14_r2  error  self_diffusion_coefficient [Angstrom^2/ps]  fixes=None requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    velocity: ['velocity all create 1600.0 12345 dist gaussian']
+    integrators: ['fix 1 all npt temp 1600.0 1600.0 100.0 press 0.0 0.0 1000.0', 'fix 2 all nve']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    neigh: ['neighbor 2.0 bin', 'neigh_modify delay 5']
+    runs: [10000]
+    errors: ['ERROR: Pair_coeff command before simulation box is defined']
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 3513 (char 3514)
+=== p14_r3  lammps_failed  self_diffusion_coefficient [Angstrom^2/ps]  fixes=10 requests=11  RESULT=[]
+    units: units metal
+    timestep: timestep 0.002
+    velocity: ['velocity all create 1600.0 12345 mom yes rot yes']
+    integrators: ['fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 5000.0', 'fix 3 all nvt temp 1600.0 1600.0 100.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    runs: [20000, 50000]
+    minimize: True
+    dangerous_builds: [0, 0]
+    warnings: ['WARNING: A per-atom density exceeded rhomax of EAM potential table - a linear extrapolation to the energy was made (src/MANYBODY/pair_eam.cpp:335)']
+    errors: ['ERROR: Lost atoms: original 500 current 39']
+=== p15_r0  lammps_failed  rdf_first_peak_position [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 0.001
+    lattice: ['lattice fcc 3.6148']
+    velocity: ['velocity all create 300 12345 dist gaussian mom yes rot yes']
+    integrators: ['fix 1 all npt temp 1600 1600 1000 iso 0 0 1000']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    neigh: ['neighbor 2.5 bin', 'neigh_modify delay 5 check yes']
+    averaging: ['fix rdf all ave/time 500 50 g_r.dat c_rdf[] mode vector']
+    runs: [20000, 100000]
+    minimize: True
+    errors: ['ERROR: Create_atoms command before simulation box is defined']
+=== p15_r2  lammps_failed  rdf_first_peak_position [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 0.001
+    velocity: ['velocity all create 1600.0 874345 mom yes rot yes dist gaussian']
+    integrators: ['fix 1 all npt temp 1600.0 1600.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    thermo_modify: ['thermo_modify lost compress yes']
+    averaging: ['fix 2 all ave/time 1 1000 100000 c_rdf[*] file rdf_avg.txt mode vector']
+    runs: [10000, 200000]
+    errors: ['ERROR: Pair_coeff command before simulation box is defined']
+=== p15_r3  error  rdf_first_peak_position [Angstrom]  fixes=None requests=6  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 3.615']
+    velocity: ['velocity all create 1600.0 48279 dist gaussian']
+    integrators: ['fix 1 all npt temp 1600.0 1600.0 0.1 pressure 0.0 0.0 1.0', 'fix 2 all nve']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 3 all ave/time 10 100 5000 c_rdf mode vector file rdf_profile.txt']
+    runs: [5000, 10000]
+    errors: ['ERROR: Unknown fix npt keyword: pressure (src/fix_nh.cpp:364)']
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1029 (char 1030)
+=== p16_r0  lammps_failed  lattice_constant [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 3.615']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam/alloy', 'pair_coeff * * CuNi.eam.alloy Cu Ni']
+    averaging: ['fix 2 all ave/time 100 1000 100000 v_a file lattice_constant.dat sum no']
+    runs: [20000, 50000]
+    minimize: True
+    errors: ['ERROR: Illegal create_atoms command: missing argument(s) (src/create_atoms.cpp:120)']
+=== p16_r1  error  lattice_constant [Angstrom]  fixes=None requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 3.61055']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 0.0 0.0 10000.0']
+    pair: ['pair_style eam/alloy', 'pair_coeff * * CuNi.eam.alloy Cu Ni']
+    neigh: ['neigh_modify delay 0 every 1 check yes']
+    averaging: ['fix 2 all ave/time 100 100 100 v_a file lattice_avg.txt ave running']
+    runs: [5000, 10000]
+    errors: ['ERROR: Unknown group command keyword: random (src/group.cpp:536)']
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p16_r2  error  lattice_constant [Angstrom]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1551 (char 1552)
+=== p16_r3  error  lattice_constant [Angstrom]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 3883 (char 3884)
+=== p17_r0  error  potential_energy_per_atom [eV]  fixes=None requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 1.0
+    lattice: ['lattice fcc 3.58']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 press 0.0 0.0 100.0']
+    pair: ['pair_style eam/alloy', 'pair_coeff * * CuNi.eam.alloy Cu Ni']
+    neigh: ['neighbor 1.5 bin', 'neigh_modify delay 5 check yes']
+    averaging: ['fix 2 all ave/time 10 100 20000 v_pe_per_atom units scalar file pe_avg.txt']
+    runs: [20000]
+    errors: ['ERROR: Invalid range string: ni (src/set.cpp:161)']
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p17_r2  error  potential_energy_per_atom [eV]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1903 (char 1904)
+=== p17_r3  error  potential_energy_per_atom [eV]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Invalid control character at: line 2 column 540 (char 541)
+=== p18_r0  error  potential_energy_per_atom [eV]  fixes=None requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 1.0
+    lattice: ['lattice fcc 4.09']
+    velocity: ['velocity all create 500.0 12345 mom yes rot yes dist gaussian']
+    integrators: ['fix 1 all npt temp 500.0 500.0 100.0 iso 0.0 0.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Ag_u3.eam']
+    neigh: ['neighbor 1.0 bin', 'neigh_modify delay 0 every 1']
+    averaging: ['fix 2 all ave/time 100 1 10000 v_avgpe ave one']
+    runs: [5000, 10000]
+    errors: ['ERROR: Thermo keyword pe in variable requires thermo to use/init potential energy (src/thermo.cpp:1287)']
+    agent_error: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p18_r2  lammps_failed  potential_energy_per_atom [eV]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    lattice: ['lattice fcc 4.085']
+    integrators: ['fix 1 all npt temp 500 500 100 zero zero 1000']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Ag_u3.eam']
+    averaging: ['fix 2 all ave/time 1 1 1000 f_1 pe file ./ave_pe.dat ave once']
+    runs: [1000]
+    errors: ['ERROR on proc 0: Substitution for illegal variable v', 'ERROR on proc 1: Substitution for illegal variable v', 'ERROR on proc 2: Substitution for illegal variable v', 'ERROR on proc 3: Substitution for illegal variable v']
+=== p18_r3  lammps_failed  potential_energy_per_atom [eV]  fixes=10 requests=11  RESULT=[]
+    units: units metal
+    timestep: timestep 0.002
+    lattice: ['lattice fcc 4.092']
+    integrators: ['fix 1 all npt temp 500.0 500.0 0.1 0.0 0.0 1.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Ag_u3.eam']
+    averaging: ['fix 2 all ave/time 100 1000 10000 v_pe atom mode vector']
+    runs: [10000, 10000]
+    errors: ['ERROR: Unknown fix npt keyword: 0.0 (src/fix_nh.cpp:364)']
+=== p19_r0  lammps_failed  lattice_constant [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: timestep 1.0
+    lattice: ['lattice fcc 3.6153']
+    velocity: ['velocity all create 300.0 12345 mom yes rot yes']
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 100000.0 100000.0 1000.0']
+    pair: ['pair_style eam Cu_u3.eam', 'pair_coeff * * Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 1000 1000 10000 v_a']
+    runs: [20000]
+    errors: ['ERROR: Illegal pair_style command (src/MANYBODY/pair_eam.cpp:440)']
+=== p19_r2  lammps_failed  lattice_constant [Angstrom]  fixes=3 requests=4  RESULT=[]
+    units: units metal
+    timestep: (default)
+    integrators: ['fix 1 all npt temp 300.0 300.0 100.0 iso 10.0 10.0 1000.0']
+    pair: ['pair_style eam', 'pair_coeff 1 1 Cu_u3.eam']
+    averaging: ['fix 2 all ave/time 100 1 10000 v_lx file lattice_constant.dat mode vector']
+    runs: [10000]
+    errors: ["ERROR: Expected floating point parameter instead of '5*3.615' in input script or data file (src/region_block.cpp:72)"]
+=== p19_r3  error  lattice_constant [Angstrom]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 1436 (char 1437)
+=== p20_r0  lammps_failed  potential_energy_per_atom [epsilon_AA]  fixes=3 requests=4  RESULT=[]
+    units: units lj
+    timestep: timestep 0.005
+    velocity: ['velocity all create 1.0 492877 dist gaussian mom yes rot yes']
+    integrators: ['fix nvt all nvt temp 1.0 1.0 0.5']
+    pair: ['pair_style lj/cut 2.5', 'pair_coeff 1 1 1.0 1.0 2.5', 'pair_coeff 1 2 1.5 0.8 2.0', 'pair_coeff 2 2 0.5 0.88 2.2']
+    neigh: ['neighbor 0.3 bin', 'neigh_modify every 10 delay 0 check yes']
+    averaging: ['fix 2 all ave/time 1000 1000 50000 v_pe cvar totalpe']
+    runs: [10000, 50000]
+    minimize: True
+    errors: ['ERROR: Create_atoms region region does not exist (src/create_atoms.cpp:158)']
+=== p20_r2  error  potential_energy_per_atom [epsilon_AA]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Expecting ',' delimiter: line 2 column 3021 (char 3022)
+=== p20_r3  error  potential_energy_per_atom [epsilon_AA]  fixes=None requests=1  RESULT=[]
+    units: (default lj)
+    timestep: (default)
+    agent_error: JSONDecodeError: Invalid \escape: line 2 column 1438 (char 1439)

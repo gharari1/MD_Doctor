@@ -1,0 +1,6 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+Created orthogonal box = (-20 -20 -20) to (20 20 20)
+  1 by 2 by 2 MPI processor grid
+ERROR: Illegal create_atoms random command: missing argument(s) (src/create_atoms.cpp:148)
+Last input line: create_atoms 1 random 500 box

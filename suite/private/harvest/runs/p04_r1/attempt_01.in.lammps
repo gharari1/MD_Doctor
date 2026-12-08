@@ -1,0 +1,33 @@
+units lj
+atom_style atomic
+boundary p p p
+dimension 3
+atom_modify map array no
+
+log ./log.lammps
+
+region box block 0 9.4103 0 9.4103 0 9.4103
+create_box 1 box
+create_atoms 1 random 500 48271 box
+
+mass 1 1.0
+velocity all create 1.5 492897 dist uniform mom yes rot yes
+
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+
+neighbor 0.3
+neigh_modify delay 5 every 2 check no
+
+timestep 0.002
+
+thermo 100
+thermo_style custom step temp density press
+
+run 10000
+
+fix 1 all msd com off
+run 50000
+
+variable D equal msd[2] / 6.0 / 100.0
+print "Self-diffusion coefficient (sigma^2/tau): ${D}"

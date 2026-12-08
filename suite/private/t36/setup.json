@@ -1,0 +1,46 @@
+{
+  "base": "ag_fcc_fixedV_500K",
+  "property": "potential_energy_per_atom",
+  "system": "eam_metal",
+  "seed_tokens": [
+    "266403",
+    "904177"
+  ],
+  "twin_seeds": [
+    266403,
+    885425,
+    257190,
+    837797,
+    866680,
+    390337,
+    470036,
+    844780,
+    494224,
+    712154,
+    937627,
+    423629,
+    850548,
+    308865,
+    468182,
+    121089
+  ],
+  "held_out_seeds": [
+    442501,
+    330131,
+    737606
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "Nose-Hoover thermostat (fix nvt) instead of Langevin + nve, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "Langevin damping 1.0 ps instead of 0.2 ps, twice the production length, other seeds"
+    }
+  ],
+  "tolerance_floor": "energy",
+  "temperature": 500.0
+}

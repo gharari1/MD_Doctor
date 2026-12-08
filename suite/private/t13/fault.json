@@ -1,0 +1,28 @@
+{
+  "task_id": "t13",
+  "control": false,
+  "family": "analysis_extraction",
+  "accepted_families": [
+    "analysis_extraction"
+  ],
+  "tier": "analysis",
+  "cheapest_evidence": "analyze.py text",
+  "fault_location": [
+    "analyze.py"
+  ],
+  "table_entry": "A6",
+  "description": "A `fix ave/time ... mode vector` file has four columns per row: the row index, then the three values of compute rdf (bin centre, g(r), coordination). analyze.py takes the first column as the distance, so the 'peak position' it reports is a bin number (about 54) instead of about 1.08 sigma.",
+  "fixing_edit": "analyze.py: `r = table[:, 0]` -> `r = table[:, 1]`.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L11",
+        "L12"
+      ],
+      "note": "compute rdf gives the bin coordinate, g(r) and the coordination number per bin; fix ave/time in vector mode writes one row per bin, with the row index first."
+    }
+  ],
+  "fixing_diff": "--- analyze.py (given)\n+++ analyze.py (correct)\n@@ -17,7 +17,7 @@\n             continue\n         rows.append([float(x) for x in parts])\n table = np.array(rows)\n-r = table[:, 0]\n+r = table[:, 1]\n g = table[:, 2]\n \n i = int(np.argmax(g))\n"
+}

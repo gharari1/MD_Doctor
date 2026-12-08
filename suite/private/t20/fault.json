@@ -1,0 +1,36 @@
+{
+  "task_id": "t20",
+  "control": false,
+  "family": "units_parameters",
+  "accepted_families": [
+    "units_parameters",
+    "force_field"
+  ],
+  "tier": "script",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "U3",
+  "description": "The element names at the end of `pair_coeff * * CuNi.eam.alloy ...` are mapped, in order, to atom types 1, 2. The script builds the alloy with type 1 as the majority species (copper, by its comment and its mass) and lists the elements as `Ni Cu`. LAMMPS therefore treats the 375 majority atoms as nickel: the alloy simulated is 75 % Ni, not 75 % Cu, and its lattice constant is about 0.05 Angstrom too small.",
+  "fixing_edit": "in.lammps: `pair_coeff * * CuNi.eam.alloy Ni Cu` -> `pair_coeff * * CuNi.eam.alloy Cu Ni`.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L15"
+      ],
+      "note": "pair_style eam/alloy: the element names after the file name map, in order, to atom types 1, 2, ..."
+    },
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F7"
+      ],
+      "note": "Weak: thread matsci.org/t/60375 shows confusion about the order, not a silently wrong material."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -14,7 +14,7 @@\n mass            2 58.693\n \n pair_style      eam/alloy\n-pair_coeff      * * CuNi.eam.alloy Ni Cu\n+pair_coeff      * * CuNi.eam.alloy Cu Ni\n \n neighbor        1.0 bin\n neigh_modify    every 1 delay 5 check yes\n"
+}

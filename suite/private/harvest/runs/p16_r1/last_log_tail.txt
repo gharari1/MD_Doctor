@@ -1,0 +1,19 @@
+units metal
+atom_style atomic
+boundary p p p
+atom_modify map array
+
+lattice fcc 3.61055
+Lattice spacing in x,y,z = 3.61055 3.61055 3.61055
+region box block 0 5 0 5 0 5 units lattice
+create_box 2 box
+Created orthogonal box = (0 0 0) to (18.05275 18.05275 18.05275)
+  1 by 2 by 2 MPI processor grid
+create_atoms 1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.05275 18.05275 18.05275)
+  create_atoms CPU = 0.000 seconds
+
+group ni random 125
+ERROR: Unknown group command keyword: random (src/group.cpp:536)
+Last input line: group ni random 125

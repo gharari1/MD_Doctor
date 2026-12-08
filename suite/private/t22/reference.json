@@ -1,0 +1,110 @@
+{
+  "task_id": "t22",
+  "metric": "coordination_number",
+  "units": "dimensionless",
+  "reference": 11.269036519732753,
+  "seed_std": 0.0021763796815426257,
+  "tolerance": 0.022538073039465506,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise; each task's setup.json names which of the three applies",
+  "tolerance_set_by": "relative floor",
+  "tolerance_floor": 0.022538073039465506,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "590021"
+  ],
+  "seeds": [
+    590021,
+    669264,
+    299903,
+    824500,
+    543953,
+    491527,
+    247000,
+    238481,
+    520441,
+    331487,
+    547730,
+    158616,
+    186539,
+    438283,
+    731764,
+    648478
+  ],
+  "twin_values": [
+    11.267008501527137,
+    11.269973483165636,
+    11.270859135741064,
+    11.269809582217741,
+    11.269965916733806,
+    11.266997568721962,
+    11.265345726744417,
+    11.269899959206327,
+    11.271678883597938,
+    11.270204837366437,
+    11.27082650153707,
+    11.271638913778123,
+    11.26533115687664,
+    11.269117719999379,
+    11.270010983154299,
+    11.265915445356061
+  ],
+  "held_out_seeds": [
+    236636,
+    764824,
+    657272
+  ],
+  "held_out_twin_values": [
+    11.271044136112199,
+    11.267624833189593,
+    11.267103473557912
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.08907666489191708,
+    0.06263563618270807,
+    0.08576803222955864
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    590021,
+    669264,
+    299903,
+    824500,
+    543953
+  ],
+  "given_values": [
+    0.7986318120699999,
+    0.7987387251199998,
+    0.7988247765599998,
+    0.79871227964,
+    0.7987640424399999
+  ],
+  "given_deviations_in_tolerances": [
+    464.5652132428736,
+    464.5604695786831,
+    464.55665153089126,
+    464.5616429478506,
+    464.5593462652589
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": 11.256,
+      "deviation_in_tolerances": 0.5784221086658436,
+      "seconds": 3.61,
+      "what": "the running coordination column of compute rdf read at 1.5 sigma, another seed, thermostat damping 1.0"
+    },
+    {
+      "name": "alt2",
+      "value": 11.270393085266825,
+      "deviation_in_tolerances": 0.0601899519846682,
+      "seconds": 3.53,
+      "what": "Langevin thermostat with fix nve instead of Nose-Hoover, other seeds"
+    }
+  ],
+  "seconds": {
+    "twin_max": 3.69,
+    "given_max": 3.69
+  },
+  "given_warnings": []
+}

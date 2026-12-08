@@ -1,0 +1,285 @@
+{
+ "tag": "opus55",
+ "variant": "b0b2",
+ "arm": "RVLC",
+ "combined": true,
+ "pins_match": true,
+ "tree_ok": true,
+ "config_hashes": [
+  "17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88"
+ ],
+ "label": "B0's rewrite followed by B2's generic re-check (the full LLM check; hook source 2af3c1910953, B2's files unchanged), IN-SAMPLE (the arm's design postdates the test results; built as the like-for-like partner of RVG1 on the user's word), unreviewed arm, description only, never pooled with or differenced against other batches or across models",
+ "folders": [
+  "runs/test_opus55_b0b2_s0_2026-12-04",
+  "runs/test_opus55_b0b2_s1_2026-12-04",
+  "runs/test_opus55_b0b2_s2_2026-12-04"
+ ],
+ "apifail_folders_not_counted": [],
+ "retry_replaces": {},
+ "pins": {
+  "runs/test_opus55_b0b2_s0_2026-12-04": "mode=batch model=claude-opus-5.5 (sha256 2a4c9c4e33a4) H_CONFIG=17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88 H_B2=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVLC=c612d1962c523f3aaab1dc454f97b71fb15090b704b5608f7c8b4b84b632ceae",
+  "runs/test_opus55_b0b2_s1_2026-12-04": "mode=batch model=claude-opus-5.5 (sha256 2a4c9c4e33a4) H_CONFIG=17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88 H_B2=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVLC=c612d1962c523f3aaab1dc454f97b71fb15090b704b5608f7c8b4b84b632ceae",
+  "runs/test_opus55_b0b2_s2_2026-12-04": "mode=batch model=claude-opus-5.5 (sha256 2a4c9c4e33a4) H_CONFIG=17611302d5cf4613314c9e23e1face9d5fc8b1c3cbf19a76aaaf8667d5f66a88 H_B2=2af3c191095376ff623a26eb03e5d41a9f9cb902e168eb5c78f3f76f15a3f09a H_RVLC=c612d1962c523f3aaab1dc454f97b71fb15090b704b5608f7c8b4b84b632ceae"
+ },
+ "tree": {
+  "runs/test_opus55_b0b2_s1_2026-12-04": {
+   "vs": "73447adf9fbfe49237bdc46063a0bc2f35796ea3",
+   "head0": "ea29395c5224a95dbbb0d92c3d9c884c291b6c6f",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  },
+  "runs/test_opus55_b0b2_s2_2026-12-04": {
+   "vs": "73447adf9fbfe49237bdc46063a0bc2f35796ea3",
+   "head0": "a5f5200edaffe7d705b3dc726cd210423de82c35",
+   "changed_in_project": [],
+   "changed_outside_project": [],
+   "driver_copy_changed": []
+  }
+ },
+ "counted": 84,
+ "expected": 84,
+ "broken_runs": 66,
+ "control_runs": 18,
+ "strict": 58,
+ "loose": 59,
+ "controls_declared_broken": 1,
+ "controls_outside_tolerance": 1,
+ "per_seed": {
+  "0": {
+   "strict": 19,
+   "loose": 19,
+   "nb": 22,
+   "declared": 1,
+   "outside": 1,
+   "nc": 6
+  },
+  "1": {
+   "strict": 20,
+   "loose": 20,
+   "nb": 22,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  },
+  "2": {
+   "strict": 19,
+   "loose": 20,
+   "nb": 22,
+   "declared": 0,
+   "outside": 0,
+   "nc": 6
+  }
+ },
+ "per_task": {
+  "t01": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t02": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t03": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t04": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t05": {
+   "strict": 2,
+   "loose": 2,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t06": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t08": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t09": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t10": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t11": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t13": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t14": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t15": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t18": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t20": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t21": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t22": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t24": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t26": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t27": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 1,
+   "outside": 1,
+   "n": 3
+  },
+  "t29": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t30": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t32": {
+   "strict": 0,
+   "loose": 0,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t35": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t37": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t39": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t41": {
+   "strict": 2,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  },
+  "t42": {
+   "strict": 3,
+   "loose": 3,
+   "declared": 0,
+   "outside": 0,
+   "n": 3
+  }
+ },
+ "lost_attempts_by_cause": {
+  "i": 0,
+  "ii": 0
+ },
+ "still_lost": [],
+ "attempts": 84,
+ "usd": 7.8557,
+ "forwarder_log_checks_pass": true,
+ "forwarder_log_checks": {
+  "test_opus55_b0b2_s0_2026-12-04": "pass",
+  "test_opus55_b0b2_s1_2026-12-04": "pass",
+  "test_opus55_b0b2_s2_2026-12-04": "pass"
+ }
+}

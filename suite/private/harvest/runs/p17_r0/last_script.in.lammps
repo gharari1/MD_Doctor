@@ -1,0 +1,30 @@
+units metal
+atom_style atomic
+boundary p p p
+newton on
+atom_modify sort 0 0.0
+log ./log.lammps
+
+lattice fcc 3.58
+region box block 0 5 0 5 0 5 units lattice
+create_box 2 box
+create_atoms 1 region box
+group ni id 1 125
+set type ni type 2
+
+pair_style eam/alloy
+pair_coeff * * CuNi.eam.alloy Cu Ni
+
+neighbor 1.5 bin
+neigh_modify delay 5 check yes
+
+timestep 1.0
+
+thermo 100
+thermo_style custom step temp pe press density lx ly lz
+
+variable pe_per_atom equal pe/natoms
+fix 1 all npt temp 300.0 300.0 100.0 press 0.0 0.0 100.0
+fix 2 all ave/time 10 100 20000 v_pe_per_atom units scalar file pe_avg.txt
+
+run 20000

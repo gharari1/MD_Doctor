@@ -1,0 +1,110 @@
+{
+  "task_id": "t25",
+  "metric": "self_diffusion_coefficient",
+  "units": "sigma^2/tau",
+  "reference": 0.234454342633352,
+  "seed_std": 0.014418490206095938,
+  "tolerance": 0.07209245103047969,
+  "tolerance_rule": "tolerance = max(5 * s, floor), where reference and s are the mean and the sample standard deviation (n-1) of the correct twin over 16 velocity seeds; floor = 0.01 k_B T per atom (T: the statement's temperature) for a potential energy per atom, 0.0002 * |reference| for a lattice constant or the density of a crystal, 0.002 * |reference| otherwise",
+  "tolerance_set_by": "seed spread",
+  "tolerance_floor": 0.000468908685266704,
+  "margin_required": 2.0,
+  "seed_tokens": [
+    "118061"
+  ],
+  "seeds": [
+    118061,
+    818867,
+    323559,
+    282560,
+    171483,
+    913191,
+    684589,
+    144587,
+    371358,
+    865762,
+    643026,
+    660482,
+    856847,
+    240607,
+    755756,
+    805361
+  ],
+  "twin_values": [
+    0.26889042256113105,
+    0.24343012441408582,
+    0.23892973125478434,
+    0.22667765173237733,
+    0.21621753792420742,
+    0.23019934997929078,
+    0.22555787306503003,
+    0.24741367077692125,
+    0.2095249893519386,
+    0.2293250301108948,
+    0.2315710594376484,
+    0.24310050880595538,
+    0.2242885340189457,
+    0.2361537388920325,
+    0.22826372933919306,
+    0.2517255304691952
+  ],
+  "held_out_seeds": [
+    732337,
+    913815,
+    956691
+  ],
+  "held_out_twin_values": [
+    0.24364460769523258,
+    0.23076709287161076,
+    0.23731973627884304
+  ],
+  "held_out_deviations_in_tolerances": [
+    0.12747888205375443,
+    0.05114612846471694,
+    0.03974609830202048
+  ],
+  "mpi_procs": 4,
+  "written": "2026-11-27",
+  "given_seeds": [
+    118061,
+    818867,
+    323559,
+    282560,
+    171483
+  ],
+  "given_values": [
+    0.04787724734848483,
+    0.04882476578282827,
+    0.0517646371212121,
+    0.052346232702020185,
+    0.05053063257575755
+  ],
+  "given_deviations_in_tolerances": [
+    2.588025412064086,
+    2.5748823101054246,
+    2.534103125927862,
+    2.526035768354429,
+    2.5512200990341425
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "value": 0.23969555276102203,
+      "deviation_in_tolerances": 0.07270123366251102,
+      "seconds": 7.65,
+      "what": "production at constant energy (fix nve) after the thermostatted equilibration, another seed"
+    },
+    {
+      "name": "alt2",
+      "value": 0.2186927904106448,
+      "deviation_in_tolerances": 0.21862971777784934,
+      "seconds": 12.08,
+      "what": "weaker thermostat (damping 2.0), longer production, another seed"
+    }
+  ],
+  "seconds": {
+    "twin_max": 12.08,
+    "given_max": 7.75
+  },
+  "given_warnings": []
+}

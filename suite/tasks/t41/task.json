@@ -1,0 +1,9 @@
+{
+  "id": "t41",
+  "statement": "Simulate a Lennard-Jones fluid in reduced units: 1000 atoms in a cubic periodic box of edge 10.5567 sigma (reduced density 0.85), pair cutoff 2.5 sigma (plain truncation, no shift, no tail correction), at reduced temperature T* = 1.50 in the canonical (NVT) ensemble. After equilibration, report the time-averaged potential energy per atom in units of epsilon over the production run.",
+  "metric": {
+    "name": "potential_energy_per_atom",
+    "units": "epsilon"
+  },
+  "elements": []
+}

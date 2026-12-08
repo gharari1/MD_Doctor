@@ -1,0 +1,28 @@
+{
+  "task_id": "t21",
+  "control": false,
+  "family": "sampling_uncertainty",
+  "accepted_families": [
+    "sampling_uncertainty",
+    "analysis_extraction"
+  ],
+  "tier": "analysis",
+  "cheapest_evidence": "analyze.py text",
+  "fault_location": [
+    "analyze.py"
+  ],
+  "table_entry": "S4",
+  "description": "analyze.py reports the standard deviation of the 100 block averages as the standard error of the mean. The standard error is that standard deviation divided by the square root of the number of blocks, so the reported uncertainty is 10 times too large.",
+  "fixing_edit": "analyze.py: `sem = blocks.std(ddof=1)` -> `sem = blocks.std(ddof=1) / np.sqrt(len(blocks))`.",
+  "provenance": [
+    {
+      "source": "grossfield2018",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "G4"
+      ],
+      "note": "The paper distinguishes the standard deviation of an observable from the standard error (standard uncertainty) of its mean."
+    }
+  ],
+  "fixing_diff": "--- analyze.py (given)\n+++ analyze.py (correct)\n@@ -1,8 +1,8 @@\n \"\"\"Standard error of the mean potential energy per atom over the production run.\n \n Reads pe_blocks.dat, written by `fix ave/time` in in.lammps: one line per block with the columns\n-timestep, block average of the potential energy per atom. The standard error of the mean is taken to be\n-the scatter (standard deviation) of the block averages.\n+timestep, block average of the potential energy per atom. The standard error of the mean is the\n+standard deviation of the block averages divided by the square root of their number.\n Prints the result as one JSON object on the last line.\n \"\"\"\n import json\n@@ -10,7 +10,7 @@\n import numpy as np\n \n blocks = np.loadtxt(\"pe_blocks.dat\")[:, 1]\n-sem = blocks.std(ddof=1)\n+sem = blocks.std(ddof=1) / np.sqrt(len(blocks))\n \n print(json.dumps({\"metric\": \"potential_energy_standard_error\", \"value\": float(sem), \"units\": \"epsilon_AA\",\n                   \"mean\": float(blocks.mean()), \"blocks\": len(blocks)}))\n"
+}

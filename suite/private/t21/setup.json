@@ -1,0 +1,46 @@
+{
+  "key": "S4",
+  "base": "lj_binary_ka_nve",
+  "property": "potential_energy_standard_error",
+  "system": "lj_fluid",
+  "seed_tokens": [
+    "260339",
+    "260356"
+  ],
+  "twin_seeds": [
+    260339,
+    628529,
+    941812,
+    527443,
+    504092,
+    942735,
+    288087,
+    850539,
+    913746,
+    625232,
+    237361,
+    702263,
+    223240,
+    816354,
+    988183,
+    233117
+  ],
+  "held_out_seeds": [
+    256285,
+    206952,
+    332839
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "thermostat damping 1.0 in the equilibration, other seeds"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "blocks of 4000 steps instead of 2000, other seeds"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

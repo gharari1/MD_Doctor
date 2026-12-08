@@ -1,0 +1,48 @@
+units lj
+boundary p p p
+atom_style atomic
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+
+# Create 864 atoms in a cubic box
+variable n equal 864
+lattice fcc 0.844619
+region box block 0 10 0 10 0 10 units lattice
+create_box 1 box
+create_atoms 1 box
+mass 1 1.0
+
+# Initial velocity and temperature
+velocity all create 0.90 4827294 loop geom
+
+# Taper the barostat to avoid large density fluctuations initially
+timer barostaper 2000 1000
+
+# Run initial equilibration in NVT to get close to target density
+fix 1 all nvt temp 0.90 0.90 0.1
+run 5000
+unfix 1
+
+# Run in NPT ensemble
+fix 2 all npt temp 0.90 0.90 0.1 iso 0.5 0.5 1.0
+
+# Equilibrate for 20000 steps
+run 20000
+
+# Unfix for production and collect statistics
+unfix 2
+fix 3 all npt temp 0.90 0.90 0.1 iso 0.5 0.5 100.0
+
+# Define compute for density and average it over many steps
+thermo 100
+thermo_style custom p press pe temp lx ly lz density
+
+# Run production for 20000 steps to average
+fix 4 all ave/time 100 100 20000 v_density file=density.avg mode=vector
+
+run 20000
+
+# Print the average density
+print "Average Reduced Number Density:" fix 4
+
+log ./log.lammps

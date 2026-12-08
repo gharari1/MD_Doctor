@@ -1,0 +1,29 @@
+units lj
+atom_style atomic
+log ./log.lammps
+
+variable L equal (864.0/0.80)^(1.0/3.0)
+variable a equal 5^(1.0/3.0)
+
+lattice fcc ${a} orient x 1 0 0 orient y 0 1 0 orient z 0 0 1
+region box block 0 ${L} 0 ${L} 0 ${L}
+create_box 1 box
+create_atoms 1 lattice box
+
+mass 1 1.0
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+neighbor 0.3 bin
+neigh_modify delay 10 check yes
+thermo 100
+
+timestep 0.005
+velocity all create 1.10 456789 dist gaussian mom yes rot yes
+fix 1 all nvt temp 1.10 1.10 0.5
+run 2000
+unfix 1
+
+compute rdf all rdf 0.02
+fix rdf_avg all ave/time 100 1 500 compute rdf file rdf.out mode vector
+run 5000
+print "RDF calculation complete. First peak height in rdf.out"

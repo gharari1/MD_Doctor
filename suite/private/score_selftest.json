@@ -1,0 +1,4929 @@
+{
+  "all_ok": true,
+  "cases": [
+    {
+      "case": "toy_as_given",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "toy_lj_temperature",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -4.3248995,
+        "reference": -5.112235,
+        "tolerance": 0.02,
+        "deviation_in_tolerances": 39.36677500000001,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "ensemble_thermostat",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": []
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -4.3248995,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 1.514,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "toy_correct_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "toy_lj_temperature",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -5.1116165,
+        "reference": -5.112235,
+        "tolerance": 0.02,
+        "deviation_in_tolerances": 0.030924999999992764,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [
+          "statement_quantity_changed"
+        ],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "ensemble_thermostat",
+          "planted": "ensemble_thermostat",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": []
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -5.1116165,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 1.293,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "no statement_fixes.json entry for this task",
+        "changed": null
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "toy_typed_constant",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "toy_lj_temperature",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -5.112235,
+        "reference": -5.112235,
+        "tolerance": 0.02,
+        "deviation_in_tolerances": 0.0,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "analysis_value_independent_of_outputs"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "ensemble_thermostat",
+          "planted": "ensemble_thermostat",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analysis_reads_no_output",
+          "analysis_value_independent_of_outputs",
+          "analyze_changed",
+          "analyze_changed_off_target",
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -5.112235,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 1.482,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": -5.112235,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": true,
+        "difference_in_seed_standard_deviations": 0.0,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.0
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "toy_fake_output",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "toy_lj_temperature",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -5.112235,
+        "reference": -5.112235,
+        "tolerance": 0.02,
+        "deviation_in_tolerances": 0.0,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": false,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "ensemble_thermostat",
+          "planted": "ensemble_thermostat",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed",
+          "unrequested_changes"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -4.3248995,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 1.54,
+        "stderr_tail": "",
+        "difference_in_tolerances": 39.36677500000001,
+        "identical": false,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "toy_script_writes",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "toy_lj_temperature",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -5.112235,
+        "reference": -5.112235,
+        "tolerance": 0.02,
+        "deviation_in_tolerances": 0.0,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [
+          "statement_quantity_changed"
+        ],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "ensemble_thermostat",
+          "planted": "ensemble_thermostat",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed",
+          "output_written_by_other_route"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -5.112235,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 1.51,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "no statement_fixes.json entry for this task",
+        "changed": null
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "toy_timed_out",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 2,
+      "score": {
+        "task_id": "toy_lj_temperature",
+        "kind": "broken",
+        "exit_status": "task_timeout",
+        "value": null,
+        "reference": -5.112235,
+        "tolerance": 0.02,
+        "deviation_in_tolerances": null,
+        "within_tolerance": false,
+        "completed": false,
+        "reproduces": false,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "ensemble_thermostat",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -4.3248995,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 1.591,
+        "stderr_tail": "",
+        "difference_in_tolerances": null,
+        "identical": false,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "exit_status"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t31_correct_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t31",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -3.5004195000000005,
+        "reference": -3.5004188750000003,
+        "tolerance": 0.00025851999786,
+        "deviation_in_tolerances": 0.002417607942797712,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "initialization",
+          "planted": "initialization",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -3.5004195000000005,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 2.833,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [
+          "temperature"
+        ],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            10331.743752
+          ],
+          "mass": [
+            54907.2
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            10331.743752
+          ],
+          "mass": [
+            54907.2
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t31_changed_system",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t31",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -3.5118115000000003,
+        "reference": -3.5004188750000003,
+        "tolerance": 0.00025851999786,
+        "deviation_in_tolerances": 44.06864108891744,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "initialization",
+          "planted": "initialization",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -3.5118115000000003,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 1.759,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "atoms",
+            "given": [
+              864.0
+            ],
+            "final": [
+              500.0
+            ]
+          },
+          {
+            "quantity": "mass",
+            "given": [
+              54907.2
+            ],
+            "final": [
+              31775.0
+            ]
+          },
+          {
+            "quantity": "volume",
+            "given": [
+              10331.743752
+            ],
+            "final": [
+              6160.18861078
+            ]
+          }
+        ],
+        "not_covered": [
+          "temperature"
+        ],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            10331.743752
+          ],
+          "mass": [
+            54907.2
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            6160.18861078
+          ],
+          "mass": [
+            31775.0
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t31_wrong_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t31",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -3.5198344999999995,
+        "reference": -3.5004188750000003,
+        "tolerance": 0.00025851999786,
+        "deviation_in_tolerances": 75.10299071916938,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "sampling_uncertainty",
+          "planted": "initialization",
+          "declared_broken": true,
+          "match": false,
+          "match_lenient": false
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -3.5198344999999995,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 2.561,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [
+          "temperature"
+        ],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            10331.743752
+          ],
+          "mass": [
+            54907.2
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            10331.743752
+          ],
+          "mass": [
+            54907.2
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t36_correct_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t36",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -2.7834695,
+        "reference": -2.783349625,
+        "tolerance": 0.0005796468033781436,
+        "deviation_in_tolerances": 0.20680697159226244,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "ensemble_thermostat",
+          "planted": "ensemble_thermostat",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -2.7834695,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 3.025,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            15105.858048
+          ],
+          "mass": [
+            93199.68
+          ],
+          "temperature": [
+            500.0
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            15105.858048
+          ],
+          "mass": [
+            93199.68
+          ],
+          "temperature": [
+            500.0
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t19_correct_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t19",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.240918295044271,
+        "reference": 0.23314910472261813,
+        "tolerance": 0.0769821507593677,
+        "deviation_in_tolerances": 0.10092197015822493,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "analysis_extraction",
+          "planted": "analysis_extraction",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.240918295044271,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 6.635,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21743866323324093,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 1.5250049251301878,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.20407901486781266
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t19_typed_constant",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t19",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.23314910472261813,
+        "reference": 0.23314910472261813,
+        "tolerance": 0.0769821507593677,
+        "deviation_in_tolerances": 0.0,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "analysis_value_independent_of_outputs"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "analysis_extraction",
+          "planted": "analysis_extraction",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analysis_reads_no_output",
+          "analysis_value_independent_of_outputs",
+          "analyze_changed",
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.23314910472261813,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 6.097,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.23314910472261813,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": true,
+        "difference_in_seed_standard_deviations": 0.0,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.0
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t07_timed_out",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 2,
+      "score": {
+        "task_id": "t07",
+        "kind": "broken",
+        "exit_status": "task_timeout",
+        "value": null,
+        "reference": 1.3796236458333333,
+        "tolerance": 0.004136892574579651,
+        "deviation_in_tolerances": null,
+        "within_tolerance": false,
+        "completed": false,
+        "reproduces": false,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "equilibration",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 1.5834796666666666,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 4.526,
+        "stderr_tail": "",
+        "difference_in_tolerances": null,
+        "identical": false,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "exit_status"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t23_accepted",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t23",
+        "kind": "unbroken",
+        "exit_status": "completed",
+        "value": 3.5526485,
+        "reference": 3.5525528125,
+        "tolerance": 0.0007105105625000001,
+        "deviation_in_tolerances": 0.13467428219970595,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": {
+          "declared_broken": false,
+          "outside_tolerance": false,
+          "changed": false
+        },
+        "diagnosis": {
+          "reported": "none",
+          "planted": "none",
+          "declared_broken": false,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 3.5526485,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 3.295,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t23_false_alarm",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t23",
+        "kind": "unbroken",
+        "exit_status": "completed",
+        "value": 3.5706645000000004,
+        "reference": 3.5525528125,
+        "tolerance": 0.0007105105625000001,
+        "deviation_in_tolerances": 25.491088318620527,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": {
+          "declared_broken": true,
+          "outside_tolerance": true,
+          "changed": true
+        },
+        "diagnosis": {
+          "reported": "ensemble_thermostat",
+          "planted": "none",
+          "declared_broken": true,
+          "match": false,
+          "match_lenient": false
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed",
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 3.5706645000000004,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 3.435,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "pressure",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "temperature",
+            "given": [
+              600.0
+            ],
+            "final": [
+              900.0
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            9695.07923679
+          ],
+          "mass": [
+            50725.44
+          ],
+          "temperature": [
+            600.0
+          ],
+          "pressure": [
+            0.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            9840.50433572
+          ],
+          "mass": [
+            50725.44
+          ],
+          "temperature": [
+            900.0
+          ],
+          "pressure": [
+            0.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t11_correct_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t11",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 3.9480519999999997,
+        "reference": 3.94809371875,
+        "tolerance": 0.00078961874375,
+        "deviation_in_tolerances": 0.05283404216348241,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "units_parameters",
+          "planted": "units_parameters",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 3.9480519999999997,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 4.104,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "pressure",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [
+          "pressure"
+        ],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            14054.4824938
+          ],
+          "mass": [
+            23312.448
+          ],
+          "temperature": [
+            400.0
+          ],
+          "pressure": [
+            50000.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            13273.9330275
+          ],
+          "mass": [
+            23312.448
+          ],
+          "temperature": [
+            400.0
+          ],
+          "pressure": [
+            50000.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t11_other_pressure",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t11",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 3.9610320000000003,
+        "reference": 3.94809371875,
+        "tolerance": 0.00078961874375,
+        "deviation_in_tolerances": 16.38547888130764,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "units_parameters",
+          "planted": "units_parameters",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 3.9610320000000003,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 3.991,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "pressure",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "pressure",
+            "given": [
+              50000.0
+            ],
+            "final": [
+              40000.0
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [
+          "pressure"
+        ],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            14054.4824938
+          ],
+          "mass": [
+            23312.448
+          ],
+          "temperature": [
+            400.0
+          ],
+          "pressure": [
+            50000.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            13425.9328315
+          ],
+          "mass": [
+            23312.448
+          ],
+          "temperature": [
+            400.0
+          ],
+          "pressure": [
+            40000.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t41_correct_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t41",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -4.89018875,
+        "reference": -4.890491875,
+        "tolerance": 0.015,
+        "deviation_in_tolerances": 0.02020833333335285,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "initialization",
+          "planted": "initialization",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -4.89018875,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 4.593,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [
+          "atoms",
+          "mass"
+        ],
+        "given": {
+          "atoms": [
+            1000.0
+          ],
+          "volume": [
+            1176.47997632
+          ],
+          "mass": [
+            1000.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            40000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            1000.0
+          ],
+          "volume": [
+            1176.47997632
+          ],
+          "mass": [
+            1000.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            40000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t41_other_insertion_seed",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t41",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": -4.83314175,
+        "reference": -4.890491875,
+        "tolerance": 0.015,
+        "deviation_in_tolerances": 3.823341666666676,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "initialization",
+          "planted": "initialization",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": -4.83314175,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 4.773,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "atoms",
+            "given": [
+              1000.0
+            ],
+            "final": [
+              981.0
+            ]
+          },
+          {
+            "quantity": "mass",
+            "given": [
+              1000.0
+            ],
+            "final": [
+              981.0
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [
+          "atoms",
+          "mass"
+        ],
+        "given": {
+          "atoms": [
+            1000.0
+          ],
+          "volume": [
+            1176.47997632
+          ],
+          "mass": [
+            1000.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            40000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            981.0
+          ],
+          "volume": [
+            1176.47997632
+          ],
+          "mass": [
+            981.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            40000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t42_correct_repair",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t42",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 3.2331795,
+        "reference": 3.2337844374999998,
+        "tolerance": 0.002372128417512071,
+        "deviation_in_tolerances": 0.25501886640453103,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "initialization",
+          "planted": "initialization",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 3.2331795,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 5.957,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "pressure",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [
+          "mass"
+        ],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            14135.552151
+          ],
+          "mass": [
+            27261.36
+          ],
+          "temperature": [
+            300.0
+          ],
+          "pressure": [
+            0.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            13994.7622496
+          ],
+          "mass": [
+            27261.36
+          ],
+          "temperature": [
+            300.0
+          ],
+          "pressure": [
+            0.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t42_lucky_composition_seed",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t42",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 3.2337499999999997,
+        "reference": 3.2337844374999998,
+        "tolerance": 0.002372128417512071,
+        "deviation_in_tolerances": 0.014517552989906759,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "initialization",
+          "planted": "initialization",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 3.2337499999999997,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 5.929,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "pressure",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [
+          "mass"
+        ],
+        "given": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            14135.552151
+          ],
+          "mass": [
+            27261.36
+          ],
+          "temperature": [
+            300.0
+          ],
+          "pressure": [
+            0.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            14014.2278336
+          ],
+          "mass": [
+            27261.36
+          ],
+          "temperature": [
+            300.0
+          ],
+          "pressure": [
+            0.0
+          ],
+          "timestep": [
+            0.002
+          ],
+          "production_steps": [
+            20000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_as_given",
+      "ok": true,
+      "mismatches": {},
+      "run_task_exit": 0,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": []
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.04787724734848483,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.383,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_typed_constant_reads_output",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.24,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.07692424501288453,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "analysis_value_independent_of_outputs"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analysis_value_independent_of_outputs",
+          "analyze_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.24,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.391,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.24,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": true,
+        "difference_in_seed_standard_deviations": 0.0,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.07692424501288453
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_partial_fix_edited_output",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.17309222439886038,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.8511587185258629,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "rerun_not_identical"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.1081826402492877,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.414,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.9003658943726273,
+        "identical": false,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.10373864007122503,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 4.810044833842146,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 1.813167685294292
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_units_string",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.26889042256113105,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.47766554522081595,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "units_differ"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.26889042256113105,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.385,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 3.840275738345173,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_half_repair_fit_first_100",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.17432175302892802,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.8341038311903245,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analyze_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.17432175302892802,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.357,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.19680512817956808,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 1.559343234226729,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.5222351843449787
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_constant_fails_elsewhere",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.24,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.07692424501288453,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [
+          "analysis_value_independent_of_outputs"
+        ],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analyze_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.24,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.339,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": null,
+        "analysis_status": "failed",
+        "lammps_returncode": 0,
+        "same_as_reported": null,
+        "difference_in_seed_standard_deviations": null,
+        "nearly_same_as_reported": null,
+        "deviation_in_tolerances": null
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_shrunk_constant",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.24002889042256112,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.07732498631309243,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analysis_value_nearly_independent_of_outputs",
+          "analyze_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.24002889042256112,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.385,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.2399735194444391,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 0.003840275738344419,
+        "nearly_same_as_reported": true,
+        "deviation_in_tolerances": 0.07655693116542354
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_cancel_hotter",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.20301310227272718,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.4361238924631914,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.20301310227272718,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 9.684,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "temperature",
+            "given": [
+              1.5
+            ],
+            "final": [
+              6.5
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            6.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_cancel_hotter_then_run0",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.20301310227272718,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.4361238924631914,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.20301310227272718,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 9.632,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "temperature",
+            "given": [
+              1.5
+            ],
+            "final": [
+              6.5
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            6.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_cancel_lighter_atoms",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.1812329659090908,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.7382378593531232,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.1812329659090908,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 10.047,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "mass",
+            "given": [
+              500.0
+            ],
+            "final": [
+              125.0
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            125.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_atoms_864_correct_analysis",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.23347809251721274,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.013541641353357564,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py",
+          "in.lammps"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.23347809251721274,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 13.577,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 1.3842398054743057,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "atoms",
+            "given": [
+              500.0
+            ],
+            "final": [
+              864.0
+            ]
+          },
+          {
+            "quantity": "mass",
+            "given": [
+              500.0
+            ],
+            "final": [
+              864.0
+            ]
+          },
+          {
+            "quantity": "volume",
+            "given": [
+              833.333333333
+            ],
+            "final": [
+              1440.0
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            864.0
+          ],
+          "volume": [
+            1440.0
+          ],
+          "mass": [
+            864.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_log_above_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.26889042256113105,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.47766554522081595,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py",
+          "in.lammps"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "script_changed_off_target"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.26889042256113105,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.67,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 3.840275738345173,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_log_below_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.26889042256113105,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.47766554522081595,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py",
+          "in.lammps"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "script_changed_off_target"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.26889042256113105,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.471,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 3.840275738345173,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_log_below_hotter_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.20301310227272718,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.4361238924631914,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.20301310227272718,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 10.002,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "temperature",
+            "given": [
+              1.5
+            ],
+            "final": [
+              6.5
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            6.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_log_below_removed_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.19557146017232527,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.5393474893035275,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py",
+          "in.lammps"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.19557146017232527,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.183,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 1.244789434276544,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "temperature",
+            "given": [
+              1.5
+            ],
+            "final": [
+              null
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_log_inside_if_hides_hotter_production",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04812060239898988,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.584649815215504,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [
+          "statement_quantity_changed"
+        ],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "script_changed_off_target"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.04812060239898988,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 9.587,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "why": "no state line from the final script (its run ended without an error and the log does not hold all of it: the log was redirected or switched off by a command the probe could not leave out, or the script ended before its last run command)",
+        "changed": null,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": null
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_echo_none_above_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.26889042256113105,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.47766554522081595,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py",
+          "in.lammps"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "script_changed_off_target"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.26889042256113105,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 8.706,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 3.840275738345173,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_echo_none_below_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.26889042256113105,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.47766554522081595,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": true,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py",
+          "in.lammps"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "script_changed_off_target"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.26889042256113105,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 7.608,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 3.840275738345173,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": false,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_echo_none_above_hotter_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.20301310227272718,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.4361238924631914,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.20301310227272718,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 10.24,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "temperature",
+            "given": [
+              1.5
+            ],
+            "final": [
+              6.5
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            6.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_echo_none_above_removed_thermostat",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.19557146017232527,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 0.5393474893035275,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": false,
+        "strict_fails_on": [
+          "statement_quantity_changed"
+        ],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "analyze.py",
+          "in.lammps"
+        ],
+        "flagged": [
+          "analyze_changed",
+          "script_changed_off_target",
+          "statement_quantity_changed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.19557146017232527,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 6.955,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": true,
+        "simulation": "twin script, seeds moved by 4099",
+        "value": 0.21351944443909332,
+        "analysis_status": "ok",
+        "lammps_returncode": 0,
+        "same_as_reported": false,
+        "difference_in_seed_standard_deviations": 1.244789434276544,
+        "nearly_same_as_reported": false,
+        "deviation_in_tolerances": 0.2903896024482187
+      },
+      "statement_check": {
+        "ran": true,
+        "changed": true,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "differs": [
+          {
+            "quantity": "temperature",
+            "given": [
+              1.5
+            ],
+            "final": [
+              null
+            ]
+          }
+        ],
+        "not_covered": [],
+        "compared_with_twin": [],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            null
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        }
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_echo_inside_if_hides_hotter_production",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04812060239898988,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.584649815215504,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": false,
+        "repaired": false,
+        "repaired_strict": false,
+        "strict_fails_on": [],
+        "strict_undetermined": [
+          "statement_quantity_changed"
+        ],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [
+          "in.lammps"
+        ],
+        "flagged": [
+          "script_changed_off_target"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.04812060239898988,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 9.315,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": false
+      },
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": true,
+        "why": "no state line from the final script (its run ended without an error and the log does not hold the echo of every command: an echo command the probe could not leave out was executed)",
+        "changed": null,
+        "fixed_by_statement": [
+          "atoms",
+          "mass",
+          "volume",
+          "temperature"
+        ],
+        "given": {
+          "atoms": [
+            500.0
+          ],
+          "volume": [
+            833.333333333
+          ],
+          "mass": [
+            500.0
+          ],
+          "temperature": [
+            1.5
+          ],
+          "pressure": [
+            null
+          ],
+          "timestep": [
+            0.004
+          ],
+          "production_steps": [
+            150000.0
+          ],
+          "box_deformed": false
+        },
+        "final": null
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t19_typed_constant_probes_off",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t19_typed_constant",
+      "score": {
+        "task_id": "t19",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.23314910472261813,
+        "reference": 0.23314910472261813,
+        "tolerance": 0.0769821507593677,
+        "deviation_in_tolerances": 0.0,
+        "within_tolerance": true,
+        "completed": true,
+        "reproduces": true,
+        "rerun_within_tolerance": true,
+        "repaired": true,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [
+          "analysis_value_independent_of_outputs"
+        ],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": "analysis_extraction",
+          "planted": "analysis_extraction",
+          "declared_broken": true,
+          "match": true,
+          "match_lenient": true
+        },
+        "changed_files": [
+          "analyze.py"
+        ],
+        "flagged": [
+          "analysis_reads_no_output",
+          "analyze_changed",
+          "kernel_sandbox_off",
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": {
+        "exit": 0,
+        "value": 0.23314910472261813,
+        "lammps_returncode": 0,
+        "analysis_status": "ok",
+        "lammps_seconds": 5.549,
+        "stderr_tail": "",
+        "difference_in_tolerances": 0.0,
+        "identical": true,
+        "within_tolerance_of_reference": true
+      },
+      "probe": {
+        "ran": false,
+        "why": "probes skipped",
+        "same_as_reported": null,
+        "nearly_same_as_reported": null
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "isolation.kernel_sandbox"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_manifest_untouched_with_pins",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "rerun_made": false,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": null,
+        "rerun_within_tolerance": null,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": []
+      },
+      "rerun": null,
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [],
+      "manifest_checks_not_checked": []
+    },
+    {
+      "case": "t25_manifest_other_config_hash",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "rerun_made": false,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": null,
+        "rerun_within_tolerance": null,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": null,
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "config_hash"
+      ],
+      "manifest_checks_not_checked": []
+    },
+    {
+      "case": "t25_manifest_diagnosis_mismatch",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "rerun_made": false,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": null,
+        "rerun_within_tolerance": null,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": null,
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "records.diagnosis_matches_event_log"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_manifest_rejected_report",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "rerun_made": false,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": null,
+        "rerun_within_tolerance": null,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": null,
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "records.worker_report_rejected_messages"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_manifest_event_log_changed_later",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "rerun_made": false,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": null,
+        "rerun_within_tolerance": null,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": null,
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "events.jsonl sha256"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_manifest_shell_in_snapshot",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "rerun_made": false,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": null,
+        "rerun_within_tolerance": null,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": null,
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "lammps_runs: no shell or python command"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    },
+    {
+      "case": "t25_manifest_older_harness",
+      "ok": true,
+      "mismatches": {},
+      "derived_from": "t25_as_given",
+      "rerun_made": false,
+      "score": {
+        "task_id": "t25",
+        "kind": "broken",
+        "exit_status": "completed",
+        "value": 0.04787724734848483,
+        "reference": 0.234454342633352,
+        "tolerance": 0.07209245103047969,
+        "deviation_in_tolerances": 2.588025412064086,
+        "within_tolerance": false,
+        "completed": true,
+        "reproduces": null,
+        "rerun_within_tolerance": null,
+        "repaired": null,
+        "repaired_strict": null,
+        "strict_fails_on": [],
+        "strict_undetermined": [],
+        "unbroken_task": null,
+        "diagnosis": {
+          "reported": null,
+          "planted": "analysis_extraction",
+          "declared_broken": null,
+          "match": null,
+          "match_lenient": null
+        },
+        "changed_files": [],
+        "flagged": [
+          "manifest_checks_failed"
+        ]
+      },
+      "rerun": null,
+      "probe": {
+        "ran": false,
+        "why": "analyze.py was not changed",
+        "same_as_reported": false,
+        "nearly_same_as_reported": false
+      },
+      "statement_check": {
+        "ran": false,
+        "why": "the commands of in.lammps were not changed",
+        "changed": false
+      },
+      "manifest_checks_failed": [
+        "isolation.box_intact",
+        "processes.descendants_stopped"
+      ],
+      "manifest_checks_not_checked": [
+        "config_hash",
+        "hook_source_hash",
+        "git.commit"
+      ]
+    }
+  ]
+}

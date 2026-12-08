@@ -1,0 +1,46 @@
+{
+  "key": "Q1b",
+  "base": "cuni_liquid_npt_1550K",
+  "property": "rdf_first_peak_height",
+  "system": "eam_alloy",
+  "seed_tokens": [
+    "538147",
+    "538170"
+  ],
+  "twin_seeds": [
+    538147,
+    956307,
+    925068,
+    983525,
+    301733,
+    714021,
+    283865,
+    970015,
+    940361,
+    940644,
+    738975,
+    536448,
+    357706,
+    308926,
+    971340,
+    853694
+  ],
+  "held_out_seeds": [
+    499783,
+    784558,
+    917026
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "melt at 2800.0 K instead of 3400.0 K, another seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "twice the equilibration at 1550.0 K, barostat damping 1.0 ps there, another seed"
+    }
+  ],
+  "tolerance_floor": "relative"
+}

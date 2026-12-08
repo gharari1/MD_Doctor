@@ -1,0 +1,38 @@
+{
+  "task_id": "t36",
+  "control": false,
+  "family": "ensemble_thermostat",
+  "accepted_families": [
+    "ensemble_thermostat",
+    "integration_stability"
+  ],
+  "tier": "warning",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "E1",
+  "description": "The script thermostats with `fix langevin` and has no time-integration fix. fix langevin only adds forces, so the atoms never move: the 'average' is the energy of the perfect lattice at the given lattice constant, about 0.064 eV per atom too low, and the reported temperature is the constant initial value. LAMMPS prints `WARNING: No fixes with time integration, atoms won't move` and exits 0.",
+  "fixing_edit": "in.lammps: add `fix 2 all nve` after the fix langevin line.",
+  "provenance": [
+    {
+      "source": "lammps_manual",
+      "check_file": "provenance/checks/lammps_manual.json",
+      "claims": [
+        "L3.1",
+        "L16.1",
+        "L17.1"
+      ],
+      "note": "fix langevin page (L3.1, confirmed): the fix does not perform time integration and must be used with an integrating fix such as fix nve. Errors pages (L16.1, partly): Errors_details has the heading `No fixes with time integration, atoms won't move`, the text LAMMPS prints here; Errors_warnings words it differently. Howto_thermostat (L17.1, partly): non-integrating thermostats are used with fix nve, without naming them."
+    },
+    {
+      "source": "matsci_forum",
+      "check_file": "provenance/checks/forum.json",
+      "claims": [
+        "F4"
+      ],
+      "note": "Weak: the threads found only show the correct langevin + nve pairing, not a user who left nve out."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -21,6 +21,7 @@\n \n # Langevin thermostat at 500 K\n fix             1 all langevin 500.0 500.0 0.2 904177\n+fix             2 all nve\n \n thermo          1000\n thermo_style    custom step temp pe ke etotal press\n"
+}

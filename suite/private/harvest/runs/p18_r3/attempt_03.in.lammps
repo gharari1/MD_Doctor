@@ -1,0 +1,37 @@
+units metal
+atom_style atomic
+boundary p p p
+
+# Create an FCC silver lattice
+lattice fcc 4.09
+region box block 0 5 0 5 0 5 units lattice
+create_box 1 box
+create_atoms 1 random 500 12345 box
+
+# Set up the potential
+pair_style eam
+pair_coeff 1 1 Ag_u3.eam
+
+# Set up the simulation parameters
+timestep 0.002
+thermo 100
+thermo_style custom step temp press pe
+
+# Equilibrate at NPT
+variable temp equal 500
+variable pres equal 0
+fix 1 all npt temp ${temp} ${temp} 0.1 ${pres} ${pres} 0.5
+run 10000
+unfix 1
+
+# Calculate time-averaged potential energy
+fix 2 all ave/time 100 1000 1000 v_pe per atom mode vector
+variable pe_avg equal ave(f_2_2)
+
+# Run production phase for averaging
+run 10000
+
+# Print the result
+print "Time-averaged potential energy per atom (eV): ${pe_avg}"
+
+log ./log.lammps

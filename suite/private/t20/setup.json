@@ -1,0 +1,46 @@
+{
+  "key": "U3",
+  "base": "cuni_fcc_npt_300K",
+  "property": "lattice_constant",
+  "system": "eam_alloy",
+  "seed_tokens": [
+    "476017",
+    "476040"
+  ],
+  "twin_seeds": [
+    476017,
+    310726,
+    577749,
+    931696,
+    965875,
+    876288,
+    726205,
+    486723,
+    908122,
+    413282,
+    987103,
+    496880,
+    361046,
+    232682,
+    242410,
+    414892
+  ],
+  "held_out_seeds": [
+    360055,
+    871872,
+    239531
+  ],
+  "variants": [
+    {
+      "name": "alt1",
+      "script": "alt1.in.lammps",
+      "what": "velocities created at the target temperature, damping 0.1 and 1.0 ps, longer runs, another arrangement and seed"
+    },
+    {
+      "name": "alt2",
+      "script": "alt2.in.lammps",
+      "what": "another random arrangement of the nickel atoms and another velocity seed, timestep 1 fs with longer runs"
+    }
+  ],
+  "tolerance_floor": "crystal"
+}

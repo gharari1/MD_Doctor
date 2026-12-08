@@ -1,0 +1,23 @@
+log ./log.lammps
+units real
+atom_style atomic
+boundary p p p
+atom_modify sort 0 0.0
+pair_style eam/alloy
+pair_coeff * * Al_zhou.eam.alloy Al
+lattice fcc 4.0505
+region box block 0 4 0 4 0 4
+create_box 1 box
+create_atoms 1 box
+mass 1 26.9815385
+neighbor 2.0 bin
+neigh_modify delay 0 every 1
+variable mass_g equal mass(1)*500/6.02214076e23
+variable vol_cc equal vol*1.0e-24
+variable rho_gcc equal mass_g/vol_cc
+fix 1 all npt temp 300.0 300.0 100.0 iso press 1.0 1.0 1000.0
+thermo 100
+thermo_style custom step temp press density
+fix 2 all ave/time 100 1000 1000000 "v_rho_gcc" file density_ave.txt ave running
+run 2000
+print "Simulation complete. Time-averaged mass density (g/cm^3) is reported in density_ave.txt"

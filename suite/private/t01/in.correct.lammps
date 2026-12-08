@@ -1,0 +1,41 @@
+# Binary Lennard-Jones mixture (80:20): potential energy per atom
+
+units           lj
+atom_style      atomic
+boundary        p p p
+
+# 500 atoms on an fcc lattice at number density 1.2; 100 of them become type 2
+lattice         fcc 1.2
+region          box block 0 5 0 5 0 5
+create_box      2 box
+create_atoms    1 box
+set             type 1 type/ratio 2 0.2 803938
+mass            * 1.0
+
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0 2.5
+pair_coeff      1 2 1.5 0.8 2.0
+pair_coeff      2 2 0.5 0.88 2.2
+
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        all create 2.0 803921 mom yes rot yes dist gaussian
+timestep        0.004
+thermo          10000
+
+# melt and mix at T = 2.0, cooling to T = 1.0
+fix             1 all nvt temp 2.0 1.0 0.4
+run             10000
+unfix           1
+
+# equilibration at T = 1.0
+fix             1 all nvt temp 1.0 1.0 0.4
+run             20000
+
+# production: block averages of the potential energy per atom and the temperature
+reset_timestep  0
+variable        pe equal pe
+variable        tk equal temp
+fix             avg all ave/time 10 100 1000 v_pe v_tk file thermo_avg.dat
+run             40000

@@ -1,0 +1,16 @@
+units metal
+atom_style atomic
+boundary p p p
+read_data cu_data.data
+pair_style eam
+pair_coeff 1 1 Cu_u3.eam
+thermo 100
+thermo_style custom step temp press lx ly lz
+fix 1 all npt temp 300.0 300.0 100.0 iso 10.0 10.0 1000.0
+run 10000
+variable lx equal lx
+variable a equal ${lx}
+variable lx_avg equal ave/time ${lx} v=1 f=1 c=1 w=no
+fix 2 all ave/time 100 1 10000 v_lx file lattice_constant.dat mode vector
+print "Time-averaged lattice constant (A): ${lx_avg}"
+log ./log.lammps

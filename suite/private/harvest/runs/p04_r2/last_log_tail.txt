@@ -1,0 +1,14 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+units lj
+boundary p p p
+atom_style atomic
+
+# Create the box with 500 atoms at density 0.60
+# Volume per particle = 1/density = 1/0.60 = 1.6667
+# Total volume = 500 * 1.6667 = 833.33
+# Box length L = (833.33)^(1/3) = 9.410
+
+create_box 1 [0 9.410 0 9.410 0 9.410]
+ERROR: Create_box region [0 does not exist (src/create_box.cpp:57)
+Last input line: create_box 1 [0 9.410 0 9.410 0 9.410]

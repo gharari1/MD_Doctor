@@ -1,0 +1,13 @@
+# The MD Doctor environment as a specification (what was asked for). The exact result of solving it on this Mac is
+# pinned in conda-osx-arm64.lock (every conda package, with its build and md5) and requirements.lock (every pip
+# package). create_env.sh installs from the locks by default; `create_env.sh --resolve` solves this file again and
+# rewrites the locks.
+name: mddr
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - lammps=2025.07.22=*mpi_openmpi*   # LAMMPS 22 Jul 2025 with Open MPI: provides `lmp` and `mpirun`
+  - pip
+  - pip:
+      - ursa-ai[lammps]==0.18.0        # LammpsAgent; the lammps extra adds atomman and trafilatura

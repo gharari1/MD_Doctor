@@ -1,0 +1,27 @@
+{
+  "task_id": "t02",
+  "control": false,
+  "family": "integration_stability",
+  "accepted_families": [
+    "integration_stability"
+  ],
+  "tier": "log",
+  "cheapest_evidence": "script text",
+  "fault_location": [
+    "in.lammps"
+  ],
+  "table_entry": "I1",
+  "description": "The timestep is 0.02 tau, four times the usual 0.005. The Nose-Hoover thermostat removes the heat that the integration error produces, so the temperature column reads 0.40 and nothing crashes, but the configurations sampled are not those of T* = 0.40 and zero pressure: the crystal comes out expanded, its lattice constant about 0.1 % too large, several times the tolerance of a lattice constant. The log shows it only indirectly (the conserved quantity of the thermostat and barostat drifts).",
+  "fixing_edit": "in.lammps: `timestep 0.02` -> `timestep 0.005`.",
+  "provenance": [
+    {
+      "source": "braun2019",
+      "check_file": "provenance/checks/livecoms.json",
+      "claims": [
+        "B2"
+      ],
+      "note": "A timestep that is too large causes integration error, energy drift or instability; the paper gives guidance for choosing it. The paper does not say that a thermostat hides the drift or that the averages are biased; that part rests on this task's own runs (twin against given, reference.json)."
+    }
+  ],
+  "fixing_diff": "--- in.lammps (given)\n+++ in.lammps (correct)\n@@ -18,7 +18,7 @@\n neigh_modify    every 1 delay 0 check yes\n \n velocity        all create 0.80 771203 mom yes rot yes dist gaussian\n-timestep        0.02\n+timestep        0.005\n fix             1 all npt temp 0.40 0.40 0.5 iso 0.0 0.0 5.0\n \n thermo          4000\n"
+}
